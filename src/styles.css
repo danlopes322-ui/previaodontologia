@@ -8,6 +8,8 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "@fontsource-variable/schibsted-grotesk";
+@import "@fontsource/mrs-saint-delafield";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -30,6 +32,12 @@
  */
 
 @theme inline {
+  --font-sans: "Schibsted Grotesk Variable", system-ui, sans-serif;
+  --font-script: "Mrs Saint Delafield", cursive;
+  --color-gelo: var(--gelo);
+  --color-acento-forte: var(--acento-forte);
+  --color-acento-claro: var(--acento-claro);
+  --color-hero: var(--hero-fundo);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -73,26 +81,36 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --radius: 1.25rem;
+  --papel: oklch(1 0 0);
+  --gelo: oklch(0.972 0.003 197);
+  --tinta: oklch(0.17 0.008 205);
+  --tinta-2: oklch(0.44 0.014 205);
+  --acento-forte: oklch(0.49 0.09 178);
+  --acento-claro: oklch(0.86 0.11 172);
+  --hero-fundo: oklch(0.2 0.02 205);
+  --hero-veu: oklch(0.16 0.02 205);
+  --macio: cubic-bezier(0.22, 1, 0.36, 1);
+  --vai-volta: cubic-bezier(0.65, 0, 0.35, 1);
+  --background: var(--papel);
+  --foreground: var(--tinta);
+  --card: var(--gelo);
+  --card-foreground: var(--tinta);
+  --popover: var(--papel);
+  --popover-foreground: var(--tinta);
+  --primary: oklch(0.55 0.1 178);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.95 0.025 175);
+  --secondary-foreground: var(--tinta);
+  --muted: var(--gelo);
+  --muted-foreground: var(--tinta-2);
+  --accent: oklch(0.95 0.025 175);
+  --accent-foreground: var(--tinta);
+  --destructive: oklch(0.6 0.2 27);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.91 0.006 200);
+  --input: oklch(0.91 0.006 200);
+  --ring: oklch(0.55 0.1 178);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -152,4 +170,33 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
   }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-weight: 500; letter-spacing: -0.035em; }
+}
+[data-foco] {
+  opacity: 0; filter: blur(14px); transform: translateY(26px);
+  transition: opacity .75s var(--macio), filter .9s var(--macio), transform 1.05s var(--macio);
+  transition-delay: calc(var(--i, 0) * 85ms);
+}
+[data-foco].em-foco { opacity: 1; filter: blur(0); transform: none; }
+.linha { display: inline; background: linear-gradient(90deg, var(--tinta) 0 50%, color-mix(in oklab, var(--tinta) 16%, transparent) 50%) no-repeat;
+  background-size: 200% 100%; background-position: 100% 0; -webkit-background-clip: text; background-clip: text; color: transparent;
+  transition: background-position .9s var(--macio); }
+.lida .linha { background-position: 0 0; }
+.assinatura { clip-path: inset(0 100% 0 0); transition: clip-path 1.6s var(--macio) .9s; }
+.lida .assinatura { clip-path: inset(0 0 0 0); }
+.vidro { background: color-mix(in oklab, white 14%, transparent); backdrop-filter: blur(14px); border: 1px solid color-mix(in oklab, white 22%, transparent); }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+dialog::backdrop { background: color-mix(in oklab, var(--tinta) 45%, transparent); backdrop-filter: blur(8px); }
+@keyframes tremer { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+.tremer { animation: tremer .35s; }
+@media (prefers-reduced-motion: reduce) {
+  [data-foco] { opacity: 1; filter: none; transform: none; transition: none; }
+  .linha { background-position: 0 0; transition: none; } .assinatura { clip-path: none; transition: none; }
+  html { scroll-behavior: auto; }
 }
