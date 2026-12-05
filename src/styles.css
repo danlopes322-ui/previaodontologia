@@ -82,14 +82,14 @@
 
 :root {
   --radius: 1.25rem;
-  --papel: oklch(0.98610 0.00346 219.53);
-  --gelo: oklch(0.93642 0.01144 217.55);
-  --tinta: oklch(0.31349 0.03842 217.37);
-  --tinta-2: oklch(0.48199 0.03339 218.71);
-  --acento-forte: oklch(0.47383 0.06033 219.13);
-  --acento-claro: oklch(0.71057 0.04051 210.79);
-  --hero-fundo: oklch(0.98610 0.00346 219.53);
-  --hero-veu: oklch(0.31349 0.03842 217.37);
+  --papel: oklch(0.98607 0.00341 67.78);
+  --gelo: oklch(0.94284 0.00763 61.45);
+  --tinta: oklch(0.31529 0.02681 326.19);
+  --tinta-2: oklch(0.46527 0.02812 330.40);
+  --acento-forte: oklch(0.43794 0.04981 330.34);
+  --acento-claro: oklch(0.75974 0.04901 74.29);
+  --hero-fundo: oklch(0.98607 0.00341 67.78);
+  --hero-veu: oklch(0.31529 0.02681 326.19);
   --macio: cubic-bezier(0.22, 1, 0.36, 1);
   --vai-volta: cubic-bezier(0.65, 0, 0.35, 1);
   --background: var(--papel);
@@ -98,19 +98,19 @@
   --card-foreground: var(--tinta);
   --popover: var(--papel);
   --popover-foreground: var(--tinta);
-  --primary: oklch(0.39458 0.05221 218.25);
+  --primary: oklch(0.35504 0.04195 328.07);
   --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.96245 0.00793 216.62);
+  --secondary: oklch(0.95462 0.00859 67.72);
   --secondary-foreground: var(--tinta);
   --muted: var(--gelo);
   --muted-foreground: var(--tinta-2);
-  --accent: oklch(0.96245 0.00793 216.62);
+  --accent: oklch(0.95462 0.00859 67.72);
   --accent-foreground: var(--tinta);
   --destructive: oklch(0.6 0.2 27);
   --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.88178 0.02152 215.27);
-  --input: oklch(0.88178 0.02152 215.27);
-  --ring: oklch(0.49720 0.05787 214.84);
+  --border: oklch(0.87628 0.01381 53.33);
+  --input: oklch(0.87628 0.01381 53.33);
+  --ring: oklch(0.54041 0.05345 327.44);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -208,13 +208,22 @@ section[id] { scroll-margin-top: 88px; }
 body { overflow-x: clip; }
 :focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
 .premium-card { border: 1px solid var(--border); transition: box-shadow .35s ease, border-color .35s ease, translate .35s var(--macio); }
-@media (hover:hover) and (pointer:fine) { .premium-card:hover { translate: 0 -5px; box-shadow: 0 16px 38px oklch(0.31 0.045 220 / 9%); border-color: var(--acento-claro); } }
+@media (hover:hover) and (pointer:fine) { .premium-card:hover { translate: 0 -5px; box-shadow: 0 16px 38px oklch(0.36 0.045 325 / 9%); border-color: var(--acento-claro); } }
 .whatsapp-premium { isolation:isolate; }
 .whatsapp-premium::before { content:""; position:absolute; inset:0; border:2px solid #25D366; border-radius:50%; z-index:-1; animation:wa-pulse 3s ease-out infinite; pointer-events:none; }
 @keyframes wa-pulse { 0%, 60%,100% { opacity:0; scale:1; } 12% { opacity:.55; } 50% { opacity:0; scale:1.38; } }
 @media (prefers-reduced-motion: reduce) { .motion-ready [data-foco]:not(.em-foco) { opacity:1; filter:none; transform:none; } .motion-ready [data-foco], .premium-card, #inicio img { transition:none!important; } .whatsapp-premium::before { animation:none; } .premium-card:hover { translate:none; } #inicio [style*="crescer"] { animation:none!important; } }
 
-/* Azul Petróleo Elegance: rodapé azul profundo e detalhes suaves. */
-#contato .luxo-footer { background:#214D59; color:#F8FBFC; border-radius:24px; padding:clamp(20px,4vw,48px); }
-#contato .luxo-footer .text-muted-foreground { color:#E2ECEF; }
-#contato .luxo-footer a:hover { color:#E2ECEF; }
+/* Ameixa & Champagne: rodapé profundo e detalhes champagne. */
+#contato .luxo-footer { background:#483447; color:#FCFAF8; border-radius:24px; padding:clamp(20px,4vw,48px); }
+#contato .luxo-footer .text-muted-foreground { color:#F0EBE7; }
+#contato .luxo-footer a:hover { color:#F0EBE7; }
+
+/* Editorial refinement */
+#profissional h2 { text-wrap: balance; }
+#profissional .portrait-frame { border-radius: 28px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 18px 45px oklch(0.36 0.045 325 / 8%); }
+#profissional .portrait-frame img { border-radius: 27px; }
+#profissional .professional-copy p { line-height: 1.75; }
+#profissional .professional-copy { min-width: 0; }
+.premium-card { border-top: 2px solid var(--acento-claro); }
+.whatsapp-premium { right: max(16px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); }
