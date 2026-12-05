@@ -46,13 +46,12 @@ export function Hero() {
   }, [anterior, atual]);
 
   const t = slides[atual]!;
-  const veu = "var(--hero-fundo)";
 
   return (
     <section id="inicio" ref={ref} className="p-3">
-      <div className="relative flex min-h-[calc(100svh-24px)] flex-col overflow-hidden rounded-[28px] bg-hero text-primary-foreground">
+      <div className="relative flex min-h-[calc(100svh-24px)] flex-col overflow-hidden rounded-[28px] bg-[#f3eeea] text-[#35263b]">
         {/* Fotos */}
-        <div className="absolute inset-x-0 top-0 h-[50%] md:inset-y-0 md:left-auto md:right-0 md:h-auto md:w-[57%]">
+        <div className="relative order-2 mx-5 h-[clamp(320px,56svh,540px)] overflow-hidden rounded-[22px] md:absolute md:inset-y-5 md:left-auto md:right-5 md:order-none md:mx-0 md:h-auto md:w-[49%]">
           {slides.map((tr, i) => {
             const on = i === atual;
             const saindo = i === anterior;
@@ -74,27 +73,25 @@ export function Hero() {
               />
             );
           })}
-          <div className="pointer-events-none absolute inset-0 z-[3] hidden md:block" style={{ background: `linear-gradient(90deg, ${veu} 0%, color-mix(in oklab, ${veu} 95%, transparent) 5%, color-mix(in oklab, ${veu} 72%, transparent) 12%, color-mix(in oklab, ${veu} 30%, transparent) 21%, transparent 34%), linear-gradient(0deg, color-mix(in oklab, ${veu} 85%, transparent) 0%, transparent 25%)` }} />
-          <div className="absolute inset-0 z-[3] md:hidden" style={{ background: `linear-gradient(0deg, var(--hero-fundo) 0%, transparent 45%)` }} />
         </div>
 
         {/* Topo */}
-        <header className="relative z-10 flex items-center justify-between p-5 md:p-8">
+        <header className="relative z-10 order-0 flex items-center justify-between gap-3 p-5 md:p-8">
           <a href="#inicio" data-foco style={{ ["--i" as string]: 1 }} className="flex items-center gap-2 text-[17px] font-medium tracking-tight">
             <Dente className="size-6" /> Odonto Amizade
           </a>
-          <a href="https://wa.me/5519981776328" data-foco style={{ ["--i" as string]: 2 }} className="rounded-full bg-background px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-primary hover:text-primary-foreground">
+          <a href="https://wa.me/5519981776328" data-foco style={{ ["--i" as string]: 2 }} className="rounded-full bg-[#493050] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#65416b]">
             Agendar avaliação
           </a>
         </header>
 
         {/* Texto */}
-        <div className="relative z-10 mt-[46svh] flex flex-1 flex-col px-5 md:mt-0 md:justify-center md:px-12 md:pb-24 md:max-w-[52%]">
+        <div className="relative z-10 order-1 flex flex-1 flex-col px-5 pb-8 pt-6 md:max-w-[49%] md:justify-center md:px-12 md:pb-12">
           <p className="mb-4 text-sm font-medium tracking-wide">Medicina e Saúde · Sumaré – SP</p>
           <h1 data-foco style={{ ["--i" as string]: 3 }} className="text-[clamp(2.5rem,5vw,5rem)] leading-[1.03] tracking-[-0.035em]">
             Aqui começa a sua transformação
           </h1>
-          <p data-foco style={{ ["--i" as string]: 4 }} className="mt-6 max-w-md text-[17px] leading-relaxed text-primary-foreground/80">
+          <p data-foco style={{ ["--i" as string]: 4 }} className="mt-6 max-w-md text-[17px] leading-relaxed text-[#655963]">
             14 anos proporcionando autoestima.
           </p>
           <div data-foco style={{ ["--i" as string]: 5 }} className="mt-8">
@@ -103,8 +100,8 @@ export function Hero() {
         </div>
 
         {/* Pílulas */}
-        <div className="relative z-10 px-5 pb-4 md:px-12 md:pb-6">
-          <p key={t.id} data-foco className="mb-4 ml-auto hidden max-w-sm text-right text-sm text-primary-foreground/80 md:block">{t.frase}</p>
+        <div className="relative z-10 order-3 px-5 pt-5 pb-4 md:max-w-[49%] md:px-12 md:pb-6">
+          <p key={t.id} data-foco className="mb-4 hidden max-w-sm text-sm text-primary-foreground/80 md:block">{t.frase}</p>
           <div data-foco style={{ ["--i" as string]: 7 }} className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 md:mx-0 md:px-0">
             {slides.map((tr, i) => (
               <button
@@ -112,7 +109,7 @@ export function Hero() {
                 type="button"
                 onClick={() => ir(i)}
                 aria-pressed={i === atual}
-                className={`shrink-0 rounded-full px-4 py-2 text-sm transition-colors duration-300 ${i === atual ? "bg-background text-foreground" : "vidro text-primary-foreground hover:bg-primary-foreground/25"}`}
+                className={`shrink-0 rounded-full px-4 py-2 text-sm transition-colors duration-300 ${i === atual ? "bg-[#493050] text-white" : "bg-white/70 text-[#493050] hover:bg-white"}`}
               >
                 {tr.nome}
               </button>
@@ -121,22 +118,22 @@ export function Hero() {
         </div>
 
         {/* Pé */}
-        <div data-foco style={{ ["--i" as string]: 8 }} className="relative z-10 px-5 pb-5 md:px-8 md:pb-6">
-          <div className="relative h-px bg-primary-foreground/25">
+        <div data-foco style={{ ["--i" as string]: 8 }} className="relative z-10 order-4 px-5 pb-5 md:max-w-[49%] md:px-12 md:pb-6">
+          <div className="relative h-px bg-[#d7cbd5]">
             <div
               key={`${atual}-${ciclo}`}
-              className="absolute inset-y-0 left-0 bg-primary-foreground"
+              className="absolute inset-y-0 left-0 bg-[#76517b]"
               style={{ width: ativo ? "100%" : "0%", animation: ativo ? `crescer ${TEMPO}ms linear forwards` : "none" }}
             />
           </div>
-          <div className="mt-4 flex items-center justify-between text-xs text-primary-foreground/75">
-            <span className="hidden md:inline">Cuidado, saúde e autoestima</span>
+          <div className="mt-4 flex items-center justify-between text-xs text-[#655963]">
+            <span className="hidden xl:inline">Cuidado, saúde e autoestima</span>
             <span className="flex items-center gap-3">
-              <button type="button" onClick={() => ir(atual - 1)} className="hover:text-primary-foreground">Anterior</button>
-              <span className="tabular-nums text-primary-foreground">{String(atual + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}</span>
-              <button type="button" onClick={() => ir(atual + 1)} className="hover:text-primary-foreground">Próximo</button>
+              <button type="button" onClick={() => ir(atual - 1)} className="hover:text-[#493050]">Anterior</button>
+              <span className="tabular-nums text-[#493050]">{String(atual + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}</span>
+              <button type="button" onClick={() => ir(atual + 1)} className="hover:text-[#493050]">Próximo</button>
             </span>
-            <span className="hidden md:inline">Sumaré – SP</span>
+            <span className="hidden xl:inline">Sumaré – SP</span>
           </div>
         </div>
       </div>
