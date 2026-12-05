@@ -6,10 +6,10 @@ import { useFocoGlobal } from "@/components/site/motion";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Dra. Lia Prudente · Cirurgiã-dentista · CRO 21.870" },
-      { name: "description", content: "Atendo no meu consultório, uma pessoa por horário, do primeiro exame ao último retorno. Agende sua avaliação." },
-      { property: "og:title", content: "Dra. Lia Prudente · Cirurgiã-dentista" },
-      { property: "og:description", content: "Odontologia com nome e sobrenome: primeira consulta de 50 minutos e plano por escrito." },
+      { title: "Odontologia em Sumaré – SP | Medicina e Saúde" },
+      { name: "description", content: "Aqui começa a sua transformação. 14 anos proporcionando autoestima em Sumaré – SP. Agende sua avaliação pelo WhatsApp." },
+      { property: "og:title", content: "Odontologia em Sumaré – SP" },
+      { property: "og:description", content: "14 anos proporcionando autoestima. Agende a sua avaliação." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
