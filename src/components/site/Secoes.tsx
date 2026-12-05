@@ -10,7 +10,7 @@ export function Sobre() {
   return (
     <section id="sobre" className="mx-auto max-w-[1240px] px-5 py-24 md:px-8 md:py-36">
       <div className="grid gap-10 md:grid-cols-[1fr_2.2fr]">
-        <div><Etiqueta>Sobre a clínica</Etiqueta><p className="mt-6 text-5xl font-medium text-primary">14 anos</p><p className="mt-2 text-muted-foreground">Proporcionando autoestima</p></div>
+        <div><Etiqueta>Sobre a clínica</Etiqueta><img data-foco src="/img/luciana-protese.webp" alt="Dra. Luciana apresentando um modelo dentário" className="mt-6 aspect-[3/2] w-full rounded-3xl object-cover" loading="lazy" /><p className="mt-6 text-5xl font-medium text-primary">14 anos</p><p className="mt-2 text-muted-foreground">Proporcionando autoestima</p></div>
         <div>
           <h2 className="text-[clamp(1.75rem,3.6vw,2.9rem)] font-medium leading-tight">Seja bem-vindo(a) à Clínica Odonto Amizade!</h2>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">Aqui, nossa prioridade é você. Trabalhamos com dedicação para cuidar da sua saúde bucal, restabelecer seu sorriso e oferecer uma experiência acolhedora.</p>
@@ -28,7 +28,7 @@ export function Procedimentos() {
       <div className="rounded-[28px] bg-gelo px-5 py-20 md:px-8">
         <div className="mx-auto max-w-[1240px]">
           <Etiqueta>Nossos procedimentos</Etiqueta>
-          <h2 className="mt-6 text-[clamp(2.2rem,4.5vw,3.8rem)] leading-tight">Cuidado completo para o seu sorriso</h2>
+          <div className="mt-6 grid items-center gap-6 md:grid-cols-2"><h2 className="text-[clamp(2.2rem,4.5vw,3.8rem)] leading-tight">Cuidado completo para o seu sorriso</h2><img data-foco src="/img/luciana-atendimento.webp" alt="Dra. Luciana durante atendimento odontológico" className="aspect-[4/3] w-full rounded-3xl object-cover object-top" loading="lazy" /></div>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {tratamentos.filter(t => t.id !== "avaliacao").map(t => (
               <article key={t.id} data-foco className="flex flex-col rounded-3xl bg-background p-7">
@@ -308,7 +308,7 @@ export function Contato() {
 
         <div className="mx-auto mt-24 grid max-w-[1180px] gap-10 border-t border-border pt-12 md:grid-cols-[1fr_1fr_1fr_1.5fr]">
           <div><p className="text-sm text-muted-foreground">Site</p><ul className="mt-4 space-y-2">{[["Sobre a clínica", "#sobre"], ["Procedimentos", "#motivos"], ["Agendamento", "#contato"]].map(([l, h]) => <li key={h}><a className={col} href={h}>{l}</a></li>)}</ul></div>
-          <div><p className="text-sm text-muted-foreground">Tratamentos</p><ul className="mt-4 space-y-2">{tratamentos.map((t) => <li key={t.id}><a className={col} href={`#tratamento-${t.id}`} onClick={(e) => { e.preventDefault(); history.replaceState(null, "", `#tratamento-${t.id}`); window.dispatchEvent(new HashChangeEvent("hashchange")); document.getElementById("inicio")?.scrollIntoView({ behavior: "smooth" }); }}>{t.nome}</a></li>)}</ul></div>
+          <div><p className="text-sm text-muted-foreground">Tratamentos</p><ul className="mt-4 space-y-2">{tratamentos.map((t) => <li key={t.id}><a className={col} href={"https://wa.me/5519981776328?text=" + encodeURIComponent("Olá! Gostaria de saber mais sobre " + t.nome)}>{t.nome}</a></li>)}</ul></div>
           <div><p className="text-sm text-muted-foreground">Atendimento</p><ul className="mt-4 space-y-2 text-[15px]"><li>Consulte os horários pelo WhatsApp</li><li>Sumaré – SP</li></ul></div>
           <div>
             <p className="text-sm text-muted-foreground">WhatsApp</p>
