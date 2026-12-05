@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
+import { tratamentos } from "./data";
 import { ArrowRight, ChevronDown, ShieldCheck, HeartHandshake, ClipboardList } from "lucide-react";
 import { Etiqueta } from "./ui";
 
@@ -15,7 +16,7 @@ const perguntas = [
 export function Profissional() {
   return <section id="profissional" className="mx-auto grid max-w-[1240px] items-center gap-10 px-5 py-16 md:grid-cols-[0.85fr_1.15fr] md:px-8 md:py-24">
     <div data-foco className="overflow-hidden rounded-[28px] bg-[#F8FBFC]"><img src="/img/luciana-capa-03.webp" alt="Retrato da Dra. Luciana" loading="lazy" className="mx-auto max-h-[550px] w-full object-contain" /></div>
-    <div data-foco><Etiqueta>Conheça a profissional</Etiqueta><h2 className="mt-6 text-[clamp(2rem,4vw,3.7rem)] font-medium leading-tight tracking-tight text-[#214D59]">Dra. Luciana Gomes Gouvêa Tardelli</h2><p className="mt-3 text-lg font-medium">Cirurgiã-dentista · CRO SP-CD-81905</p><p className="mt-6 text-lg leading-relaxed text-muted-foreground">Na Odonto Amizade, acreditamos que cuidar do sorriso também é cuidar da autoestima. Nossa proposta é oferecer uma experiência acolhedora, respeitando as necessidades e escolhas de cada paciente.</p><p className="mt-4 leading-relaxed text-muted-foreground">Conheça as possibilidades de tratamento e converse com nossa equipe sobre seus objetivos de saúde bucal.</p><a href={wa("Olá! Gostaria de agendar uma avaliação com a Dra. Luciana.")} className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#214D59] px-6 py-3 text-white">Agendar avaliação <ArrowRight size={18}/></a></div>
+    <div data-foco><Etiqueta>Conheça a profissional</Etiqueta><h2 className="mt-6 text-[clamp(2rem,4vw,3.7rem)] font-medium leading-tight tracking-tight text-[#214D59]">Dra. Luciana Gomes Gouvêa Tardelli</h2><p className="mt-3 text-lg font-medium">Cirurgiã-dentista · CRO SP-CD-81905</p><p className="mt-6 text-lg leading-relaxed text-muted-foreground">A Dra. Luciana atua em Sumaré, no consultório Odonto Amizade, oferecendo atendimento odontológico com foco no cuidado individual. Sua proposta é compreender as necessidades de cada paciente e orientar as alternativas de tratamento de forma clara e acolhedora.</p><p className="mt-4 leading-relaxed text-muted-foreground">Da avaliação inicial aos cuidados de manutenção, a saúde bucal, a função mastigatória e a estética são consideradas em conjunto. Converse com a equipe para esclarecer dúvidas e conhecer as possibilidades para seu sorriso.</p><a href={wa("Olá! Gostaria de agendar uma avaliação com a Dra. Luciana.")} className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#214D59] px-6 py-3 text-white">Agendar avaliação <ArrowRight size={18}/></a></div>
   </section>;
 }
 
@@ -37,4 +38,31 @@ export function GaleriaClinica() {
  const visible=photos.filter(p=>!failed.includes(p.src));
  if(!visible.length)return null;
  return <section id="galeria" className="mx-auto max-w-[1240px] px-5 py-16 md:px-8 md:py-24"><Etiqueta>Conheça nosso espaço</Etiqueta><h2 className="mt-5 text-[clamp(2rem,4vw,3.6rem)] leading-tight text-[#214D59]">Um olhar sobre a Odonto Amizade</h2><p className="mt-4 max-w-2xl text-muted-foreground">Conheça nossa proposta de cuidado odontológico e atendimento humanizado.</p>{["atendimento","estrutura"].map(group=>{const list=visible.filter(p=>p.group===group);return list.length>0&&<div key={group} className="mt-10"><h3 className="mb-5 text-xl font-medium text-[#214D59]">{group==="atendimento"?"Atendimento odontológico":"Estrutura da clínica"}</h3><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{list.map(p=><button key={p.src} type="button" data-foco onClick={()=>setActive(p.src)} aria-label={"Ampliar "+p.label} className="group overflow-hidden rounded-3xl bg-[#F8FBFC]"><img src={p.src} alt={p.label} loading="lazy" onError={()=>setFailed(old=>old.includes(p.src)?old:[...old,p.src])} className="aspect-[4/3] w-full object-contain transition-transform duration-700 group-hover:scale-[1.025]" /></button>)}</div></div>})}{active&&<div role="dialog" aria-modal="true" aria-label="Foto ampliada" className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-5" onClick={()=>setActive(null)} onKeyDown={e=>{if(e.key==="Escape")setActive(null)}}><button autoFocus type="button" className="absolute right-5 top-5 rounded-full bg-white px-4 py-2 text-black" onClick={()=>setActive(null)}>Fechar</button><img src={active} alt="Imagem ampliada" className="max-h-[85vh] max-w-full rounded-xl object-contain" /></div>}</section>;
+}
+
+export function Agendamento() {
+ const [procedimento,setProcedimento]=useState("avaliacao");
+ const [erro,setErro]=useState("");
+ useEffect(()=>{const handle=(event:Event)=>{const id=(event as CustomEvent<string>).detail;if(tratamentos.some(t=>t.id===id))setProcedimento(id);};window.addEventListener("odonto:procedimento",handle);return()=>window.removeEventListener("odonto:procedimento",handle);},[]);
+ const enviar=(e:FormEvent<HTMLFormElement>)=>{
+  e.preventDefault();setErro("");
+  const d=new FormData(e.currentTarget);
+  const nome=String(d.get("nome")??"").trim(), telefone=String(d.get("telefone")??"").replace(/\D/g,"");
+  if(nome.length<2|| !/^\d{10,11}$/.test(telefone)){setErro("Informe seu nome e um telefone válido com DDD.");return;}
+  const turno=String(d.get("turno")??"Sem preferência");
+  const tratamento=tratamentos.find(t=>t.id===procedimento)?.nome??"Avaliação";
+  window.location.href=wa(["Olá! Gostaria de solicitar um agendamento na Odonto Amizade.","Nome: "+nome,"WhatsApp: "+telefone,"Interesse: "+tratamento,"Período preferido: "+turno].join("\n"));
+ };
+ const field="mt-2 w-full min-w-0 rounded-xl border border-border bg-background px-4 py-3 text-foreground";
+ return <section id="agendamento" className="px-3 py-10"><div className="mx-auto grid max-w-[1240px] gap-10 rounded-[28px] bg-[#E2ECEF] px-5 py-12 md:grid-cols-[0.85fr_1.15fr] md:px-10 md:py-20">
+ <div data-foco><Etiqueta>Agendamento de avaliação</Etiqueta><h2 className="mt-5 text-[clamp(2rem,4vw,3.5rem)] leading-tight text-[#214D59]">Dê o primeiro passo para cuidar do seu sorriso.</h2><p className="mt-5 text-lg leading-relaxed text-muted-foreground">Preencha os dados ao lado e envie sua solicitação diretamente pelo WhatsApp. Nossa equipe poderá orientar você e confirmar a disponibilidade de horários.</p><p className="mt-6 font-medium text-primary">Segunda a sexta · 8h às 11h e 13h às 18h</p><p className="mt-2 text-sm text-muted-foreground">O envio da solicitação não confirma automaticamente a consulta.</p></div>
+ <form onSubmit={enviar} className="rounded-3xl border border-border bg-white p-5 md:p-8"><h3 className="text-2xl text-primary">Solicite seu horário</h3><div className="mt-6 grid gap-4 sm:grid-cols-2">
+ <label className="block text-sm font-medium sm:col-span-2">Nome completo <span aria-hidden="true">*</span><input name="nome" autoComplete="name" required minLength={2} maxLength={120} placeholder="Seu nome" className={field}/></label>
+ <label className="block text-sm font-medium sm:col-span-2">WhatsApp com DDD <span aria-hidden="true">*</span><input name="telefone" type="tel" autoComplete="tel-national" inputMode="tel" required maxLength={18} placeholder="(19) 99999-9999" className={field}/></label>
+ <label className="block text-sm font-medium sm:col-span-2">Procedimento de interesse<select name="procedimento" value={procedimento} onChange={e=>setProcedimento(e.target.value)} className={field}>{tratamentos.map(t=><option key={t.id} value={t.id}>{t.nome}</option>)}</select></label>
+ <label className="block text-sm font-medium sm:col-span-2">Período preferido<select name="turno" className={field}><option>Sem preferência</option><option>Manhã (8h às 11h)</option><option>Tarde (13h às 18h)</option></select></label>
+ </div><label className="mt-5 flex items-start gap-3 text-sm leading-relaxed text-muted-foreground"><input type="checkbox" required className="mt-1 size-4 shrink-0 accent-[#214D59]"/> <span>Concordo em compartilhar os dados informados com a clínica pelo WhatsApp para solicitar atendimento. Não inclua informações clínicas sensíveis nesta etapa.</span></label>
+ {erro&&<p role="alert" className="mt-4 text-sm text-destructive">{erro}</p>}
+ <button type="submit" className="mt-6 flex w-full items-center justify-center gap-3 rounded-full bg-[#214D59] px-5 py-4 font-medium text-white hover:bg-[#306473]">Continuar pelo WhatsApp <ArrowRight size={20}/></button><p className="mt-3 text-xs leading-relaxed text-muted-foreground">O formulário não grava dados no site. A mensagem será aberta no WhatsApp para que você revise e envie.</p></form>
+ </div></section>;
 }
