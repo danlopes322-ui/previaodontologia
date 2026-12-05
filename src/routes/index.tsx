@@ -7,10 +7,10 @@ import { useFocoGlobal } from "@/components/site/motion";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Clínica Odonto Amizade | Odontologia em Sumaré – SP" },
-      { name: "description", content: "Odonto Amizade em Sumaré – SP: facetas de resina, lentes de porcelana, implantes, gengivoplastia e ortodontia. Agende sua avaliação pelo WhatsApp." },
+      { title: "Odonto Amizade | Dra. Luciana Tardelli | Dentista em Sumaré – SP" },
+      { name: "description", content: "Dra. Luciana Tardelli, CRO SP-CD-81905, na Odonto Amizade em Nova Veneza, Sumaré. Estética dental, implantes, próteses, ortodontia e odontologia geral." },
       { property: "og:title", content: "Clínica Odonto Amizade | Sumaré – SP" },
-      { property: "og:description", content: "14 anos proporcionando autoestima. Agende a sua avaliação." },
+      { property: "og:description", content: "Mais de 14 anos de atuação em Sumaré. Agende sua avaliação pelo WhatsApp." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
