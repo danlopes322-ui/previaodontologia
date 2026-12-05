@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Hero } from "@/components/site/Hero";
 import { BarraFixa, Contato, Sobre, Procedimentos } from "@/components/site/Secoes";
-import { Profissional, Jornada, Duvidas, WhatsAppFixo, GaleriaClinica } from "@/components/site/Premium";
+import { Profissional, Jornada, Duvidas, WhatsAppFixo, GaleriaClinica, Agendamento } from "@/components/site/Premium";
 import { useFocoGlobal } from "@/components/site/motion";
 
 export const Route = createFileRoute("/")({
@@ -30,6 +30,7 @@ function Index() {
       <Jornada />
       <GaleriaClinica />
       <Duvidas />
+      <Agendamento />
       <Contato />
       <WhatsAppFixo />
     </main>
