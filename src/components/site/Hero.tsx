@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { CRO, tratamentos } from "./data";
+import { tratamentos } from "./data";
 import { BotaoPilula, Dente } from "./ui";
 
 const TEMPO = 6500;
@@ -67,7 +67,7 @@ export function Hero() {
               <img
                 key={tr.id}
                 src={tr.img}
-                alt={on ? `Dra. Lia Prudente — ${tr.nome}` : ""}
+                alt={on ? `Odonto Amizade — ${tr.nome}` : ""}
                 className="absolute inset-0 h-full w-full object-cover object-[70%_20%]"
                 style={{
                   opacity: on || saindo ? 1 : 0,
@@ -88,10 +88,10 @@ export function Hero() {
         {/* Topo */}
         <header className="relative z-10 flex items-center justify-between p-5 md:p-8">
           <a href="#inicio" data-foco style={{ ["--i" as string]: 1 }} className="flex items-center gap-2 text-[17px] font-medium tracking-tight">
-            <Dente className="size-6" /> Dra. Lia Prudente
+            <Dente className="size-6" /> Odonto Amizade
           </a>
           <a href="https://wa.me/5519981776328" data-foco style={{ ["--i" as string]: 2 }} className="rounded-full bg-background px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-primary hover:text-primary-foreground">
-            Falar comigo
+            Agendar avaliação
           </a>
         </header>
 
@@ -110,7 +110,7 @@ export function Hero() {
         </div>
 
         {/* Pílulas */}
-        <div className="relative z-10 px-5 pb-4 md:absolute md:bottom-24 md:right-8 md:px-0 md:pb-0">
+        <div className="relative z-10 px-5 pb-4 md:px-12 md:pb-6">
           <p key={t.id} data-foco className="mb-4 ml-auto hidden max-w-sm text-right text-sm text-primary-foreground/80 md:block">{t.frase}</p>
           <div data-foco style={{ ["--i" as string]: 7 }} className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 md:mx-0 md:px-0">
             {tratamentos.map((tr, i) => (
@@ -137,13 +137,13 @@ export function Hero() {
             />
           </div>
           <div className="mt-4 flex items-center justify-between text-xs text-primary-foreground/75">
-            <span className="hidden md:inline">Odontologia com nome e sobrenome</span>
+            <span className="hidden md:inline">Cuidado, saúde e autoestima</span>
             <span className="flex items-center gap-3">
               <button type="button" onClick={() => ir(atual - 1)} className="hover:text-primary-foreground">Anterior</button>
               <span className="tabular-nums text-primary-foreground">{String(atual + 1).padStart(2, "0")} / {String(tratamentos.length).padStart(2, "0")}</span>
               <button type="button" onClick={() => ir(atual + 1)} className="hover:text-primary-foreground">Próximo</button>
             </span>
-            <span className="hidden md:inline">Clínica geral · {CRO}</span>
+            <span className="hidden md:inline">Sumaré – SP</span>
           </div>
         </div>
       </div>
