@@ -222,8 +222,12 @@ body { overflow-x: clip; }
 /* Editorial refinement */
 #profissional h2 { text-wrap: balance; }
 #profissional .portrait-frame { border-radius: 28px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 18px 45px oklch(0.36 0.045 325 / 8%); }
-#profissional .portrait-frame img { border-radius: 27px; }
+#profissional .portrait-frame img { border-radius: inherit; }
 #profissional .professional-copy p { line-height: 1.75; }
 #profissional .professional-copy { min-width: 0; }
 .premium-card { border-top: 2px solid var(--acento-claro); }
 .whatsapp-premium { right: max(16px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); }
+
+/* Molduras fotográficas sem faixas laterais */
+.photo-frame { overflow:hidden; border-radius:28px; border:1px solid color-mix(in srgb, #C4AD8F 42%, transparent); box-shadow:0 14px 34px rgb(57 45 57 / 9%), 0 3px 10px rgb(57 45 57 / 4%); background:#FCFAF8; }
+@media(max-width:640px){.photo-frame,#profissional .portrait-frame{border-radius:22px;}}
