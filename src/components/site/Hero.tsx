@@ -1,5 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { tratamentos } from "./data";
+const slides = [
+  { id: "apresentacao", nome: "Dra. Luciana", img: "/img/luciana-capa-01.webp", frase: "Cuidado, saúde e autoestima." },
+  { id: "planejamento", nome: "Planejamento", img: "/img/luciana-capa-02.webp", frase: "Cada sorriso merece atenção individual." },
+  { id: "acolhimento", nome: "Acolhimento", img: "/img/luciana-capa-03.webp", frase: "Sua saúde bucal é nossa prioridade." },
+];
 import { BotaoPilula, Dente } from "./ui";
 
 const TEMPO = 6500;
@@ -12,22 +16,11 @@ export function Hero() {
   const ref = useRef<HTMLElement>(null);
 
   const ir = (n: number) => {
-    const alvo = (n + tratamentos.length) % tratamentos.length;
+    const alvo = (n + slides.length) % slides.length;
     setAtual((a) => { if (a !== alvo) setAnterior(a); return alvo; });
     setCiclo((c) => c + 1);
   };
 
-  useEffect(() => {
-    const id = new URLSearchParams(window.location.search).get("tratamento") ?? window.location.hash.replace("#tratamento-", "");
-    const i = tratamentos.findIndex((t) => t.id === id);
-    if (i > 0) setAtual(i);
-    const onHash = () => {
-      const j = tratamentos.findIndex((t) => `#tratamento-${t.id}` === window.location.hash);
-      if (j >= 0) ir(j);
-    };
-    window.addEventListener("hashchange", onHash);
-    return () => window.removeEventListener("hashchange", onHash);
-  }, []);
 
   useEffect(() => {
     const el = ref.current;
@@ -52,15 +45,15 @@ export function Hero() {
     return () => clearTimeout(t);
   }, [anterior, atual]);
 
-  const t = tratamentos[atual]!;
+  const t = slides[atual]!;
   const veu = "var(--hero-veu)";
 
   return (
     <section id="inicio" ref={ref} className="p-3">
       <div className="relative flex min-h-[calc(100svh-24px)] flex-col overflow-hidden rounded-[28px] bg-hero text-primary-foreground">
         {/* Fotos */}
-        <div className="absolute inset-x-0 top-0 h-[58%] md:inset-0 md:h-auto">
-          {tratamentos.map((tr, i) => {
+        <div className="absolute inset-x-0 top-0 h-[50%] md:inset-y-0 md:left-auto md:right-0 md:h-auto md:w-[53%]">
+          {slides.map((tr, i) => {
             const on = i === atual;
             const saindo = i === anterior;
             return (
@@ -68,7 +61,7 @@ export function Hero() {
                 key={tr.id}
                 src={tr.img}
                 alt={on ? `Odonto Amizade — ${tr.nome}` : ""}
-                className="absolute inset-0 h-full w-full object-cover object-[70%_20%]"
+                className="absolute inset-0 h-full w-full object-cover object-[center_15%] md:object-[center_15%]"
                 style={{
                   opacity: on || saindo ? 1 : 0,
                   filter: on ? "blur(0)" : "blur(18px)",
@@ -81,7 +74,7 @@ export function Hero() {
               />
             );
           })}
-          <div className="absolute inset-0 z-[3] hidden md:block" style={{ background: `linear-gradient(90deg, ${veu} 0%, color-mix(in oklab, ${veu} 70%, transparent) 30%, transparent 60%), linear-gradient(0deg, color-mix(in oklab, ${veu} 85%, transparent) 0%, transparent 30%)` }} />
+          <div className="absolute inset-0 z-[3] hidden md:block" style={{ background: `linear-gradient(90deg, ${veu} 0%, color-mix(in oklab, ${veu} 70%, transparent) 30%, transparent 38%), linear-gradient(0deg, color-mix(in oklab, ${veu} 85%, transparent) 0%, transparent 30%)` }} />
           <div className="absolute inset-0 z-[3] md:hidden" style={{ background: `linear-gradient(0deg, var(--hero-fundo) 0%, transparent 45%)` }} />
         </div>
 
@@ -96,7 +89,7 @@ export function Hero() {
         </header>
 
         {/* Texto */}
-        <div className="relative z-10 mt-[46svh] flex flex-1 flex-col px-5 md:mt-0 md:justify-center md:px-12 md:pb-24">
+        <div className="relative z-10 mt-[46svh] flex flex-1 flex-col px-5 md:mt-0 md:justify-center md:px-12 md:pb-24 md:max-w-[52%]">
           <p className="mb-4 text-sm font-medium tracking-wide">Medicina e Saúde · Sumaré – SP</p>
           <h1 data-foco style={{ ["--i" as string]: 3 }} className="text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.98]">
             Aqui começa a sua<br />transformação
@@ -105,7 +98,7 @@ export function Hero() {
             14 anos proporcionando autoestima.
           </p>
           <div data-foco style={{ ["--i" as string]: 5 }} className="mt-8">
-            <BotaoPilula href="#contato">Agende a sua avaliação</BotaoPilula>
+            <BotaoPilula href="https://wa.me/5519981776328">Agende a sua avaliação</BotaoPilula>
           </div>
         </div>
 
@@ -113,7 +106,7 @@ export function Hero() {
         <div className="relative z-10 px-5 pb-4 md:px-12 md:pb-6">
           <p key={t.id} data-foco className="mb-4 ml-auto hidden max-w-sm text-right text-sm text-primary-foreground/80 md:block">{t.frase}</p>
           <div data-foco style={{ ["--i" as string]: 7 }} className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 md:mx-0 md:px-0">
-            {tratamentos.map((tr, i) => (
+            {slides.map((tr, i) => (
               <button
                 key={tr.id}
                 type="button"
@@ -140,7 +133,7 @@ export function Hero() {
             <span className="hidden md:inline">Cuidado, saúde e autoestima</span>
             <span className="flex items-center gap-3">
               <button type="button" onClick={() => ir(atual - 1)} className="hover:text-primary-foreground">Anterior</button>
-              <span className="tabular-nums text-primary-foreground">{String(atual + 1).padStart(2, "0")} / {String(tratamentos.length).padStart(2, "0")}</span>
+              <span className="tabular-nums text-primary-foreground">{String(atual + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}</span>
               <button type="button" onClick={() => ir(atual + 1)} className="hover:text-primary-foreground">Próximo</button>
             </span>
             <span className="hidden md:inline">Sumaré – SP</span>
