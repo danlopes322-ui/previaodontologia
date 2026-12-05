@@ -10,11 +10,11 @@ export function Sobre() {
   return (
     <section id="sobre" className="mx-auto max-w-[1240px] px-5 py-24 md:px-8 md:py-36">
       <div className="grid gap-10 md:grid-cols-[1fr_2.2fr]">
-        <div><Etiqueta>Sobre a clínica</Etiqueta><img data-foco src="/img/odonto-amizade-placa.webp" alt="Placa da Clínica Odonto Amizade" onError={(e) => { e.currentTarget.onerror = null; if (!e.currentTarget.src.endsWith("/img/luciana-protese.webp")) e.currentTarget.src = "/img/luciana-protese.webp"; }} className="mt-6 aspect-[3/2] w-full rounded-3xl bg-[#f3eeea] object-contain" loading="lazy" /><div className="mt-6 border-l-2 border-[#76517b] pl-4"><p className="text-5xl font-medium text-[#493050]">14 anos</p><p className="mt-2 text-muted-foreground">Proporcionando autoestima</p></div></div>
+        <div><Etiqueta>Sobre a clínica</Etiqueta><img data-foco src="/img/odonto-amizade-placa.webp" alt="Placa da Clínica Odonto Amizade" onError={(e) => { e.currentTarget.onerror = null; if (!e.currentTarget.src.endsWith("/img/luciana-protese.webp")) e.currentTarget.src = "/img/luciana-protese.webp"; }} className="mt-6 aspect-[3/2] w-full rounded-3xl bg-[#f3eeea] object-contain" loading="lazy" /><div className="mt-6 border-l-2 border-[#76517b] pl-4"><p className="text-5xl font-medium text-[#493050]">Mais de 14 anos</p><p className="mt-2 text-muted-foreground">Proporcionando autoestima</p></div></div>
         <div>
           <h2 className="text-[clamp(1.75rem,3.6vw,2.9rem)] font-medium leading-tight">Seja bem-vindo(a) à Clínica <span className="text-[#493050]">Odonto Amizade!</span></h2>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">Aqui, nossa prioridade é você. Trabalhamos com dedicação para cuidar da sua saúde bucal, restabelecer seu sorriso e oferecer uma experiência acolhedora.</p>
-          <p className="mt-4 text-lg leading-relaxed text-muted-foreground">Valorizamos suas necessidades, suas escolhas e seu bem-estar em cada etapa do atendimento.</p>
+          <p className="mt-4 text-lg leading-relaxed text-muted-foreground">Valorizamos suas necessidades, suas escolhas e seu bem-estar em cada etapa do atendimento. Estamos no Parque da Amizade (Nova Veneza), em Sumaré, com mais de 14 anos de atuação na região.</p>
           <div className="mt-8"><a href="https://wa.me/5519981776328" className="inline-flex items-center gap-4 rounded-full bg-[#493050] py-2 pl-5 pr-2 font-medium text-white transition-colors hover:bg-[#65416b]">Agende sua avaliação<span className="grid size-9 place-items-center rounded-full bg-white text-[#493050]"><ArrowRight className="size-4" /></span></a></div>
         </div>
       </div>
@@ -308,10 +308,11 @@ export function Contato() {
           </div>
         </div>
 
+        <div data-foco className="mx-auto mt-12 grid max-w-[1180px] gap-6 rounded-3xl bg-background p-6 md:grid-cols-2 md:p-8"><div><h3 className="text-2xl font-medium text-primary">Venha nos visitar</h3><p className="mt-3 leading-relaxed text-muted-foreground">Av. da Amizade, 3261 – salas 2 e 3<br/>Parque da Amizade (Nova Veneza), Sumaré – SP<br/>CEP 13175-375</p><a href="https://www.google.com/maps/search/?api=1&query=Odonto%20Amizade%20Av.%20da%20Amizade%203261%20Sumar%C3%A9%20SP" target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-primary-foreground">Como chegar <ArrowRight size={18}/></a></div><div><h3 className="text-2xl font-medium text-primary">Horários de atendimento</h3><p className="mt-3 leading-relaxed text-muted-foreground">Segunda a sexta-feira<br/>8h às 11h e das 13h às 18h<br/>Agendamento recomendado</p><a href="https://wa.me/5519981776328" className="mt-5 inline-block font-medium text-primary">Agendar pelo WhatsApp</a></div></div>
         <div className="mx-auto mt-24 grid max-w-[1180px] gap-10 border-t border-border pt-12 md:grid-cols-[1fr_1fr_1fr_1.5fr]">
           <div><p className="text-sm text-muted-foreground">Site</p><ul className="mt-4 space-y-2">{[["Sobre a clínica", "#sobre"], ["Dra. Luciana", "#profissional"], ["Procedimentos", "#motivos"], ["Perguntas frequentes", "#duvidas"], ["Agendamento", "#contato"]].map(([l, h]) => <li key={h}><a className={col} href={h}>{l}</a></li>)}</ul></div>
           <div><p className="text-sm text-muted-foreground">Tratamentos</p><ul className="mt-4 space-y-2">{tratamentos.map((t) => <li key={t.id}><a className={col} href={"https://wa.me/5519981776328?text=" + encodeURIComponent("Olá! Gostaria de saber mais sobre " + t.nome)}>{t.nome}</a></li>)}</ul></div>
-          <div><p className="text-sm text-muted-foreground">Atendimento</p><ul className="mt-4 space-y-2 text-[15px]"><li>Consulte os horários pelo WhatsApp</li><li>Sumaré – SP</li></ul></div>
+          <div><p className="text-sm text-muted-foreground">Atendimento</p><ul className="mt-4 space-y-2 text-[15px]"><li>Segunda a sexta-feira</li><li>8h às 11h e 13h às 18h</li><li>Agendamento recomendado</li><li><a className="hover:text-primary underline underline-offset-4" href="https://www.google.com/maps/search/?api=1&query=Odonto%20Amizade%20Av.%20da%20Amizade%203261%20Sumar%C3%A9%20SP" target="_blank" rel="noopener noreferrer">Av. da Amizade, 3261 – salas 2 e 3</a></li><li>Parque da Amizade (Nova Veneza), Sumaré – SP</li><li>CEP 13175-375</li></ul></div>
           <div>
             <p className="text-sm text-muted-foreground">WhatsApp</p>
             <a href="https://wa.me/5519981776328" className="mt-4 block text-2xl font-medium tracking-tight hover:text-primary md:text-3xl">(19) 98177-6328</a>
@@ -323,7 +324,7 @@ export function Contato() {
           Odonto <span className="text-muted-foreground/25 transition-colors duration-500 group-hover:text-primary">Amizade</span>
         </p>
         <div className="mx-auto flex max-w-[1180px] flex-col gap-2 py-8 text-xs text-muted-foreground md:flex-row md:justify-between">
-          <span>© 2026 Clínica Odonto Amizade · Sumaré – SP</span>
+          <span>© 2026 Consultório Odonto Amizade LTDA · Dra. Luciana Gomes Gouvêa Tardelli · CRO SP-CD-81905</span>
           <a href="#inicio" className="hover:text-foreground">Voltar ao topo ↑</a>
         </div>
       </div>
