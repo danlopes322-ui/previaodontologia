@@ -22,20 +22,22 @@ export function Sobre() {
   );
 }
 
+const detalhes: Record<string,string> = {"facetas":"As facetas de resina podem ser indicadas para alterações de formato, pequenas irregularidades e questões estéticas. A avaliação considera a estrutura dental e a mordida.","lentes":"Lâminas cerâmicas planejadas individualmente para determinadas alterações estéticas. A indicação depende da saúde dos dentes e da quantidade de estrutura dental disponível.","implantes":"Alternativa para repor dentes ausentes, com planejamento baseado na saúde bucal, condições ósseas e saúde geral.","gengivoplastia":"Procedimento de remodelação do contorno gengival, quando indicado após avaliação da saúde periodontal e das proporções do sorriso.","ortodontia":"Tratamento voltado ao alinhamento dos dentes e à correção de alterações da mordida, conforme diagnóstico individual."};
+
 export function Procedimentos() {
   return (
     <section id="motivos" className="px-3 pb-16">
       <div className="rounded-[28px] bg-gelo px-5 py-20 md:px-8">
         <div className="mx-auto max-w-[1240px]">
           <Etiqueta>Nossos procedimentos</Etiqueta>
-          <div className="mt-6 grid items-center gap-6 md:grid-cols-2"><h2 className="text-[clamp(2.2rem,4.5vw,3.8rem)] leading-tight">Cuidado completo para o seu sorriso</h2><img data-foco src="/img/luciana-atendimento-tratada.svg" alt="Dra. Luciana durante atendimento odontológico" className="aspect-[4/3] w-full rounded-3xl object-cover object-top" loading="lazy" /></div>
+          <div className="mt-6 grid items-center gap-6 md:grid-cols-2"><h2 className="text-[clamp(2.2rem,4.5vw,3.8rem)] leading-tight">Cuidado completo para o seu sorriso</h2><figure data-foco><img src="/img/odonto-premium-01.webp" alt="Imagem ilustrativa de atendimento odontológico" className="aspect-[4/3] w-full rounded-3xl bg-[#f3eeea] object-contain" loading="lazy" /><figcaption className="mt-2 text-xs text-muted-foreground">Imagem recriada por IA a partir de referência da clínica.</figcaption></figure></div>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {tratamentos.filter(t => t.id !== "avaliacao").map(t => (
-              <article key={t.id} data-foco className="flex flex-col rounded-3xl bg-background p-7">
+              <article key={t.id} data-foco className="premium-card flex min-w-0 flex-col rounded-3xl bg-background p-7">
                 <Dente className="size-9 text-primary" />
                 <h3 className="mt-6 text-2xl font-medium">{t.nome}</h3>
-                <p className="mt-3 flex-1 text-muted-foreground">{t.frase}</p>
-                <a className="mt-6 font-medium text-primary" href={"https://wa.me/5519981776328?text=" + encodeURIComponent("Olá! Gostaria de saber mais sobre " + t.nome)}>Saiba mais →</a>
+                <p className="mt-3 flex-1 text-muted-foreground">{detalhes[t.id] ?? t.frase}</p>
+                <a className="mt-6 font-medium text-primary" href={"https://wa.me/5519981776328?text=" + encodeURIComponent("Olá! Gostaria de saber mais sobre " + t.nome)}>Consultar sobre o tratamento →</a>
               </article>
             ))}
           </div>
@@ -338,7 +340,7 @@ export function BarraFixa() {
       const y = window.scrollY;
       setVer(y > window.innerHeight * 0.9 && y < ult);
       ult = y;
-      const ids = ["sobre", "profissional", "motivos", "jornada", "duvidas", "contato"];
+      const ids = ["sobre", "profissional", "motivos", "jornada", "galeria", "duvidas", "contato"];
       let a = "";
       ids.forEach((id) => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < window.innerHeight * 0.4) a = id; });
       setSec(a);
@@ -346,7 +348,7 @@ export function BarraFixa() {
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
-  const links = [["Sobre", "sobre"], ["Dra. Luciana", "profissional"], ["Procedimentos", "motivos"], ["Dúvidas", "duvidas"]];
+  const links = [["Sobre", "sobre"], ["Dra. Luciana", "profissional"], ["Procedimentos", "motivos"], ["Galeria", "galeria"], ["Dúvidas", "duvidas"]];
   return (
     <nav className={`fixed left-1/2 top-4 z-50 flex -translate-x-1/2 items-center gap-1 rounded-full bg-background p-1.5 pl-4 shadow-lg ring-1 ring-border transition-all duration-500 ${ver ? "translate-y-0 opacity-100" : "-translate-y-24 opacity-0"}`}>
       <a href="#inicio" className="mr-3 flex items-center gap-2 text-sm font-medium"><Dente className="size-5 text-primary" />Odonto Amizade</a>
