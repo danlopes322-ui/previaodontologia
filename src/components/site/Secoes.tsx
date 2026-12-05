@@ -10,12 +10,12 @@ export function Sobre() {
   return (
     <section id="sobre" className="mx-auto max-w-[1240px] px-5 py-24 md:px-8 md:py-36">
       <div className="grid gap-10 md:grid-cols-[1fr_2.2fr]">
-        <div><Etiqueta>Sobre a clínica</Etiqueta><img data-foco src="/img/odonto-amizade-placa.webp" alt="Placa da Clínica Odonto Amizade" onError={(e) => { e.currentTarget.onerror = null; if (!e.currentTarget.src.endsWith("/img/luciana-protese.webp")) e.currentTarget.src = "/img/luciana-protese.webp"; }} className="mt-6 aspect-[3/2] w-full rounded-3xl bg-[#FCFAF7] object-contain" loading="lazy" /><div className="mt-6 border-l-2 border-[#B39A77] pl-4"><p className="text-5xl font-medium text-[#50433D]">Mais de 14 anos</p><p className="mt-2 text-muted-foreground">Proporcionando autoestima</p></div></div>
+        <div><Etiqueta>Sobre a clínica</Etiqueta><img data-foco src="/img/odonto-amizade-placa.webp" alt="Placa da Clínica Odonto Amizade" onError={(e) => { e.currentTarget.onerror = null; if (!e.currentTarget.src.endsWith("/img/luciana-protese.webp")) e.currentTarget.src = "/img/luciana-protese.webp"; }} className="mt-6 aspect-[3/2] w-full rounded-3xl bg-[#F8FBFC] object-contain" loading="lazy" /><div className="mt-6 border-l-2 border-[#85A9B0] pl-4"><p className="text-5xl font-medium text-[#214D59]">Mais de 14 anos</p><p className="mt-2 text-muted-foreground">Proporcionando autoestima</p></div></div>
         <div>
-          <h2 className="text-[clamp(1.75rem,3.6vw,2.9rem)] font-medium leading-tight">Seja bem-vindo(a) à Clínica <span className="text-[#50433D]">Odonto Amizade!</span></h2>
+          <h2 className="text-[clamp(1.75rem,3.6vw,2.9rem)] font-medium leading-tight">Seja bem-vindo(a) à Clínica <span className="text-[#214D59]">Odonto Amizade!</span></h2>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">Aqui, nossa prioridade é você. Trabalhamos com dedicação para cuidar da sua saúde bucal, restabelecer seu sorriso e oferecer uma experiência acolhedora.</p>
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground">Valorizamos suas necessidades, suas escolhas e seu bem-estar em cada etapa do atendimento. Estamos no Parque da Amizade (Nova Veneza), em Sumaré, com mais de 14 anos de atuação na região.</p>
-          <div className="mt-8"><a href="https://wa.me/5519981776328" className="inline-flex items-center gap-4 rounded-full bg-[#50433D] py-2 pl-5 pr-2 font-medium text-white transition-colors hover:bg-[#69564A]">Agende sua avaliação<span className="grid size-9 place-items-center rounded-full bg-white text-[#50433D]"><ArrowRight className="size-4" /></span></a></div>
+          <div className="mt-8"><a href="https://wa.me/5519981776328" className="inline-flex items-center gap-4 rounded-full bg-[#214D59] py-2 pl-5 pr-2 font-medium text-white transition-colors hover:bg-[#306473]">Agende sua avaliação<span className="grid size-9 place-items-center rounded-full bg-white text-[#214D59]"><ArrowRight className="size-4" /></span></a></div>
         </div>
       </div>
     </section>
@@ -30,7 +30,7 @@ export function Procedimentos() {
       <div className="rounded-[28px] bg-gelo px-5 py-20 md:px-8">
         <div className="mx-auto max-w-[1240px]">
           <Etiqueta>Nossos procedimentos</Etiqueta>
-          <div className="mt-6 grid items-center gap-6 md:grid-cols-2"><h2 className="text-[clamp(2.2rem,4.5vw,3.8rem)] leading-tight">Cuidado completo para o seu sorriso</h2><figure data-foco><img src="/img/odonto-premium-01.webp" alt="Imagem ilustrativa de atendimento odontológico" className="aspect-[4/3] w-full rounded-3xl bg-[#FCFAF7] object-contain" loading="lazy" /><figcaption className="mt-2 text-xs text-muted-foreground">Ilustração de atendimento odontológico.</figcaption></figure></div>
+          <div className="mt-6 grid items-center gap-6 md:grid-cols-2"><h2 className="text-[clamp(2.2rem,4.5vw,3.8rem)] leading-tight">Cuidado completo para o seu sorriso</h2><figure data-foco><img src="/img/odonto-premium-01.webp" alt="Imagem ilustrativa de atendimento odontológico" className="aspect-[4/3] w-full rounded-3xl bg-[#F8FBFC] object-contain" loading="lazy" /><figcaption className="mt-2 text-xs text-muted-foreground">Ilustração de atendimento odontológico.</figcaption></figure></div>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {tratamentos.filter(t => t.id !== "avaliacao").map(t => (
               <article key={t.id} data-foco className="premium-card flex min-w-0 flex-col rounded-3xl bg-background p-7">
