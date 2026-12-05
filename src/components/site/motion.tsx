@@ -3,6 +3,9 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "re
 /** Observes every [data-foco] element and adds .em-foco when it enters the screen. */
 export function useFocoGlobal() {
   useEffect(() => {
+    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    document.querySelectorAll("[data-foco]").forEach(el => { if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add("em-foco"); });
+    document.documentElement.classList.add("motion-ready");
     const io = new IntersectionObserver(
       (es) => es.forEach((e) => {
         if (e.isIntersecting) { e.target.classList.add("em-foco"); io.unobserve(e.target); }
@@ -13,7 +16,7 @@ export function useFocoGlobal() {
     scan();
     const mo = new MutationObserver(scan);
     mo.observe(document.body, { childList: true, subtree: true });
-    return () => { io.disconnect(); mo.disconnect(); };
+    return () => { io.disconnect(); mo.disconnect(); document.documentElement.classList.remove("motion-ready"); };
   }, []);
 }
 
