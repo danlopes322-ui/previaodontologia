@@ -81,14 +81,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Dra. Lia Prudente" },
-      { name: "description", content: "Site pessoal da Dra. Lia Prudente, cirurgiã-dentista." },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Dra. Lia Prudente" },
-      { property: "og:description", content: "Site pessoal da Dra. Lia Prudente, cirurgiã-dentista." },
+      { title: "Clínica Odonto Amizade" },
+      { name: "description", content: "Clínica Odonto Amizade em Sumaré – SP. 14 anos proporcionando autoestima." },
+      { name: "author", content: "Clínica Odonto Amizade" },
+      { property: "og:title", content: "Clínica Odonto Amizade" },
+      { property: "og:description", content: "Clínica Odonto Amizade em Sumaré – SP. 14 anos proporcionando autoestima." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
