@@ -61,6 +61,8 @@ export function Hero() {
                 src={tr.img}
                 alt={on ? `Odonto Amizade — ${tr.nome}` : ""}
                 className="absolute inset-0 h-full w-full object-cover object-[center_15%] md:object-[center_15%]"
+                decoding="async"
+                fetchPriority={i === 0 ? "high" : "auto"}
                 style={{
                   opacity: on || saindo ? 1 : 0,
                   filter: on ? "blur(0)" : "blur(18px)",
@@ -76,7 +78,7 @@ export function Hero() {
         </div>
 
         {/* Topo */}
-        <header className="relative z-10 order-0 flex items-center justify-between gap-3 p-5 md:p-8">
+        <header className="relative z-10 order-0 flex flex-wrap items-center justify-between gap-3 p-5 md:p-8">
           <a href="#inicio" data-foco style={{ ["--i" as string]: 1 }} className="flex items-center gap-2 text-[17px] font-medium tracking-tight">
             <Dente className="size-6" /> Odonto Amizade
           </a>
@@ -86,9 +88,9 @@ export function Hero() {
         </header>
 
         {/* Texto */}
-        <div className="relative z-10 order-1 flex flex-1 flex-col px-5 pb-8 pt-6 md:max-w-[49%] md:justify-center md:px-12 md:pb-12">
+        <div className="relative z-10 order-1 flex flex-1 flex-col px-5 pb-8 pt-6 md:max-w-[49%] md:justify-center md:px-8 lg:px-12 md:pb-12">
           <p className="mb-4 text-sm font-medium tracking-wide">Medicina e Saúde · Sumaré – SP</p>
-          <h1 data-foco style={{ ["--i" as string]: 3 }} className="text-[clamp(2.5rem,5vw,5rem)] leading-[1.03] tracking-[-0.035em]">
+          <h1 data-foco style={{ ["--i" as string]: 3 }} className="text-[clamp(2.25rem,4.7vw,4.8rem)] leading-[1.03] tracking-[-0.035em]">
             Aqui começa a sua transformação
           </h1>
           <p data-foco style={{ ["--i" as string]: 4 }} className="mt-6 max-w-md text-[17px] leading-relaxed text-[#655963]">
@@ -101,7 +103,7 @@ export function Hero() {
 
         {/* Pílulas */}
         <div className="relative z-10 order-3 px-5 pt-5 pb-4 md:max-w-[49%] md:px-12 md:pb-6">
-          <p key={t.id} data-foco className="mb-4 hidden max-w-sm text-sm text-primary-foreground/80 md:block">{t.frase}</p>
+          <p key={t.id} data-foco className="mb-4 hidden max-w-sm text-sm text-[#655963] md:block">{t.frase}</p>
           <div data-foco style={{ ["--i" as string]: 7 }} className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 md:mx-0 md:px-0">
             {slides.map((tr, i) => (
               <button
