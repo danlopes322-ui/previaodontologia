@@ -46,13 +46,13 @@ export function Hero() {
   }, [anterior, atual]);
 
   const t = slides[atual]!;
-  const veu = "var(--hero-veu)";
+  const veu = "var(--hero-fundo)";
 
   return (
     <section id="inicio" ref={ref} className="p-3">
       <div className="relative flex min-h-[calc(100svh-24px)] flex-col overflow-hidden rounded-[28px] bg-hero text-primary-foreground">
         {/* Fotos */}
-        <div className="absolute inset-x-0 top-0 h-[50%] md:inset-y-0 md:left-auto md:right-0 md:h-auto md:w-[53%]">
+        <div className="absolute inset-x-0 top-0 h-[50%] md:inset-y-0 md:left-auto md:right-0 md:h-auto md:w-[57%]">
           {slides.map((tr, i) => {
             const on = i === atual;
             const saindo = i === anterior;
@@ -74,7 +74,7 @@ export function Hero() {
               />
             );
           })}
-          <div className="absolute inset-0 z-[3] hidden md:block" style={{ background: `linear-gradient(90deg, ${veu} 0%, color-mix(in oklab, ${veu} 70%, transparent) 30%, transparent 38%), linear-gradient(0deg, color-mix(in oklab, ${veu} 85%, transparent) 0%, transparent 30%)` }} />
+          <div className="pointer-events-none absolute inset-0 z-[3] hidden md:block" style={{ background: `linear-gradient(90deg, ${veu} 0%, color-mix(in oklab, ${veu} 95%, transparent) 5%, color-mix(in oklab, ${veu} 72%, transparent) 12%, color-mix(in oklab, ${veu} 30%, transparent) 21%, transparent 34%), linear-gradient(0deg, color-mix(in oklab, ${veu} 85%, transparent) 0%, transparent 25%)` }} />
           <div className="absolute inset-0 z-[3] md:hidden" style={{ background: `linear-gradient(0deg, var(--hero-fundo) 0%, transparent 45%)` }} />
         </div>
 
@@ -91,8 +91,8 @@ export function Hero() {
         {/* Texto */}
         <div className="relative z-10 mt-[46svh] flex flex-1 flex-col px-5 md:mt-0 md:justify-center md:px-12 md:pb-24 md:max-w-[52%]">
           <p className="mb-4 text-sm font-medium tracking-wide">Medicina e Saúde · Sumaré – SP</p>
-          <h1 data-foco style={{ ["--i" as string]: 3 }} className="text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.98]">
-            Aqui começa a sua<br />transformação
+          <h1 data-foco style={{ ["--i" as string]: 3 }} className="text-[clamp(2.5rem,5vw,5rem)] leading-[1.03] tracking-[-0.035em]">
+            Aqui começa a sua transformação
           </h1>
           <p data-foco style={{ ["--i" as string]: 4 }} className="mt-6 max-w-md text-[17px] leading-relaxed text-primary-foreground/80">
             14 anos proporcionando autoestima.
