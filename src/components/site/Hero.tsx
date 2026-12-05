@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 const slides = [
-  { id: "apresentacao", nome: "Dra. Luciana", img: "/img/luciana-capa-01-tratada.svg", frase: "Cuidado, saúde e autoestima." },
-  { id: "planejamento", nome: "Planejamento", img: "/img/luciana-capa-02-tratada.svg", frase: "Cada sorriso merece atenção individual." },
-  { id: "acolhimento", nome: "Acolhimento", img: "/img/luciana-capa-03-tratada.svg", frase: "Sua saúde bucal é nossa prioridade." },
+  { id: "apresentacao", nome: "Dra. Luciana", img: "/img/luciana-capa-01.webp", frase: "Cuidado, saúde e autoestima." },
+  { id: "planejamento", nome: "Planejamento", img: "/img/luciana-capa-02.webp", frase: "Cada sorriso merece atenção individual." },
+  { id: "acolhimento", nome: "Acolhimento", img: "/img/luciana-capa-03.webp", frase: "Sua saúde bucal é nossa prioridade." },
 ];
 import { BotaoPilula, Dente } from "./ui";
 
