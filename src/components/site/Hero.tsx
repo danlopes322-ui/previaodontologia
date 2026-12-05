@@ -90,21 +90,22 @@ export function Hero() {
           <a href="#inicio" data-foco style={{ ["--i" as string]: 1 }} className="flex items-center gap-2 text-[17px] font-medium tracking-tight">
             <Dente className="size-6" /> Dra. Lia Prudente
           </a>
-          <a href="#contato" data-foco style={{ ["--i" as string]: 2 }} className="rounded-full bg-background px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-primary hover:text-primary-foreground">
+          <a href="https://wa.me/5519981776328" data-foco style={{ ["--i" as string]: 2 }} className="rounded-full bg-background px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-primary hover:text-primary-foreground">
             Falar comigo
           </a>
         </header>
 
         {/* Texto */}
         <div className="relative z-10 mt-[46svh] flex flex-1 flex-col px-5 md:mt-0 md:justify-center md:px-12 md:pb-24">
+          <p className="mb-4 text-sm font-medium tracking-wide">Medicina e Saúde · Sumaré – SP</p>
           <h1 data-foco style={{ ["--i" as string]: 3 }} className="text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.98]">
-            Cuido do seu sorriso<br />do começo ao fim
+            Aqui começa a sua<br />transformação
           </h1>
           <p data-foco style={{ ["--i" as string]: 4 }} className="mt-6 max-w-md text-[17px] leading-relaxed text-primary-foreground/80">
-            Sou cirurgiã-dentista e atendo no meu consultório, uma pessoa por horário. Quem examina, planeja e acompanha é sempre eu.
+            14 anos proporcionando autoestima.
           </p>
           <div data-foco style={{ ["--i" as string]: 5 }} className="mt-8">
-            <BotaoPilula href="#contato">Agendar avaliação</BotaoPilula>
+            <BotaoPilula href="#contato">Agende a sua avaliação</BotaoPilula>
           </div>
         </div>
 
