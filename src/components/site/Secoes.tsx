@@ -94,7 +94,7 @@ export function Consulta() {
               <p className="text-sm text-muted-foreground">{CRO}</p>
             </div>
             <p className="text-[15px] leading-relaxed">Prefere conversar antes de vir? Marque 15 minutos comigo por vídeo para saber como é a consulta e o que trazer.</p>
-            <div><BotaoPilula href="#contato" variante="acento">Agendar conversa</BotaoPilula></div>
+            <div><BotaoPilula href="https://wa.me/5519981776328" variante="acento">Agendar conversa</BotaoPilula></div>
           </div>
         </div>
       </div>
@@ -272,6 +272,7 @@ export function Contato() {
     e.preventDefault();
     if (tel.replace(/\D/g, "").length < 10) { setErro(false); requestAnimationFrame(() => setErro(true)); return; }
     setOk(true);
+    window.location.href = "https://wa.me/5519981776328?text=" + encodeURIComponent("Olá! Gostaria de agendar uma avaliação. Meu WhatsApp: " + tel);
   };
   const col = "relative w-fit after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0 after:bg-current after:transition-all hover:after:w-full";
   return (
@@ -280,10 +281,10 @@ export function Contato() {
         <div className="mx-auto grid max-w-[1180px] gap-10 md:grid-cols-2">
           <h2 data-foco className="text-[clamp(2.4rem,5vw,4.4rem)] leading-[1]">Seu sorriso importa.<br />Fale comigo hoje.</h2>
           <div data-foco style={i(1)} className="md:pt-3">
-            <p className="max-w-md text-[17px] leading-relaxed text-muted-foreground">Deixe seu WhatsApp e eu mesma respondo para combinar o melhor horário da avaliação.</p>
+            <p className="max-w-md text-[17px] leading-relaxed text-muted-foreground">Agende sua avaliação pelo WhatsApp e combine o melhor horário para seu atendimento.</p>
             {ok ? (
               <div className="mt-6 rounded-3xl bg-background p-5">
-                <p>Anotado. Eu chamo você no número {tel} em até um dia útil.</p>
+                <p>Continue seu agendamento pelo WhatsApp.</p>
                 <button type="button" onClick={() => setOk(false)} className="mt-3 text-sm text-primary underline-offset-4 hover:underline">Corrigir o número</button>
               </div>
             ) : (
@@ -300,10 +301,10 @@ export function Contato() {
         <div className="mx-auto mt-24 grid max-w-[1180px] gap-10 border-t border-border pt-12 md:grid-cols-[1fr_1fr_1fr_1.5fr]">
           <div><p className="text-sm text-muted-foreground">Site</p><ul className="mt-4 space-y-2">{[["Sobre mim", "#sobre"], ["Primeira consulta", "#consulta"], ["Por que comigo", "#motivos"], ["Conteúdo", "#conteudo"]].map(([l, h]) => <li key={h}><a className={col} href={h}>{l}</a></li>)}</ul></div>
           <div><p className="text-sm text-muted-foreground">Tratamentos</p><ul className="mt-4 space-y-2">{tratamentos.map((t) => <li key={t.id}><a className={col} href={`#tratamento-${t.id}`} onClick={(e) => { e.preventDefault(); history.replaceState(null, "", `#tratamento-${t.id}`); window.dispatchEvent(new HashChangeEvent("hashchange")); document.getElementById("inicio")?.scrollIntoView({ behavior: "smooth" }); }}>{t.nome}</a></li>)}</ul></div>
-          <div><p className="text-sm text-muted-foreground">Atendimento</p><ul className="mt-4 space-y-2 text-[15px]"><li>Seg. a sex., 8h às 18h</li><li>Sáb., 8h às 12h</li><li>[preencher endereço]</li></ul></div>
+          <div><p className="text-sm text-muted-foreground">Atendimento</p><ul className="mt-4 space-y-2 text-[15px]"><li>Seg. a sex., 8h às 18h</li><li>Sáb., 8h às 12h</li><li>Sumaré – SP</li></ul></div>
           <div>
-            <p className="text-sm text-muted-foreground">E-mail</p>
-            <a href="mailto:contato@liaprudente.com.br" className="mt-4 block text-2xl font-medium tracking-tight hover:text-primary md:text-3xl">contato@liaprudente.com.br</a>
+            <p className="text-sm text-muted-foreground">WhatsApp</p>
+            <a href="https://wa.me/5519981776328" className="mt-4 block text-2xl font-medium tracking-tight hover:text-primary md:text-3xl">(19) 98177-6328</a>
             <div className="mt-6 flex gap-2">
               {[Instagram, Youtube, Linkedin].map((I, n) => <a key={n} href="#contato" aria-label="Rede social" className="grid size-11 place-items-center rounded-full bg-background transition-all hover:-translate-y-1 hover:text-primary"><I className="size-4" /></a>)}
             </div>
