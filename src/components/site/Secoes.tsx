@@ -13,8 +13,8 @@ export function Sobre() {
         <div><Etiqueta>Sobre a clínica</Etiqueta><img data-foco src="/img/odonto-amizade-placa.webp" alt="Placa da Clínica Odonto Amizade" onError={(e) => { e.currentTarget.onerror = null; if (!e.currentTarget.src.endsWith("/img/luciana-protese.webp")) e.currentTarget.src = "/img/luciana-protese.webp"; }} className="mt-6 aspect-[3/2] w-full rounded-3xl bg-[#F8FBFC] object-contain" loading="lazy" /><div className="mt-6 border-l-2 border-[#85A9B0] pl-4"><p className="text-5xl font-medium text-[#214D59]">Mais de 14 anos</p><p className="mt-2 text-muted-foreground">Proporcionando autoestima</p></div></div>
         <div>
           <h2 className="text-[clamp(1.75rem,3.6vw,2.9rem)] font-medium leading-tight">Seja bem-vindo(a) à Clínica <span className="text-[#214D59]">Odonto Amizade!</span></h2>
-          <p className="mt-6 text-lg leading-relaxed text-muted-foreground">Aqui, nossa prioridade é você. Trabalhamos com dedicação para cuidar da sua saúde bucal, restabelecer seu sorriso e oferecer uma experiência acolhedora.</p>
-          <p className="mt-4 text-lg leading-relaxed text-muted-foreground">Valorizamos suas necessidades, suas escolhas e seu bem-estar em cada etapa do atendimento. Estamos no Parque da Amizade (Nova Veneza), em Sumaré, com mais de 14 anos de atuação na região.</p>
+          <p className="mt-6 text-lg leading-relaxed text-muted-foreground">Um sorriso saudável vai além da estética: está relacionado ao conforto, à mastigação, à autoestima e à qualidade de vida. Na Odonto Amizade, reunimos cuidados preventivos, tratamentos restauradores e soluções estéticas para diferentes necessidades, sempre com avaliação individual.</p>
+          <p className="mt-4 text-lg leading-relaxed text-muted-foreground">Há mais de 14 anos no Parque da Amizade, em Nova Veneza, Sumaré, nossa proposta é acolher cada paciente com atenção, esclarecer dúvidas e construir um planejamento que respeite suas necessidades e expectativas.</p>
           <div className="mt-8"><a href="https://wa.me/5519981776328" className="inline-flex items-center gap-4 rounded-full bg-[#214D59] py-2 pl-5 pr-2 font-medium text-white transition-colors hover:bg-[#306473]">Agende sua avaliação<span className="grid size-9 place-items-center rounded-full bg-white text-[#214D59]"><ArrowRight className="size-4" /></span></a></div>
         </div>
       </div>
@@ -22,7 +22,7 @@ export function Sobre() {
   );
 }
 
-const detalhes: Record<string,string> = {"facetas":"As facetas de resina podem ser indicadas para alterações de formato, pequenas irregularidades e questões estéticas. A avaliação considera a estrutura dental e a mordida.","lentes":"Lâminas cerâmicas planejadas individualmente para determinadas alterações estéticas. A indicação depende da saúde dos dentes e da quantidade de estrutura dental disponível.","implantes":"Alternativa para repor dentes ausentes, com planejamento baseado na saúde bucal, condições ósseas e saúde geral.","gengivoplastia":"Procedimento de remodelação do contorno gengival, quando indicado após avaliação da saúde periodontal e das proporções do sorriso.","ortodontia":"Tratamento voltado ao alinhamento dos dentes e à correção de alterações da mordida, conforme diagnóstico individual."};
+const detalhes: Record<string,string> = {"facetas":"Aplicadas diretamente sobre a superfície dental, as facetas de resina permitem corrigir determinadas alterações de formato, cor e pequenas irregularidades. O planejamento considera a preservação dos dentes, a mordida e a manutenção ao longo do tempo.","lentes":"Lâminas finas de cerâmica planejadas para modificar aspectos estéticos do sorriso, como formato e proporções. A indicação exige avaliação da estrutura dental, da saúde gengival e da oclusão.","implantes":"Os implantes podem substituir raízes de dentes ausentes e servir de suporte para próteses. O planejamento considera a condição óssea, a saúde geral e bucal e as etapas de cicatrização.","gengivoplastia":"Remodelação do contorno gengival para casos em que a proporção entre dentes e gengiva pode ser aprimorada. A indicação depende da avaliação periodontal e das características anatômicas.","ortodontia":"A ortodontia busca melhorar o alinhamento dos dentes e a relação entre as arcadas. A escolha do aparelho e o tempo de tratamento dependem do diagnóstico e do acompanhamento individual.","clareamento":"Tratamento que busca reduzir determinadas alterações de cor dos dentes naturais. A técnica é escolhida após avaliação da sensibilidade, das restaurações existentes e da saúde bucal.","proteses":"Próteses podem contribuir para recuperar a mastigação, a fala e a estética quando há perda ou comprometimento de dentes. O tipo de reabilitação é definido conforme as condições de cada paciente.","siso":"A remoção dos terceiros molares pode ser indicada em situações específicas, como falta de espaço, inflamações recorrentes ou alterações identificadas em exames. Nem todo siso precisa ser extraído.","geral":"Avaliações periódicas, orientações de higiene, prevenção e cuidados clínicos ajudam a identificar alterações precocemente e a manter a saúde dos dentes e gengivas."};
 
 export function Procedimentos() {
   return (
@@ -30,18 +30,18 @@ export function Procedimentos() {
       <div className="rounded-[28px] bg-gelo px-5 py-20 md:px-8">
         <div className="mx-auto max-w-[1240px]">
           <Etiqueta>Nossos procedimentos</Etiqueta>
-          <div className="mt-6 grid items-center gap-6 md:grid-cols-2"><h2 className="text-[clamp(2.2rem,4.5vw,3.8rem)] leading-tight">Cuidado completo para o seu sorriso</h2><figure data-foco><img src="/img/odonto-premium-01.webp" alt="Imagem ilustrativa de atendimento odontológico" className="aspect-[4/3] w-full rounded-3xl bg-[#F8FBFC] object-contain" loading="lazy" /><figcaption className="mt-2 text-xs text-muted-foreground">Ilustração de atendimento odontológico.</figcaption></figure></div>
+          <div className="mt-6 grid items-center gap-6 md:grid-cols-2"><div><h2 className="text-[clamp(2.2rem,4.5vw,3.8rem)] leading-tight">Cuidado completo para o seu sorriso</h2><p className="mt-5 text-lg leading-relaxed text-muted-foreground">Da prevenção à reabilitação oral, conheça as possibilidades de tratamento. Cada indicação é definida após avaliação odontológica, considerando saúde, função e estética.</p></div><figure data-foco><img src="/img/odonto-premium-01.webp" alt="Imagem ilustrativa de atendimento odontológico" className="aspect-[4/3] w-full rounded-3xl bg-[#F8FBFC] object-contain" loading="lazy" /><figcaption className="mt-2 text-xs text-muted-foreground">Ilustração de atendimento odontológico.</figcaption></figure></div>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {tratamentos.filter(t => t.id !== "avaliacao").map(t => (
               <article key={t.id} data-foco className="premium-card flex min-w-0 flex-col rounded-3xl bg-background p-7">
                 <Dente className="size-9 text-primary" />
                 <h3 className="mt-6 text-2xl font-medium">{t.nome}</h3>
                 <p className="mt-3 flex-1 text-muted-foreground">{detalhes[t.id] ?? t.frase}</p>
-                <a className="mt-6 font-medium text-primary" href={"https://wa.me/5519981776328?text=" + encodeURIComponent("Olá! Gostaria de saber mais sobre " + t.nome)}>Consultar sobre o tratamento →</a>
+                <a className="mt-6 font-medium text-primary" href="#agendamento" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent("odonto:procedimento", {detail:t.id})); document.getElementById("agendamento")?.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); }}>Consultar sobre o tratamento →</a>
               </article>
             ))}
           </div>
-          <p className="mt-8 text-muted-foreground">E muito mais! Consulte nossa equipe para conhecer as opções de tratamento.</p>
+          <p className="mt-8 text-muted-foreground">Cada sorriso tem necessidades próprias. Agende uma avaliação para conhecer as alternativas, esclarecer dúvidas e compreender as etapas do cuidado indicado para você.</p>
         </div>
       </div>
     </section>
