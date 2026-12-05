@@ -28,7 +28,7 @@ export function Procedimentos() {
       <div className="rounded-[28px] bg-gelo px-5 py-20 md:px-8">
         <div className="mx-auto max-w-[1240px]">
           <Etiqueta>Nossos procedimentos</Etiqueta>
-          <div className="mt-6 grid items-center gap-6 md:grid-cols-2"><h2 className="text-[clamp(2.2rem,4.5vw,3.8rem)] leading-tight">Cuidado completo para o seu sorriso</h2><img data-foco src="/img/luciana-atendimento.webp" alt="Dra. Luciana durante atendimento odontológico" className="aspect-[4/3] w-full rounded-3xl object-cover object-top" loading="lazy" /></div>
+          <div className="mt-6 grid items-center gap-6 md:grid-cols-2"><h2 className="text-[clamp(2.2rem,4.5vw,3.8rem)] leading-tight">Cuidado completo para o seu sorriso</h2><img data-foco src="/img/luciana-atendimento-tratada.svg" alt="Dra. Luciana durante atendimento odontológico" className="aspect-[4/3] w-full rounded-3xl object-cover object-top" loading="lazy" /></div>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {tratamentos.filter(t => t.id !== "avaliacao").map(t => (
               <article key={t.id} data-foco className="flex flex-col rounded-3xl bg-background p-7">
@@ -307,7 +307,7 @@ export function Contato() {
         </div>
 
         <div className="mx-auto mt-24 grid max-w-[1180px] gap-10 border-t border-border pt-12 md:grid-cols-[1fr_1fr_1fr_1.5fr]">
-          <div><p className="text-sm text-muted-foreground">Site</p><ul className="mt-4 space-y-2">{[["Sobre a clínica", "#sobre"], ["Procedimentos", "#motivos"], ["Agendamento", "#contato"]].map(([l, h]) => <li key={h}><a className={col} href={h}>{l}</a></li>)}</ul></div>
+          <div><p className="text-sm text-muted-foreground">Site</p><ul className="mt-4 space-y-2">{[["Sobre a clínica", "#sobre"], ["Dra. Luciana", "#profissional"], ["Procedimentos", "#motivos"], ["Perguntas frequentes", "#duvidas"], ["Agendamento", "#contato"]].map(([l, h]) => <li key={h}><a className={col} href={h}>{l}</a></li>)}</ul></div>
           <div><p className="text-sm text-muted-foreground">Tratamentos</p><ul className="mt-4 space-y-2">{tratamentos.map((t) => <li key={t.id}><a className={col} href={"https://wa.me/5519981776328?text=" + encodeURIComponent("Olá! Gostaria de saber mais sobre " + t.nome)}>{t.nome}</a></li>)}</ul></div>
           <div><p className="text-sm text-muted-foreground">Atendimento</p><ul className="mt-4 space-y-2 text-[15px]"><li>Consulte os horários pelo WhatsApp</li><li>Sumaré – SP</li></ul></div>
           <div>
@@ -338,7 +338,7 @@ export function BarraFixa() {
       const y = window.scrollY;
       setVer(y > window.innerHeight * 0.9 && y < ult);
       ult = y;
-      const ids = ["sobre", "consulta", "motivos", "conteudo", "contato"];
+      const ids = ["sobre", "profissional", "motivos", "jornada", "duvidas", "contato"];
       let a = "";
       ids.forEach((id) => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < window.innerHeight * 0.4) a = id; });
       setSec(a);
@@ -346,7 +346,7 @@ export function BarraFixa() {
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
-  const links = [["Sobre", "sobre"], ["Procedimentos", "motivos"]];
+  const links = [["Sobre", "sobre"], ["Dra. Luciana", "profissional"], ["Procedimentos", "motivos"], ["Dúvidas", "duvidas"]];
   return (
     <nav className={`fixed left-1/2 top-4 z-50 flex -translate-x-1/2 items-center gap-1 rounded-full bg-background p-1.5 pl-4 shadow-lg ring-1 ring-border transition-all duration-500 ${ver ? "translate-y-0 opacity-100" : "-translate-y-24 opacity-0"}`}>
       <a href="#inicio" className="mr-3 flex items-center gap-2 text-sm font-medium"><Dente className="size-5 text-primary" />Odonto Amizade</a>
