@@ -10,12 +10,12 @@ export function Sobre() {
   return (
     <section id="sobre" className="mx-auto max-w-[1240px] px-5 py-24 md:px-8 md:py-36">
       <div className="grid gap-10 md:grid-cols-[1fr_2.2fr]">
-        <div><Etiqueta>Sobre a clínica</Etiqueta><img data-foco src="/img/luciana-protese.webp" alt="Dra. Luciana apresentando um modelo dentário" className="mt-6 aspect-[3/2] w-full rounded-3xl object-cover" loading="lazy" /><p className="mt-6 text-5xl font-medium text-primary">14 anos</p><p className="mt-2 text-muted-foreground">Proporcionando autoestima</p></div>
+        <div><Etiqueta>Sobre a clínica</Etiqueta><img data-foco src="/img/odonto-amizade-placa.webp" alt="Placa da Clínica Odonto Amizade" onError={(e) => { e.currentTarget.onerror = null; if (!e.currentTarget.src.endsWith("/img/luciana-protese.webp")) e.currentTarget.src = "/img/luciana-protese.webp"; }} className="mt-6 aspect-[3/2] w-full rounded-3xl bg-[#f3eeea] object-contain" loading="lazy" /><div className="mt-6 border-l-2 border-[#76517b] pl-4"><p className="text-5xl font-medium text-[#493050]">14 anos</p><p className="mt-2 text-muted-foreground">Proporcionando autoestima</p></div></div>
         <div>
-          <h2 className="text-[clamp(1.75rem,3.6vw,2.9rem)] font-medium leading-tight">Seja bem-vindo(a) à Clínica Odonto Amizade!</h2>
+          <h2 className="text-[clamp(1.75rem,3.6vw,2.9rem)] font-medium leading-tight">Seja bem-vindo(a) à Clínica <span className="text-[#493050]">Odonto Amizade!</span></h2>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">Aqui, nossa prioridade é você. Trabalhamos com dedicação para cuidar da sua saúde bucal, restabelecer seu sorriso e oferecer uma experiência acolhedora.</p>
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground">Valorizamos suas necessidades, suas escolhas e seu bem-estar em cada etapa do atendimento.</p>
-          <div className="mt-8"><BotaoPilula href="https://wa.me/5519981776328" variante="acento">Agende sua avaliação</BotaoPilula></div>
+          <div className="mt-8"><a href="https://wa.me/5519981776328" className="inline-flex items-center gap-4 rounded-full bg-[#493050] py-2 pl-5 pr-2 font-medium text-white transition-colors hover:bg-[#65416b]">Agende sua avaliação<span className="grid size-9 place-items-center rounded-full bg-white text-[#493050]"><ArrowRight className="size-4" /></span></a></div>
         </div>
       </div>
     </section>
