@@ -10,7 +10,7 @@ export function Sobre() {
   return (
     <section id="sobre" className="mx-auto max-w-[1240px] px-5 py-24 md:px-8 md:py-36">
       <div className="grid gap-10 md:grid-cols-[1fr_2.2fr]">
-        <div><Etiqueta>Sobre a clínica</Etiqueta><img data-foco src="/img/odonto-amizade-placa.webp" alt="Placa da Clínica Odonto Amizade" onError={(e) => { e.currentTarget.onerror = null; if (!e.currentTarget.src.endsWith("/img/luciana-protese-tratada.svg")) e.currentTarget.src = "/img/luciana-protese-tratada.svg"; }} className="mt-6 aspect-[3/2] w-full rounded-3xl bg-[#f3eeea] object-contain" loading="lazy" /><div className="mt-6 border-l-2 border-[#76517b] pl-4"><p className="text-5xl font-medium text-[#493050]">14 anos</p><p className="mt-2 text-muted-foreground">Proporcionando autoestima</p></div></div>
+        <div><Etiqueta>Sobre a clínica</Etiqueta><img data-foco src="/img/odonto-amizade-placa.webp" alt="Placa da Clínica Odonto Amizade" onError={(e) => { e.currentTarget.onerror = null; if (!e.currentTarget.src.endsWith("/img/luciana-protese.webp")) e.currentTarget.src = "/img/luciana-protese.webp"; }} className="mt-6 aspect-[3/2] w-full rounded-3xl bg-[#f3eeea] object-contain" loading="lazy" /><div className="mt-6 border-l-2 border-[#76517b] pl-4"><p className="text-5xl font-medium text-[#493050]">14 anos</p><p className="mt-2 text-muted-foreground">Proporcionando autoestima</p></div></div>
         <div>
           <h2 className="text-[clamp(1.75rem,3.6vw,2.9rem)] font-medium leading-tight">Seja bem-vindo(a) à Clínica <span className="text-[#493050]">Odonto Amizade!</span></h2>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">Aqui, nossa prioridade é você. Trabalhamos com dedicação para cuidar da sua saúde bucal, restabelecer seu sorriso e oferecer uma experiência acolhedora.</p>
@@ -28,8 +28,7 @@ export function Procedimentos() {
       <div className="rounded-[28px] bg-gelo px-5 py-20 md:px-8">
         <div className="mx-auto max-w-[1240px]">
           <Etiqueta>Nossos procedimentos</Etiqueta>
-          <div className="mt-6 grid items-center gap-6 md:grid-cols-2"><h2 className="text-[clamp(2.2rem,4.5vw,3.8rem)] leading-tight">Cuidado completo para o seu sorriso</h2><img data-foco src="/img/luciana-atendimento-tratada.svg" alt="Dra. Luciana durante atendimento odontológico" className="mx-auto max-h-[490px] w-full rounded-3xl bg-[#eee7e9] object-contain" loading="lazy" /></div>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2"><figure data-foco className="overflow-hidden rounded-3xl bg-background"><img src="/img/luciana-protese-tratada.svg" alt="Modelo dentário apresentado pela Dra. Luciana" className="aspect-[3/2] w-full object-contain" loading="lazy" /></figure><figure data-foco className="overflow-hidden rounded-3xl bg-[#eee7e9]"><img src="/img/luciana-capa-02-tratada.svg" alt="Dra. Luciana no consultório" className="aspect-[3/2] w-full object-contain" loading="lazy" /></figure></div>
+          <div className="mt-6 grid items-center gap-6 md:grid-cols-2"><h2 className="text-[clamp(2.2rem,4.5vw,3.8rem)] leading-tight">Cuidado completo para o seu sorriso</h2><img data-foco src="/img/luciana-atendimento.webp" alt="Dra. Luciana durante atendimento odontológico" className="aspect-[4/3] w-full rounded-3xl object-cover object-top" loading="lazy" /></div>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {tratamentos.filter(t => t.id !== "avaliacao").map(t => (
               <article key={t.id} data-foco className="flex flex-col rounded-3xl bg-background p-7">
