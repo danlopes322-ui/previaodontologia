@@ -82,14 +82,14 @@
 
 :root {
   --radius: 1.25rem;
-  --papel: oklch(0.98580 0.00451 78.30);
-  --gelo: oklch(0.91081 0.01778 73.07);
-  --tinta: oklch(0.33104 0.01219 51.76);
-  --tinta-2: oklch(0.46343 0.02137 53.62);
-  --acento-forte: oklch(0.46872 0.03149 54.03);
-  --acento-claro: oklch(0.69969 0.05666 75.90);
-  --hero-fundo: oklch(0.98580 0.00451 78.30);
-  --hero-veu: oklch(0.33104 0.01219 51.76);
+  --papel: oklch(0.98610 0.00346 219.53);
+  --gelo: oklch(0.93642 0.01144 217.55);
+  --tinta: oklch(0.31349 0.03842 217.37);
+  --tinta-2: oklch(0.48199 0.03339 218.71);
+  --acento-forte: oklch(0.47383 0.06033 219.13);
+  --acento-claro: oklch(0.71057 0.04051 210.79);
+  --hero-fundo: oklch(0.98610 0.00346 219.53);
+  --hero-veu: oklch(0.31349 0.03842 217.37);
   --macio: cubic-bezier(0.22, 1, 0.36, 1);
   --vai-volta: cubic-bezier(0.65, 0, 0.35, 1);
   --background: var(--papel);
@@ -98,19 +98,19 @@
   --card-foreground: var(--tinta);
   --popover: var(--papel);
   --popover-foreground: var(--tinta);
-  --primary: oklch(0.39441 0.02056 46.24);
+  --primary: oklch(0.39458 0.05221 218.25);
   --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.95185 0.01137 71.90);
+  --secondary: oklch(0.96245 0.00793 216.62);
   --secondary-foreground: var(--tinta);
   --muted: var(--gelo);
   --muted-foreground: var(--tinta-2);
-  --accent: oklch(0.95185 0.01137 71.90);
+  --accent: oklch(0.96245 0.00793 216.62);
   --accent-foreground: var(--tinta);
   --destructive: oklch(0.6 0.2 27);
   --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.86097 0.02501 71.43);
-  --input: oklch(0.86097 0.02501 71.43);
-  --ring: oklch(0.53013 0.05729 73.78);
+  --border: oklch(0.88178 0.02152 215.27);
+  --input: oklch(0.88178 0.02152 215.27);
+  --ring: oklch(0.49720 0.05787 214.84);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -208,13 +208,13 @@ section[id] { scroll-margin-top: 88px; }
 body { overflow-x: clip; }
 :focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
 .premium-card { border: 1px solid var(--border); transition: box-shadow .35s ease, border-color .35s ease, translate .35s var(--macio); }
-@media (hover:hover) and (pointer:fine) { .premium-card:hover { translate: 0 -5px; box-shadow: 0 16px 38px oklch(0.33 0.025 55 / 9%); border-color: var(--acento-claro); } }
+@media (hover:hover) and (pointer:fine) { .premium-card:hover { translate: 0 -5px; box-shadow: 0 16px 38px oklch(0.31 0.045 220 / 9%); border-color: var(--acento-claro); } }
 .whatsapp-premium { isolation:isolate; }
 .whatsapp-premium::before { content:""; position:absolute; inset:0; border:2px solid #25D366; border-radius:50%; z-index:-1; animation:wa-pulse 3s ease-out infinite; pointer-events:none; }
 @keyframes wa-pulse { 0%, 60%,100% { opacity:0; scale:1; } 12% { opacity:.55; } 50% { opacity:0; scale:1.38; } }
 @media (prefers-reduced-motion: reduce) { .motion-ready [data-foco]:not(.em-foco) { opacity:1; filter:none; transform:none; } .motion-ready [data-foco], .premium-card, #inicio img { transition:none!important; } .whatsapp-premium::before { animation:none; } .premium-card:hover { translate:none; } #inicio [style*="crescer"] { animation:none!important; } }
 
-/* Luxo Natural: rodapé em café e detalhes champagne. */
-#contato .luxo-footer { background:#50433D; color:#FCFAF7; border-radius:24px; padding:clamp(20px,4vw,48px); }
-#contato .luxo-footer .text-muted-foreground { color:#E9E0D5; }
-#contato .luxo-footer a:hover { color:#E9E0D5; }
+/* Azul Petróleo Elegance: rodapé azul profundo e detalhes suaves. */
+#contato .luxo-footer { background:#214D59; color:#F8FBFC; border-radius:24px; padding:clamp(20px,4vw,48px); }
+#contato .luxo-footer .text-muted-foreground { color:#E2ECEF; }
+#contato .luxo-footer a:hover { color:#E2ECEF; }
