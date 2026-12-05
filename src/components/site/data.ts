@@ -1,10 +1,11 @@
 export const CRO = "CRO 21.870";
 export const tratamentos = [
-  { id: "avaliacao", nome: "Avaliação", img: "/img/hero-avaliacao.jpg", frase: "A primeira consulta dura 50 minutos: escuta, exame e plano por escrito." },
-  { id: "clareamento", nome: "Clareamento", img: "/img/hero-clareamento.jpg", frase: "Escolho a cor com você, na escala, antes de começar." },
-  { id: "lentes", nome: "Lentes", img: "/img/hero-lentes.jpg", frase: "Cada lente é planejada no molde digital antes de chegar à sua boca." },
-  { id: "implantes", nome: "Implantes", img: "/img/hero-implantes.jpg", frase: "Do exame de imagem ao último retorno, quem acompanha sou eu." },
-  { id: "alinhadores", nome: "Alinhadores", img: "/img/hero-alinhadores.jpg", frase: "Placas transparentes, trocadas por etapa, com revisão marcada." },
+  { id: "avaliacao", nome: "Avaliação", img: "/img/hero-avaliacao.jpg", frase: "Conheça as opções de cuidado para o seu sorriso." },
+  { id: "facetas", nome: "Facetas de resina", img: "/img/hero-lentes.jpg", frase: "Avaliação individual para melhorias estéticas do sorriso." },
+  { id: "lentes", nome: "Lentes de porcelana", img: "/img/hero-lentes.jpg", frase: "Planejamento estético conforme as necessidades de cada paciente." },
+  { id: "implantes", nome: "Implantes", img: "/img/hero-implantes.jpg", frase: "Alternativas para reabilitação de dentes perdidos." },
+  { id: "gengivoplastia", nome: "Gengivoplastia", img: "/img/consultorio.jpg", frase: "Avaliação do contorno gengival e das indicações do procedimento." },
+  { id: "ortodontia", nome: "Ortodontia", img: "/img/hero-alinhadores.jpg", frase: "Cuidado com o alinhamento dentário e a mordida." },
 ];
 export const depoimentos = [
   { fala: "Ela explicou cada etapa antes de começar e me entregou o plano por escrito. Eu sabia o que ia acontecer em cada consulta.", trat: "Alinhadores", ano: "2021", img: "/img/bancada.jpg" },
