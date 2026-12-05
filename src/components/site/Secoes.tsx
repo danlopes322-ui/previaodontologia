@@ -10,12 +10,12 @@ export function Sobre() {
   return (
     <section id="sobre" className="mx-auto max-w-[1240px] px-5 py-24 md:px-8 md:py-36">
       <div className="grid gap-10 md:grid-cols-[1fr_2.2fr]">
-        <div><Etiqueta>Sobre a clínica</Etiqueta><img data-foco src="/img/odonto-amizade-placa.webp" alt="Placa da Clínica Odonto Amizade" onError={(e) => { e.currentTarget.onerror = null; if (!e.currentTarget.src.endsWith("/img/luciana-protese.webp")) e.currentTarget.src = "/img/luciana-protese.webp"; }} className="mt-6 aspect-[3/2] w-full rounded-3xl bg-[#F8FBFC] object-contain" loading="lazy" /><div className="mt-6 border-l-2 border-[#85A9B0] pl-4"><p className="text-5xl font-medium text-[#214D59]">Mais de 14 anos</p><p className="mt-2 text-muted-foreground">Proporcionando autoestima</p></div></div>
+        <div><Etiqueta>Sobre a clínica</Etiqueta><img data-foco src="/img/odonto-amizade-placa.webp" alt="Placa da Clínica Odonto Amizade" onError={(e) => { e.currentTarget.onerror = null; if (!e.currentTarget.src.endsWith("/img/luciana-protese.webp")) e.currentTarget.src = "/img/luciana-protese.webp"; }} className="mt-6 aspect-[3/2] w-full rounded-3xl bg-[#FCFAF8] object-contain" loading="lazy" /><div className="mt-6 border-l-2 border-[#C4AD8F] pl-4"><p className="text-5xl font-medium text-[#483447]">Mais de 14 anos</p><p className="mt-2 text-muted-foreground">Proporcionando autoestima</p></div></div>
         <div>
-          <h2 className="text-[clamp(1.75rem,3.6vw,2.9rem)] font-medium leading-tight">Seja bem-vindo(a) à Clínica <span className="text-[#214D59]">Odonto Amizade!</span></h2>
+          <h2 className="text-[clamp(1.75rem,3.6vw,2.9rem)] font-medium leading-tight">Seja bem-vindo(a) à Clínica <span className="text-[#483447]">Odonto Amizade!</span></h2>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">Um sorriso saudável vai além da estética: está relacionado ao conforto, à mastigação, à autoestima e à qualidade de vida. Na Odonto Amizade, reunimos cuidados preventivos, tratamentos restauradores e soluções estéticas para diferentes necessidades, sempre com avaliação individual.</p>
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground">Há mais de 14 anos no Parque da Amizade, em Nova Veneza, Sumaré, nossa proposta é acolher cada paciente com atenção, esclarecer dúvidas e construir um planejamento que respeite suas necessidades e expectativas.</p>
-          <div className="mt-8"><a href="https://wa.me/5519981776328" className="inline-flex items-center gap-4 rounded-full bg-[#214D59] py-2 pl-5 pr-2 font-medium text-white transition-colors hover:bg-[#306473]">Agende sua avaliação<span className="grid size-9 place-items-center rounded-full bg-white text-[#214D59]"><ArrowRight className="size-4" /></span></a></div>
+          <div className="mt-8"><a href="https://wa.me/5519981776328" className="inline-flex items-center gap-4 rounded-full bg-[#483447] py-2 pl-5 pr-2 font-medium text-white transition-colors hover:bg-[#62485F]">Agende sua avaliação<span className="grid size-9 place-items-center rounded-full bg-white text-[#483447]"><ArrowRight className="size-4" /></span></a></div>
         </div>
       </div>
     </section>
@@ -30,7 +30,7 @@ export function Procedimentos() {
       <div className="rounded-[28px] bg-gelo px-5 py-20 md:px-8">
         <div className="mx-auto max-w-[1240px]">
           <Etiqueta>Nossos procedimentos</Etiqueta>
-          <div className="mt-6 grid items-center gap-6 md:grid-cols-2"><div><h2 className="text-[clamp(2.2rem,4.5vw,3.8rem)] leading-tight">Cuidado completo para o seu sorriso</h2><p className="mt-5 text-lg leading-relaxed text-muted-foreground">Da prevenção à reabilitação oral, conheça as possibilidades de tratamento. Cada indicação é definida após avaliação odontológica, considerando saúde, função e estética.</p></div><figure data-foco><img src="/img/odonto-premium-01.webp" alt="Imagem ilustrativa de atendimento odontológico" className="aspect-[4/3] w-full rounded-3xl bg-[#F8FBFC] object-contain" loading="lazy" /><figcaption className="mt-2 text-xs text-muted-foreground">Ilustração de atendimento odontológico.</figcaption></figure></div>
+          <div className="mt-6 grid items-center gap-6 md:grid-cols-2"><div><h2 className="text-[clamp(2.2rem,4.5vw,3.8rem)] leading-tight">Cuidado completo para o seu sorriso</h2><p className="mt-5 text-lg leading-relaxed text-muted-foreground">Da prevenção à reabilitação oral, conheça as possibilidades de tratamento. Cada indicação é definida após avaliação odontológica, considerando saúde, função e estética.</p></div><figure data-foco><img src="/img/odonto-premium-01.webp" alt="Imagem ilustrativa de atendimento odontológico" className="aspect-[4/3] w-full rounded-3xl bg-[#FCFAF8] object-contain" loading="lazy" /><figcaption className="mt-2 text-xs text-muted-foreground">Ilustração de atendimento odontológico.</figcaption></figure></div>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {tratamentos.filter(t => t.id !== "avaliacao").map(t => (
               <article key={t.id} data-foco className="premium-card flex min-w-0 flex-col rounded-3xl bg-background p-7">
@@ -341,7 +341,7 @@ export function BarraFixa() {
       const y = window.scrollY;
       setVer(y > window.innerHeight * 0.9 && y < ult);
       ult = y;
-      const ids = ["sobre", "profissional", "motivos", "jornada", "galeria", "duvidas", "contato"];
+      const ids = ["sobre", "profissional", "motivos", "jornada", "galeria", "duvidas", "agendamento", "contato"];
       let a = "";
       ids.forEach((id) => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < window.innerHeight * 0.4) a = id; });
       setSec(a);
@@ -351,12 +351,12 @@ export function BarraFixa() {
   }, []);
   const links = [["Sobre", "sobre"], ["Dra. Luciana", "profissional"], ["Procedimentos", "motivos"], ["Galeria", "galeria"], ["Dúvidas", "duvidas"]];
   return (
-    <nav className={`fixed left-1/2 top-4 z-50 flex -translate-x-1/2 items-center gap-1 rounded-full bg-background p-1.5 pl-4 shadow-lg ring-1 ring-border transition-all duration-500 ${ver ? "translate-y-0 opacity-100" : "-translate-y-24 opacity-0"}`}>
-      <a href="#inicio" className="mr-3 flex items-center gap-2 text-sm font-medium"><Dente className="size-5 text-primary" />Odonto Amizade</a>
+    <nav className={`fixed left-1/2 top-4 z-50 flex -translate-x-1/2 max-w-[calc(100vw-24px)] w-max items-center gap-1 rounded-full bg-background p-1.5 pl-4 shadow-lg ring-1 ring-border transition-all duration-500 ${ver ? "translate-y-0 opacity-100" : "-translate-y-24 opacity-0"}`}>
+      <a href="#inicio" className="mr-2 flex shrink-0 items-center gap-2 whitespace-nowrap text-sm font-medium"><Dente className="size-5 text-primary" />Odonto Amizade</a>
       {links.map(([l, id]) => (
-        <a key={id} href={`#${id}`} className={`hidden rounded-full px-3 py-2 text-sm transition-colors md:block ${sec === id ? "bg-gelo text-foreground" : "text-muted-foreground hover:text-foreground"}`}>{l}</a>
+        <a key={id} href={`#${id}`} className={`hidden shrink-0 whitespace-nowrap rounded-full px-3 py-2 text-sm transition-colors lg:block ${sec === id ? "bg-gelo text-foreground" : "text-muted-foreground hover:text-foreground"}`}>{l}</a>
       ))}
-      <a href="#contato" className="ml-2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-acento-forte">Agendar</a>
+      <a href="#agendamento" className="ml-2 shrink-0 whitespace-nowrap rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-acento-forte">Agendar</a>
     </nav>
   );
 }
