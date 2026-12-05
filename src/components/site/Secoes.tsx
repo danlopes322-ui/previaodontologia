@@ -30,7 +30,7 @@ export function Procedimentos() {
       <div className="rounded-[28px] bg-gelo px-5 py-20 md:px-8">
         <div className="mx-auto max-w-[1240px]">
           <Etiqueta>Nossos procedimentos</Etiqueta>
-          <div className="mt-6 grid items-center gap-6 md:grid-cols-2"><h2 className="text-[clamp(2.2rem,4.5vw,3.8rem)] leading-tight">Cuidado completo para o seu sorriso</h2><figure data-foco><img src="/img/odonto-premium-01.webp" alt="Imagem ilustrativa de atendimento odontológico" className="aspect-[4/3] w-full rounded-3xl bg-[#f3eeea] object-contain" loading="lazy" /><figcaption className="mt-2 text-xs text-muted-foreground">Imagem recriada por IA a partir de referência da clínica.</figcaption></figure></div>
+          <div className="mt-6 grid items-center gap-6 md:grid-cols-2"><h2 className="text-[clamp(2.2rem,4.5vw,3.8rem)] leading-tight">Cuidado completo para o seu sorriso</h2><figure data-foco><img src="/img/odonto-premium-01.webp" alt="Imagem ilustrativa de atendimento odontológico" className="aspect-[4/3] w-full rounded-3xl bg-[#f3eeea] object-contain" loading="lazy" /><figcaption className="mt-2 text-xs text-muted-foreground">Ilustração de atendimento odontológico.</figcaption></figure></div>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {tratamentos.filter(t => t.id !== "avaliacao").map(t => (
               <article key={t.id} data-foco className="premium-card flex min-w-0 flex-col rounded-3xl bg-background p-7">
