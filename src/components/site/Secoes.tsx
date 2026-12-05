@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowLeft, ArrowRight, Camera, Instagram, Linkedin, Mic, PhoneOff, User, X, Youtube } from "lucide-react";
+import { ArrowLeft, ArrowRight, Camera, Mic, PhoneOff, User, X } from "lucide-react";
 import { CRO, depoimentos, textos, tratamentos } from "./data";
 import { Varredura } from "./motion";
 import { BotaoPilula, Dente, Etiqueta } from "./ui";
@@ -10,29 +10,37 @@ export function Sobre() {
   return (
     <section id="sobre" className="mx-auto max-w-[1240px] px-5 py-24 md:px-8 md:py-36">
       <div className="grid gap-10 md:grid-cols-[1fr_2.2fr]">
-        <div className="flex flex-col gap-8">
-          <div><Etiqueta>Sobre mim</Etiqueta></div>
-          <div className="flex gap-3">
-            <img data-foco style={i(1)} src="/img/retrato.jpg" alt="Dra. Lia Prudente" className="h-36 w-28 rounded-2xl object-cover" />
-            <img data-foco style={i(2)} src="/img/hero-alinhadores.jpg" alt="Dra. Lia conferindo um alinhador" className="h-36 w-28 rounded-2xl object-cover object-right" />
-          </div>
+        <div><Etiqueta>Sobre a clínica</Etiqueta><p className="mt-6 text-5xl font-medium text-primary">14 anos</p><p className="mt-2 text-muted-foreground">Proporcionando autoestima</p></div>
+        <div>
+          <h2 className="text-[clamp(1.75rem,3.6vw,2.9rem)] font-medium leading-tight">Seja bem-vindo(a) à Clínica Odonto Amizade!</h2>
+          <p className="mt-6 text-lg leading-relaxed text-muted-foreground">Aqui, nossa prioridade é você. Trabalhamos com dedicação para cuidar da sua saúde bucal, restabelecer seu sorriso e oferecer uma experiência acolhedora.</p>
+          <p className="mt-4 text-lg leading-relaxed text-muted-foreground">Valorizamos suas necessidades, suas escolhas e seu bem-estar em cada etapa do atendimento.</p>
+          <div className="mt-8"><BotaoPilula href="https://wa.me/5519981776328" variante="acento">Agende sua avaliação</BotaoPilula></div>
         </div>
-        <Varredura
-          className="text-[clamp(1.75rem,3.6vw,2.9rem)] font-medium leading-[1.12] tracking-[-0.035em]"
-          texto="Sou cirurgiã-dentista há 14 anos e atendo cada paciente do primeiro exame ao último retorno. Aqui o tratamento tem nome e sobrenome."
-          depois={<p className="assinatura mt-6 font-script text-6xl text-primary">Lia Prudente</p>}
-        />
       </div>
-      <div className="mt-20 grid items-end gap-10 md:grid-cols-[2fr_1fr]">
-        <div className="grid grid-cols-3 gap-6 border-t border-border pt-8">
-          {[["14", "anos de consultório"], ["1", "profissional do exame ao retorno"], ["15 min", "de folga entre um horário e outro"]].map(([n, r], k) => (
-            <div key={r} data-foco style={i(k)}>
-              <p className="text-4xl font-medium tracking-tight md:text-6xl">{n}</p>
-              <p className="mt-2 text-sm text-muted-foreground">{r}</p>
-            </div>
-          ))}
+    </section>
+  );
+}
+
+export function Procedimentos() {
+  return (
+    <section id="motivos" className="px-3 pb-16">
+      <div className="rounded-[28px] bg-gelo px-5 py-20 md:px-8">
+        <div className="mx-auto max-w-[1240px]">
+          <Etiqueta>Nossos procedimentos</Etiqueta>
+          <h2 className="mt-6 text-[clamp(2.2rem,4.5vw,3.8rem)] leading-tight">Cuidado completo para o seu sorriso</h2>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {tratamentos.filter(t => t.id !== "avaliacao").map(t => (
+              <article key={t.id} data-foco className="flex flex-col rounded-3xl bg-background p-7">
+                <Dente className="size-9 text-primary" />
+                <h3 className="mt-6 text-2xl font-medium">{t.nome}</h3>
+                <p className="mt-3 flex-1 text-muted-foreground">{t.frase}</p>
+                <a className="mt-6 font-medium text-primary" href={"https://wa.me/5519981776328?text=" + encodeURIComponent("Olá! Gostaria de saber mais sobre " + t.nome)}>Saiba mais →</a>
+              </article>
+            ))}
+          </div>
+          <p className="mt-8 text-muted-foreground">E muito mais! Consulte nossa equipe para conhecer as opções de tratamento.</p>
         </div>
-        <img data-foco src="/img/bancada.jpg" alt="Plano impresso, modelo dos dentes e lupa na bancada" className="aspect-[4/3] w-full rounded-3xl object-cover" />
       </div>
     </section>
   );
@@ -279,7 +287,7 @@ export function Contato() {
     <section id="contato" className="px-3 pb-3">
       <div className="rounded-[28px] bg-gelo px-5 pt-20 md:px-12 md:pt-28">
         <div className="mx-auto grid max-w-[1180px] gap-10 md:grid-cols-2">
-          <h2 data-foco className="text-[clamp(2.4rem,5vw,4.4rem)] leading-[1]">Seu sorriso importa.<br />Fale comigo hoje.</h2>
+          <h2 data-foco className="text-[clamp(2.4rem,5vw,4.4rem)] leading-[1]">Seu sorriso importa.<br />Fale com nossa equipe.</h2>
           <div data-foco style={i(1)} className="md:pt-3">
             <p className="max-w-md text-[17px] leading-relaxed text-muted-foreground">Agende sua avaliação pelo WhatsApp e combine o melhor horário para seu atendimento.</p>
             {ok ? (
@@ -299,23 +307,21 @@ export function Contato() {
         </div>
 
         <div className="mx-auto mt-24 grid max-w-[1180px] gap-10 border-t border-border pt-12 md:grid-cols-[1fr_1fr_1fr_1.5fr]">
-          <div><p className="text-sm text-muted-foreground">Site</p><ul className="mt-4 space-y-2">{[["Sobre mim", "#sobre"], ["Primeira consulta", "#consulta"], ["Por que comigo", "#motivos"], ["Conteúdo", "#conteudo"]].map(([l, h]) => <li key={h}><a className={col} href={h}>{l}</a></li>)}</ul></div>
+          <div><p className="text-sm text-muted-foreground">Site</p><ul className="mt-4 space-y-2">{[["Sobre a clínica", "#sobre"], ["Procedimentos", "#motivos"], ["Agendamento", "#contato"]].map(([l, h]) => <li key={h}><a className={col} href={h}>{l}</a></li>)}</ul></div>
           <div><p className="text-sm text-muted-foreground">Tratamentos</p><ul className="mt-4 space-y-2">{tratamentos.map((t) => <li key={t.id}><a className={col} href={`#tratamento-${t.id}`} onClick={(e) => { e.preventDefault(); history.replaceState(null, "", `#tratamento-${t.id}`); window.dispatchEvent(new HashChangeEvent("hashchange")); document.getElementById("inicio")?.scrollIntoView({ behavior: "smooth" }); }}>{t.nome}</a></li>)}</ul></div>
-          <div><p className="text-sm text-muted-foreground">Atendimento</p><ul className="mt-4 space-y-2 text-[15px]"><li>Seg. a sex., 8h às 18h</li><li>Sáb., 8h às 12h</li><li>Sumaré – SP</li></ul></div>
+          <div><p className="text-sm text-muted-foreground">Atendimento</p><ul className="mt-4 space-y-2 text-[15px]"><li>Consulte os horários pelo WhatsApp</li><li>Sumaré – SP</li></ul></div>
           <div>
             <p className="text-sm text-muted-foreground">WhatsApp</p>
             <a href="https://wa.me/5519981776328" className="mt-4 block text-2xl font-medium tracking-tight hover:text-primary md:text-3xl">(19) 98177-6328</a>
-            <div className="mt-6 flex gap-2">
-              {[Instagram, Youtube, Linkedin].map((I, n) => <a key={n} href="#contato" aria-label="Rede social" className="grid size-11 place-items-center rounded-full bg-background transition-all hover:-translate-y-1 hover:text-primary"><I className="size-4" /></a>)}
-            </div>
+            
           </div>
         </div>
 
-        <p className="group mt-16 select-none text-center text-[clamp(4rem,19vw,17rem)] font-medium leading-[0.8] tracking-[-0.06em] text-border" aria-label="Prudente">
-          Pru<span className="text-muted-foreground/25 transition-colors duration-500 group-hover:text-primary">dente</span>
+        <p className="group mt-16 select-none text-center text-[clamp(2rem,10vw,9rem)] font-medium leading-[0.8] tracking-[-0.06em] text-border" aria-label="Odonto Amizade">
+          Odonto <span className="text-muted-foreground/25 transition-colors duration-500 group-hover:text-primary">Amizade</span>
         </p>
         <div className="mx-auto flex max-w-[1180px] flex-col gap-2 py-8 text-xs text-muted-foreground md:flex-row md:justify-between">
-          <span>© 2026 Dra. Lia Prudente · Cirurgiã-dentista · Clínica geral · {CRO}</span>
+          <span>© 2026 Clínica Odonto Amizade · Sumaré – SP</span>
           <a href="#inicio" className="hover:text-foreground">Voltar ao topo ↑</a>
         </div>
       </div>
@@ -340,10 +346,10 @@ export function BarraFixa() {
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
-  const links = [["Sobre", "sobre"], ["Consulta", "consulta"], ["Por que comigo", "motivos"], ["Conteúdo", "conteudo"]];
+  const links = [["Sobre", "sobre"], ["Procedimentos", "motivos"]];
   return (
     <nav className={`fixed left-1/2 top-4 z-50 flex -translate-x-1/2 items-center gap-1 rounded-full bg-background p-1.5 pl-4 shadow-lg ring-1 ring-border transition-all duration-500 ${ver ? "translate-y-0 opacity-100" : "-translate-y-24 opacity-0"}`}>
-      <a href="#inicio" className="mr-3 flex items-center gap-2 text-sm font-medium"><Dente className="size-5 text-primary" />Lia Prudente</a>
+      <a href="#inicio" className="mr-3 flex items-center gap-2 text-sm font-medium"><Dente className="size-5 text-primary" />Odonto Amizade</a>
       {links.map(([l, id]) => (
         <a key={id} href={`#${id}`} className={`hidden rounded-full px-3 py-2 text-sm transition-colors md:block ${sec === id ? "bg-gelo text-foreground" : "text-muted-foreground hover:text-foreground"}`}>{l}</a>
       ))}
