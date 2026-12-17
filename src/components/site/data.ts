@@ -1,4 +1,4 @@
-export const CRO = "CRO SP-CD-81905";
+﻿export const CRO = "CRO SP-CD-81905";
 export const tratamentos = [
   { id: "avaliacao", nome: "Avaliação", img: "/img/hero-avaliacao.jpg", frase: "Conheça as opções de cuidado para o seu sorriso." },
   { id: "facetas", nome: "Facetas de resina", img: "/img/hero-lentes.jpg", frase: "Avaliação individual para melhorias estéticas do sorriso." },
@@ -6,8 +6,11 @@ export const tratamentos = [
   { id: "implantes", nome: "Implantes dentários", img: "/img/hero-implantes.jpg", frase: "Alternativas para reabilitação de dentes perdidos." },
   { id: "gengivoplastia", nome: "Gengivoplastia", img: "/img/consultorio.jpg", frase: "Avaliação do contorno gengival e das indicações do procedimento." },
   { id: "ortodontia", nome: "Ortodontia", img: "/img/hero-alinhadores.jpg", frase: "Cuidado com o alinhamento dentário e a mordida." },
+  { id: "endodontia", nome: "Endodontia (tratamento de canal)", img: "/img/odonto-premium-02.webp", frase: "Tratamento da parte interna do dente para aliviar dor e preservar a estrutura natural, quando indicado." },
   { id: "clareamento", nome: "Clareamento dental", img: "/img/odonto-premium-01.webp", frase: "Tratamento estético para clarear os dentes, conforme avaliação e orientação profissional." },
   { id: "proteses", nome: "Próteses dentárias", img: "/img/luciana-protese.webp", frase: "Opções de reabilitação para recuperar a função e a estética dentária, conforme indicação individual." },
+  { id: "botox", nome: "Botox", img: "/img/odonto-premium-03.webp", frase: "Aplicação com finalidade terapêutica ou estética, indicada após avaliação individual." },
+  { id: "harmonizacao", nome: "Harmonização facial", img: "/img/odonto-premium-04.webp", frase: "Procedimentos para equilíbrio e harmonia dos traços do rosto, planejados conforme as características de cada paciente." },
   { id: "siso", nome: "Extração de dente do siso", img: "/img/odonto-premium-02.webp", frase: "Avaliação da necessidade de remoção dos terceiros molares e planejamento do procedimento." },
   { id: "geral", nome: "Odontologia geral", img: "/img/odonto-premium-03.webp", frase: "Avaliação, prevenção e cuidados com a saúde bucal de acordo com as necessidades do paciente." },
 ];

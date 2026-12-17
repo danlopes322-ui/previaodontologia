@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+﻿import { useEffect, useRef, useState } from "react";
 const slides = [
   { id: "apresentacao", nome: "Dra. Luciana", img: "/img/luciana-capa-01.webp", frase: "Cuidado, saúde e autoestima." },
   { id: "planejamento", nome: "Planejamento", img: "/img/luciana-capa-02.webp", frase: "Cada sorriso merece atenção individual." },
@@ -49,7 +49,7 @@ export function Hero() {
 
   return (
     <section id="inicio" ref={ref} className="p-3">
-      <div className="relative flex min-h-[calc(100svh-24px)] flex-col overflow-hidden rounded-[28px] bg-[#FCFAF8] text-[#392D39]">
+      <div className="relative flex min-h-[calc(100svh-24px)] flex-col overflow-hidden rounded-[28px] bg-background text-foreground">
         {/* Fotos */}
         <div className="relative order-2 mx-5 h-[clamp(320px,56svh,540px)] overflow-hidden rounded-[22px] md:absolute md:inset-y-5 md:left-auto md:right-5 md:order-none md:mx-0 md:h-auto md:w-[49%]">
           {slides.map((tr, i) => {
@@ -79,21 +79,21 @@ export function Hero() {
 
         {/* Topo */}
         <header className="relative z-10 order-0 flex flex-wrap items-center justify-between gap-3 p-5 md:p-8">
-          <a href="#inicio" data-foco style={{ ["--i" as string]: 1 }} className="flex items-center gap-2 text-[17px] font-medium tracking-tight">
+          <a href="#inicio" data-foco style={{ ["--i" as string]: 1 }} className="flex items-center gap-2 text-[17px] font-medium tracking-tight text-primary">
             <Dente className="size-6" /> Odonto Amizade
           </a>
-          <a href="https://wa.me/5519981776328" data-foco style={{ ["--i" as string]: 2 }} className="rounded-full bg-[#483447] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#62485F]">
+          <a href="https://wa.me/5519981776328" data-foco style={{ ["--i" as string]: 2 }} className="rounded-full bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-acento-forte">
             Agendar avaliação
           </a>
         </header>
 
         {/* Texto */}
         <div className="relative z-10 order-1 flex flex-1 flex-col px-5 pb-8 pt-6 md:max-w-[49%] md:justify-center md:px-8 lg:px-12 md:pb-12">
-          <p className="mb-4 text-sm font-medium tracking-wide">Medicina e Saúde · Sumaré – SP</p>
-          <h1 data-foco style={{ ["--i" as string]: 3 }} className="text-[clamp(2.25rem,4.7vw,4.8rem)] leading-[1.03] tracking-[-0.035em]">
-            Aqui começa a sua transformação
+          <p className="mb-4 text-sm font-medium tracking-wide text-primary">Medicina e Saúde · Sumaré — SP</p>
+          <h1 data-foco style={{ ["--i" as string]: 3 }} className="text-[clamp(2.25rem,4.7vw,4.8rem)] leading-[1.03] tracking-[-0.035em] text-foreground">
+            Aqui começa a sua <span className="text-primary">transformação</span>
           </h1>
-          <p data-foco style={{ ["--i" as string]: 4 }} className="mt-6 max-w-md text-[17px] leading-relaxed text-[#635461]">
+          <p data-foco style={{ ["--i" as string]: 4 }} className="mt-6 max-w-md text-[17px] leading-relaxed text-muted-foreground">
             14 anos proporcionando autoestima.
           </p>
           <div data-foco style={{ ["--i" as string]: 5 }} className="mt-8">
@@ -103,7 +103,7 @@ export function Hero() {
 
         {/* Pílulas */}
         <div className="relative z-10 order-3 px-5 pt-5 pb-4 md:max-w-[49%] md:px-12 md:pb-6">
-          <p key={t.id} data-foco className="mb-4 hidden max-w-sm text-sm text-[#635461] md:block">{t.frase}</p>
+          <p key={t.id} data-foco className="mb-4 hidden max-w-sm text-sm text-muted-foreground md:block">{t.frase}</p>
           <div data-foco style={{ ["--i" as string]: 7 }} className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 md:mx-0 md:px-0">
             {slides.map((tr, i) => (
               <button
@@ -111,7 +111,7 @@ export function Hero() {
                 type="button"
                 onClick={() => ir(i)}
                 aria-pressed={i === atual}
-                className={`shrink-0 rounded-full px-4 py-2 text-sm transition-colors duration-300 ${i === atual ? "bg-[#483447] text-white" : "bg-white/70 text-[#483447] hover:bg-white"}`}
+                className={`shrink-0 rounded-full px-4 py-2 text-sm transition-colors duration-300 ${i === atual ? "bg-primary text-primary-foreground" : "bg-secondary text-primary hover:bg-accent"}`}
               >
                 {tr.nome}
               </button>
@@ -121,21 +121,21 @@ export function Hero() {
 
         {/* Pé */}
         <div data-foco style={{ ["--i" as string]: 8 }} className="relative z-10 order-4 px-5 pb-5 md:max-w-[49%] md:px-12 md:pb-6">
-          <div className="relative h-px bg-[#F0EBE7]">
+          <div className="relative h-px bg-border">
             <div
               key={`${atual}-${ciclo}`}
-              className="absolute inset-y-0 left-0 bg-[#C4AD8F]"
+              className="absolute inset-y-0 left-0 bg-acento-claro"
               style={{ width: ativo ? "100%" : "0%", animation: ativo ? `crescer ${TEMPO}ms linear forwards` : "none" }}
             />
           </div>
-          <div className="mt-4 flex items-center justify-between text-xs text-[#635461]">
+          <div className="mt-4 flex items-center justify-between text-xs text-muted-foreground">
             <span className="hidden xl:inline">Cuidado, saúde e autoestima</span>
             <span className="flex items-center gap-3">
-              <button type="button" onClick={() => ir(atual - 1)} className="hover:text-[#483447]">Anterior</button>
-              <span className="tabular-nums text-[#483447]">{String(atual + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}</span>
-              <button type="button" onClick={() => ir(atual + 1)} className="hover:text-[#483447]">Próximo</button>
+              <button type="button" onClick={() => ir(atual - 1)} className="hover:text-primary">Anterior</button>
+              <span className="tabular-nums text-primary">{String(atual + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}</span>
+              <button type="button" onClick={() => ir(atual + 1)} className="hover:text-primary">Próximo</button>
             </span>
-            <span className="hidden xl:inline">Sumaré – SP</span>
+            <span className="hidden xl:inline">Sumaré — SP</span>
           </div>
         </div>
       </div>
