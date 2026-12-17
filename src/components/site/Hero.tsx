@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 const slides = [
-  { id: "apresentacao", nome: "Dra. Luciana", img: "/img/luciana-capa-01.webp", frase: "Cuidado, saúde e autoestima." },
-  { id: "planejamento", nome: "Planejamento", img: "/img/luciana-capa-02.webp", frase: "Cada sorriso merece atenção individual." },
-  { id: "acolhimento", nome: "Acolhimento", img: "/img/luciana-capa-03.webp", frase: "Sua saúde bucal é nossa prioridade." },
+  { id: "apresentacao", nome: "Dra. Luciana", img: "/img/luciana-nova-capa-01.webp", frase: "Cuidado, saúde e autoestima." },
+  { id: "planejamento", nome: "Planejamento", img: "/img/luciana-nova-capa-02.webp", frase: "Cada sorriso merece atenção individual." },
+  { id: "acolhimento", nome: "Acolhimento", img: "/img/luciana-nova-capa-03.webp", frase: "Sua saúde bucal é nossa prioridade." },
 ];
 import { BotaoPilula } from "./ui";
 
@@ -60,7 +60,7 @@ export function Hero() {
                 key={tr.id}
                 src={tr.img}
                 alt={on ? `Odonto Amizade - ${tr.nome}` : ""}
-                className="absolute inset-0 h-full w-full object-cover object-[center_15%] md:object-[center_15%]"
+                className="absolute inset-0 h-full w-full object-cover object-[center_18%] md:object-[center_18%]"
                 decoding="async"
                 fetchPriority={i === 0 ? "high" : "auto"}
                 style={{
