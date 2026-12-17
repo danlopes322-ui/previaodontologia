@@ -4,7 +4,7 @@ const slides = [
   { id: "planejamento", nome: "Planejamento", img: "/img/luciana-capa-02.webp", frase: "Cada sorriso merece atenção individual." },
   { id: "acolhimento", nome: "Acolhimento", img: "/img/luciana-capa-03.webp", frase: "Sua saúde bucal é nossa prioridade." },
 ];
-import { BotaoPilula, Dente } from "./ui";
+import { BotaoPilula } from "./ui";
 
 const TEMPO = 6500;
 
@@ -59,7 +59,7 @@ export function Hero() {
               <img
                 key={tr.id}
                 src={tr.img}
-                alt={on ? `Odonto Amizade — ${tr.nome}` : ""}
+                alt={on ? Odonto Amizade -  : ""}
                 className="absolute inset-0 h-full w-full object-cover object-[center_15%] md:object-[center_15%]"
                 decoding="async"
                 fetchPriority={i === 0 ? "high" : "auto"}
@@ -79,8 +79,8 @@ export function Hero() {
 
         {/* Topo */}
         <header className="relative z-10 order-0 flex flex-wrap items-center justify-between gap-3 p-5 md:p-8">
-          <a href="#inicio" data-foco style={{ ["--i" as string]: 1 }} className="flex items-center gap-2 text-[17px] font-medium tracking-tight text-primary">
-            <Dente className="size-6" /> Odonto Amizade
+          <a href="#inicio" data-foco style={{ ["--i" as string]: 1 }} className="flex items-center">
+            <img src="/img/logo-odonto-amizade.png" alt="Odonto Amizade" className="h-12 w-auto md:h-14" />
           </a>
           <a href="https://wa.me/5519981776328" data-foco style={{ ["--i" as string]: 2 }} className="rounded-full bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-acento-forte">
             Agendar avaliação
@@ -111,7 +111,7 @@ export function Hero() {
                 type="button"
                 onClick={() => ir(i)}
                 aria-pressed={i === atual}
-                className={`shrink-0 rounded-full px-4 py-2 text-sm transition-colors duration-300 ${i === atual ? "bg-primary text-primary-foreground" : "bg-secondary text-primary hover:bg-accent"}`}
+                className={shrink-0 rounded-full px-4 py-2 text-sm transition-colors duration-300 }
               >
                 {tr.nome}
               </button>
@@ -123,9 +123,9 @@ export function Hero() {
         <div data-foco style={{ ["--i" as string]: 8 }} className="relative z-10 order-4 px-5 pb-5 md:max-w-[49%] md:px-12 md:pb-6">
           <div className="relative h-px bg-border">
             <div
-              key={`${atual}-${ciclo}`}
+              key={${atual}-}
               className="absolute inset-y-0 left-0 bg-acento-claro"
-              style={{ width: ativo ? "100%" : "0%", animation: ativo ? `crescer ${TEMPO}ms linear forwards` : "none" }}
+              style={{ width: ativo ? "100%" : "0%", animation: ativo ? crescer ms linear forwards : "none" }}
             />
           </div>
           <div className="mt-4 flex items-center justify-between text-xs text-muted-foreground">
@@ -139,7 +139,7 @@ export function Hero() {
           </div>
         </div>
       </div>
-      <style>{`@keyframes crescer { from { width: 0 } to { width: 100% } }`}</style>
+      <style>{@keyframes crescer { from { width: 0 } to { width: 100% } }}</style>
     </section>
   );
 }
