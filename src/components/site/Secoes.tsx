@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowLeft, ArrowRight, Camera, Mic, PhoneOff, User, X } from "lucide-react";
 import { CRO, depoimentos, textos, tratamentos } from "./data";
 import { Varredura } from "./motion";
@@ -10,16 +10,7 @@ export function Sobre() {
   return (
     <section id="sobre" className="mx-auto max-w-[1240px] px-5 py-24 md:px-8 md:py-36">
       <div className="grid gap-10 md:grid-cols-[1fr_2.2fr]">
-                <div>
-          <Etiqueta>Sobre a clínica</Etiqueta>
-          <div data-foco className="photo-frame mt-6 aspect-[4/5] w-full">
-            <img src="/img/consultorio-2-16.jpg" alt="Interior da Clínica Odonto Amizade" className="h-full w-full object-cover object-center" loading="lazy" />
-          </div>
-          <div className="mt-6 border-l-2 border-acento-claro pl-4">
-            <p className="text-5xl font-medium text-primary">Mais de 14 anos</p>
-            <p className="mt-2 text-muted-foreground">Proporcionando autoestima</p>
-          </div>
-        </div>
+                <div><Etiqueta>Sobre a clínica</Etiqueta><img data-foco src="/img/odonto-amizade-placa.webp" alt="Placa da Clínica Odonto Amizade" onError={(e) => { e.currentTarget.onerror = null; if (!e.currentTarget.src.endsWith("/img/luciana-protese.webp")) e.currentTarget.src = "/img/luciana-protese.webp"; }} className="mt-6 aspect-[3/2] w-full rounded-3xl bg-background object-contain" loading="lazy" /><div className="mt-6 border-l-2 border-acento-claro pl-4"><p className="text-5xl font-medium text-primary">Mais de 14 anos</p><p className="mt-2 text-muted-foreground">Proporcionando autoestima</p></div></div>
         <div>
           <h2 className="text-[clamp(1.75rem,3.6vw,2.9rem)] font-medium leading-tight">Seja bem-vindo(a) à Clínica <span className="text-primary">Odonto Amizade!</span></h2>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">Um sorriso saudável vai além da estética: está relacionado ao conforto, à mastigação, à autoestima e à qualidade de vida. Na Odonto Amizade, reunimos cuidados preventivos, tratamentos restauradores e soluções estéticas para diferentes necessidades, sempre com avaliação individual.</p>
@@ -39,7 +30,7 @@ export function Procedimentos() {
       <div className="rounded-[28px] bg-gelo px-5 py-20 md:px-8">
         <div className="mx-auto max-w-[1240px]">
           <Etiqueta>Nossos procedimentos</Etiqueta>
-          <div className="mt-6 grid items-center gap-6 md:grid-cols-2"><div><h2 className="text-[clamp(2.2rem,4.5vw,3.8rem)] leading-tight">Cuidado completo para o seu sorriso</h2><p className="mt-5 text-lg leading-relaxed text-muted-foreground">Da prevenção à reabilitação oral, conheça as possibilidades de tratamento. Cada indicação é definida após avaliação odontológica, considerando saúde, função e estética.</p></div><figure data-foco><img src="/img/odonto-premium-01.webp" alt="Imagem ilustrativa de atendimento odontológico" className="photo-frame mx-auto block aspect-[4/5] w-full max-w-[460px] object-cover object-[center_30%]" loading="lazy" /><figcaption className="mt-2 text-xs text-muted-foreground">Ilustração de atendimento odontológico.</figcaption></figure></div>
+          <div className="mt-6 grid items-center gap-6 md:grid-cols-2"><div><h2 className="text-[clamp(2.2rem,4.5vw,3.8rem)] leading-tight">Cuidado completo para o seu sorriso</h2><p className="mt-5 text-lg leading-relaxed text-muted-foreground">Da prevenção à reabilitação oral, conheça as possibilidades de tratamento. Cada indicação é definida após avaliação odontológica, considerando saúde, função e estética.</p></div><figure data-foco><img src="/img/consultorio-2-16.jpg" alt="Interior da Clínica Odonto Amizade" className="photo-frame mx-auto block aspect-[4/5] w-full max-w-[460px] object-cover object-center" loading="lazy" /><figcaption className="mt-2 text-xs text-muted-foreground">Espaço da clínica.</figcaption></figure></div>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {tratamentos.filter(t => t.id !== "avaliacao").map(t => (
               <article key={t.id} data-foco className="premium-card flex min-w-0 flex-col rounded-3xl bg-background p-7">
