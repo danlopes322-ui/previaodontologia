@@ -352,7 +352,7 @@ export function BarraFixa() {
   const links = [["Sobre", "sobre"], ["Dra. Luciana", "profissional"], ["Procedimentos", "motivos"], ["Galeria", "galeria"], ["Dúvidas", "duvidas"]];
   return (
     <nav className={`fixed left-1/2 top-4 z-50 flex -translate-x-1/2 max-w-[calc(100vw-24px)] w-max items-center gap-1 rounded-full bg-background p-1.5 pl-4 shadow-lg ring-1 ring-border transition-all duration-500 ${ver ? "translate-y-0 opacity-100" : "-translate-y-24 opacity-0"}`}>
-      <a href="#inicio" className="mr-2 flex shrink-0 items-center"><img src="/img/logo-odonto-amizade.png" alt="Odonto Amizade" className="h-16 w-auto" /></a>
+      <a href="#inicio" className="mr-2 flex shrink-0 items-center"><img src="/img/logo-odonto-amizade.png" alt="Odonto Amizade" className="h-20 w-auto md:h-24" /></a>
       {links.map(([l, id]) => (
         <a key={id} href={`#${id}`} className={`hidden shrink-0 whitespace-nowrap rounded-full px-3 py-2 text-sm transition-colors lg:block ${sec === id ? "bg-gelo text-foreground" : "text-muted-foreground hover:text-foreground"}`}>{l}</a>
       ))}

@@ -80,7 +80,7 @@ export function Hero() {
         {/* Topo */}
         <header className="relative z-10 order-0 flex flex-wrap items-center justify-between gap-3 p-5 md:p-8">
           <a href="#inicio" data-foco style={{ ["--i" as string]: 1 }} className="flex items-center">
-            <img src="/img/logo-odonto-amizade.png" alt="Odonto Amizade" className="h-28 w-auto md:h-40" />
+            <img src="/img/logo-odonto-amizade.png" alt="Odonto Amizade" className="h-36 w-auto md:h-52" />
           </a>
           <a href="https://wa.me/5519981776328" data-foco style={{ ["--i" as string]: 2 }} className="rounded-full bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-acento-forte">
             Agendar avaliação
