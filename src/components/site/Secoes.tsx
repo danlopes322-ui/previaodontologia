@@ -10,7 +10,16 @@ export function Sobre() {
   return (
     <section id="sobre" className="mx-auto max-w-[1240px] px-5 py-24 md:px-8 md:py-36">
       <div className="grid gap-10 md:grid-cols-[1fr_2.2fr]">
-        <div><Etiqueta>Sobre a clínica</Etiqueta><img data-foco src="/img/odonto-amizade-placa.webp" alt="Placa da Clínica Odonto Amizade" onError={(e) => { e.currentTarget.onerror = null; if (!e.currentTarget.src.endsWith("/img/luciana-protese.webp")) e.currentTarget.src = "/img/luciana-protese.webp"; }} className="mt-6 aspect-[3/2] w-full rounded-3xl bg-background object-contain" loading="lazy" /><div className="mt-6 border-l-2 border-acento-claro pl-4"><p className="text-5xl font-medium text-primary">Mais de 14 anos</p><p className="mt-2 text-muted-foreground">Proporcionando autoestima</p></div></div>
+                <div>
+          <Etiqueta>Sobre a clínica</Etiqueta>
+          <div data-foco className="photo-frame mt-6 aspect-[4/5] w-full">
+            <img src="/img/consultorio-2-16.jpg" alt="Interior da Clínica Odonto Amizade" className="h-full w-full object-cover object-center" loading="lazy" />
+          </div>
+          <div className="mt-6 border-l-2 border-acento-claro pl-4">
+            <p className="text-5xl font-medium text-primary">Mais de 14 anos</p>
+            <p className="mt-2 text-muted-foreground">Proporcionando autoestima</p>
+          </div>
+        </div>
         <div>
           <h2 className="text-[clamp(1.75rem,3.6vw,2.9rem)] font-medium leading-tight">Seja bem-vindo(a) à Clínica <span className="text-primary">Odonto Amizade!</span></h2>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">Um sorriso saudável vai além da estética: está relacionado ao conforto, à mastigação, à autoestima e à qualidade de vida. Na Odonto Amizade, reunimos cuidados preventivos, tratamentos restauradores e soluções estéticas para diferentes necessidades, sempre com avaliação individual.</p>
@@ -360,5 +369,6 @@ export function BarraFixa() {
     </nav>
   );
 }
+
 
 
