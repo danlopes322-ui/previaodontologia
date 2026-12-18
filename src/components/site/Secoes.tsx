@@ -376,7 +376,7 @@ export function Contato() {
           </div>
 
           <div className="flex flex-col gap-4 border-t border-white/15 pt-5 text-xs leading-relaxed text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-            <div className="space-y-1"><p>© 2026 Consultório Odonto Amizade LTDA · Dra. Luciana Gomes Gouvêa Tardelli · CRO SP-CD-81905</p><p>Desenvolvido por <span className="font-medium text-white">Andrade Web Design</span></p></div>
+            <div className="space-y-1"><p>© 2026 Consultório Odonto Amizade LTDA · Dra. Luciana Gomes Gouvêa Tardelli · CRO SP-CD-81905</p><p>Desenvolvido por <a href="https://www.instagram.com/andradeweb.design/" target="_blank" rel="noopener noreferrer" className="font-medium text-white transition-colors hover:underline underline-offset-4">Andrade Web Design · @andradeweb.design</a></p></div>
             <a href="#inicio" className="inline-flex shrink-0 items-center gap-2 font-medium text-white">Voltar ao topo <ArrowUp className="size-4" aria-hidden="true" /></a>
           </div>
         </footer>
