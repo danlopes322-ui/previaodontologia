@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowLeft, ArrowRight, Camera, Mic, PhoneOff, User, X } from "lucide-react";
+import { Activity, Anchor, ArrowLeft, ArrowRight, ArrowUp, Boxes, Camera, CircleMinus, ClipboardCheck, Clock3, Gem, Layers, MapPin, MessageCircle, Mic, MoveHorizontal, PhoneOff, ScanFace, Scissors, ShieldCheck, Sparkles, Syringe, User, X, type LucideIcon } from "lucide-react";
 import { CRO, depoimentos, textos, tratamentos } from "./data";
 import { Varredura } from "./motion";
-import { BotaoPilula, Dente, Etiqueta } from "./ui";
+import { BotaoPilula, Etiqueta } from "./ui";
 
 const i = (n: number) => ({ ["--i" as string]: n });
 
@@ -24,6 +24,31 @@ export function Sobre() {
 
 const detalhes: Record<string,string> = {"facetas":"Aplicadas diretamente sobre a superfície dental, as facetas de resina permitem corrigir determinadas alterações de formato, cor e pequenas irregularidades. O planejamento considera a preservação dos dentes, a mordida e a manutenção ao longo do tempo.","lentes":"Lâminas finas de cerâmica planejadas para modificar aspectos estéticos do sorriso, como formato e proporções. A indicação exige avaliação da estrutura dental, da saúde gengival e da oclusão.","implantes":"Os implantes podem substituir raízes de dentes ausentes e servir de suporte para próteses. O planejamento considera a condição óssea, a saúde geral e bucal e as etapas de cicatrização.","gengivoplastia":"Remodelação do contorno gengival para casos em que a proporção entre dentes e gengiva pode ser aprimorada. A indicação depende da avaliação periodontal e das características anatômicas.","ortodontia":"A ortodontia busca melhorar o alinhamento dos dentes e a relação entre as arcadas. A escolha do aparelho e o tempo de tratamento dependem do diagnóstico e do acompanhamento individual.","endodontia":"O tratamento endodôntico (canal) é indicado quando a parte interna do dente está comprometida por cárie profunda, trauma ou inflamação. O objetivo é remover a infecção, aliviar o desconforto e preservar o dente natural sempre que possível.","clareamento":"Tratamento que busca reduzir determinadas alterações de cor dos dentes naturais. A técnica é escolhida após avaliação da sensibilidade, das restaurações existentes e da saúde bucal.","proteses":"Próteses podem contribuir para recuperar a mastigação, a fala e a estética quando há perda ou comprometimento de dentes. O tipo de reabilitação é definido conforme as condições de cada paciente.","botox":"A toxina botulínica pode ser indicada para fins terapêuticos, como bruxismo e dor muscular, e também para fins estéticos. A aplicação é planejada após avaliação individual, considerando necessidades e expectativas.","harmonizacao":"A harmonização facial reúne procedimentos que buscam equilíbrio e harmonia dos traços do rosto, respeitando a naturalidade. O plano é definido após avaliação das características faciais e dos objetivos de cada paciente.","siso":"A remoção dos terceiros molares pode ser indicada em situações específicas, como falta de espaço, inflamações recorrentes ou alterações identificadas em exames. Nem todo siso precisa ser extraído.","geral":"Avaliações periódicas, orientações de higiene, prevenção e cuidados clínicos ajudam a identificar alterações precocemente e a manter a saúde dos dentes e gengivas."};
 
+const iconesProcedimentos: Record<string, LucideIcon> = {
+  avaliacao: ClipboardCheck,
+  facetas: Layers,
+  lentes: Gem,
+  implantes: Anchor,
+  gengivoplastia: Scissors,
+  ortodontia: MoveHorizontal,
+  endodontia: Activity,
+  clareamento: Sparkles,
+  proteses: Boxes,
+  botox: Syringe,
+  harmonizacao: ScanFace,
+  siso: CircleMinus,
+  geral: ShieldCheck,
+};
+
+function IconeProcedimento({ id }: { id: string }) {
+  const Icone = iconesProcedimentos[id] ?? ShieldCheck;
+  return (
+    <span className="grid size-16 shrink-0 place-items-center rounded-2xl border border-border bg-gelo text-primary">
+      <Icone className="size-8" strokeWidth={1.65} aria-hidden="true" />
+    </span>
+  );
+}
+
 export function Procedimentos() {
   return (
     <section id="motivos" className="px-3 pb-16">
@@ -34,8 +59,8 @@ export function Procedimentos() {
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {tratamentos.filter(t => t.id !== "avaliacao").map(t => (
               <article key={t.id} id={"procedimento-"+t.id} data-foco className="premium-card flex min-w-0 flex-col rounded-3xl bg-background p-7">
-                <Dente className="size-9 text-primary" />
-                <h3 className="mt-6 text-2xl font-medium">{t.nome}</h3>
+                <IconeProcedimento id={t.id} />
+                <h3 className="mt-5 text-2xl font-medium">{t.nome}</h3>
                 <p className="mt-3 flex-1 text-muted-foreground">{detalhes[t.id] ?? t.frase}</p>
                 <a className="mt-6 font-medium text-primary" href="#agendamento" aria-label={"Consultar sobre "+t.nome} onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent("odonto:procedimento", {detail:t.id})); document.getElementById("agendamento")?.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); }}>Consultar sobre o tratamento →</a>
               </article>
@@ -284,7 +309,7 @@ export function Contato() {
     setOk(true);
     window.location.href = "https://wa.me/5519981776328?text=" + encodeURIComponent("Olá! Gostaria de agendar uma avaliação. Meu WhatsApp: " + tel);
   };
-  const col = "relative w-fit after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0 after:bg-current after:transition-all hover:after:w-full";
+  const col = "inline-block leading-relaxed transition-colors hover:underline underline-offset-4";
   return (
     <section id="contato" className="px-3 pb-3">
       <div className="rounded-[28px] bg-gelo px-5 pt-20 md:px-12 md:pt-28">
@@ -309,24 +334,52 @@ export function Contato() {
         </div>
 
         <div data-foco className="mx-auto mt-12 grid max-w-[1180px] gap-6 rounded-3xl bg-background p-6 md:grid-cols-2 md:p-8"><div><h3 className="text-2xl font-medium text-primary">Venha nos visitar</h3><p className="mt-3 leading-relaxed text-muted-foreground">Av. da Amizade, 3261 — salas 2 e 3<br/>Parque da Amizade (Nova Veneza), Sumaré — SP<br/>CEP 13175-375</p><a href="https://www.google.com/maps/search/?api=1&query=Odonto%20Amizade%20Av.%20da%20Amizade%203261%20Sumar%C3%A9%20SP" target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-primary-foreground transition-colors hover:bg-acento-forte">Como chegar <ArrowRight size={18}/></a></div><div><h3 className="text-2xl font-medium text-primary">Horários de atendimento</h3><p className="mt-3 leading-relaxed text-muted-foreground">Segunda a sexta-feira<br/>8h às 11h e das 13h às 18h<br/>Agendamento recomendado</p><div className="mt-5 flex flex-wrap gap-x-5 gap-y-2"><a href="https://wa.me/5519981776328" className="font-medium text-primary">Agendar pelo WhatsApp</a><a href="tel:+5519981776328" className="font-medium text-primary">Ligar: (19) 98177-6328</a></div></div></div>
-        <div className="luxo-footer mx-auto mt-16 grid max-w-[1180px] gap-10 md:grid-cols-[1fr_1fr_1fr_1.5fr]">
-          <div><p className="text-sm text-muted-foreground">Site</p><ul className="mt-4 space-y-2">{[["Sobre a clínica", "#sobre"], ["Dra. Luciana", "#profissional"], ["Procedimentos", "#motivos"], ["Perguntas frequentes", "#duvidas"], ["Galeria", "#galeria"], ["Agendamento", "#agendamento"], ["Contato", "#contato"]].map(([l, h]) => <li key={h}><a className={col} href={h}>{l}</a></li>)}</ul></div>
-          <div><p className="text-sm text-muted-foreground">Tratamentos</p><ul className="mt-4 space-y-2">{tratamentos.map((t) => <li key={t.id}><a className={col} href={t.id==="avaliacao"?"#agendamento":"#procedimento-"+t.id}>{t.nome}</a></li>)}</ul></div>
-          <div><p className="text-sm text-muted-foreground">Atendimento</p><ul className="mt-4 space-y-2 text-[15px]"><li>Segunda a sexta-feira</li><li>8h às 11h e 13h às 18h</li><li>Agendamento recomendado</li><li><a className="hover:text-primary underline underline-offset-4" href="https://www.google.com/maps/search/?api=1&query=Odonto%20Amizade%20Av.%20da%20Amizade%203261%20Sumar%C3%A9%20SP" target="_blank" rel="noopener noreferrer">Av. da Amizade, 3261 — salas 2 e 3</a></li><li>Parque da Amizade (Nova Veneza), Sumaré — SP</li><li>CEP 13175-375</li></ul></div>
-          <div>
-            <p className="text-sm text-muted-foreground">WhatsApp</p>
-            <a href="https://wa.me/5519981776328" className="mt-4 block text-2xl font-medium tracking-tight hover:text-primary md:text-3xl">(19) 98177-6328</a>
-            
+        <footer className="luxo-footer mx-auto mt-12 max-w-[1180px]" aria-label="Informações da clínica">
+          <div className="flex flex-col gap-5 border-b border-white/15 pb-7 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <a href="#inicio" className="inline-block text-2xl font-medium tracking-tight sm:text-3xl">Odonto Amizade</a>
+              <p className="mt-2 text-sm text-muted-foreground">Dra. Luciana Tardelli · Sumaré, SP</p>
+            </div>
+            <a href="https://wa.me/5519981776328" className="inline-flex w-fit max-w-full items-center gap-3 rounded-2xl border border-white/25 bg-white/10 px-4 py-3 transition-colors hover:bg-white/15">
+              <MessageCircle className="size-6 shrink-0" aria-hidden="true" />
+              <span className="min-w-0"><span className="block text-xs text-muted-foreground">Agende pelo WhatsApp</span><span className="block text-lg font-medium tracking-tight sm:text-xl">(19) 98177-6328</span></span>
+              <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+            </a>
           </div>
-        </div>
 
-        <p className="group mt-16 select-none text-center text-[clamp(2rem,10vw,9rem)] font-medium leading-[0.8] tracking-[-0.06em] text-border" aria-label="Odonto Amizade">
-          Odonto <span className="text-muted-foreground/25 transition-colors duration-500 group-hover:text-primary">Amizade</span>
-        </p>
-        <div className="mx-auto flex max-w-[1180px] flex-col gap-2 py-8 text-xs text-muted-foreground md:flex-row md:justify-between">
-          <span>© 2026 Consultório Odonto Amizade LTDA · Dra. Luciana Gomes Gouvêa Tardelli · CRO SP-CD-81905</span>
-          <a href="#inicio" className="hover:text-foreground">Voltar ao topo ↑</a>
-        </div>
+          <div className="grid gap-x-8 gap-y-8 py-8 sm:grid-cols-2 lg:grid-cols-[0.85fr_1.65fr_1.1fr]">
+            <nav aria-label="Navegação do rodapé" className="min-w-0">
+              <h3 className="text-base font-medium tracking-normal">Conheça a clínica</h3>
+              <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
+                {[["Sobre a clínica", "#sobre"], ["Dra. Luciana", "#profissional"], ["Procedimentos", "#motivos"], ["Galeria", "#galeria"], ["Perguntas frequentes", "#duvidas"], ["Agendamento", "#agendamento"], ["Contato", "#contato"]].map(([l, h]) => <li key={h}><a className={col} href={h}>{l}</a></li>)}
+              </ul>
+            </nav>
+
+            <div className="min-w-0 sm:order-3 sm:col-span-2 lg:order-none lg:col-span-1">
+              <h3 className="text-base font-medium tracking-normal">Tratamentos</h3>
+              <ul className="mt-4 grid gap-x-5 gap-y-2 text-sm text-muted-foreground sm:grid-cols-2">
+                {tratamentos.map((t) => <li key={t.id} className="min-w-0"><a className={col} href={t.id === "avaliacao" ? "#agendamento" : "#procedimento-" + t.id}>{t.nome}</a></li>)}
+              </ul>
+            </div>
+
+            <div className="min-w-0">
+              <h3 className="text-base font-medium tracking-normal">Atendimento</h3>
+              <div className="mt-4 flex items-start gap-3 text-sm text-muted-foreground">
+                <Clock3 className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
+                <div><p className="font-medium text-white">Segunda a sexta-feira</p><p className="mt-1 leading-relaxed">8h às 11h e 13h às 18h</p><p className="mt-1 leading-relaxed">Agendamento recomendado</p></div>
+              </div>
+              <div className="mt-5 flex items-start gap-3 text-sm text-muted-foreground">
+                <MapPin className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
+                <div className="min-w-0 leading-relaxed"><p className="font-medium text-white">Av. da Amizade, 3261 — salas 2 e 3</p><p className="mt-1">Parque da Amizade (Nova Veneza), Sumaré — SP</p><p>CEP 13175-375</p><a href="https://www.google.com/maps/search/?api=1&query=Odonto%20Amizade%20Av.%20da%20Amizade%203261%20Sumar%C3%A9%20SP" target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1.5 font-medium text-white underline underline-offset-4">Como chegar <ArrowRight className="size-3.5" aria-hidden="true" /></a></div>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-4 border-t border-white/15 pt-5 text-xs leading-relaxed text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+            <span>© 2026 Consultório Odonto Amizade LTDA · Dra. Luciana Gomes Gouvêa Tardelli · CRO SP-CD-81905</span>
+            <a href="#inicio" className="inline-flex shrink-0 items-center gap-2 font-medium text-white">Voltar ao topo <ArrowUp className="size-4" aria-hidden="true" /></a>
+          </div>
+        </footer>
       </div>
     </section>
   );
