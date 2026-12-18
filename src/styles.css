@@ -242,3 +242,7 @@ article[id^="procedimento-"] { scroll-margin-top: 100px; }
 .motion-ready [data-foco]:focus-within { opacity: 1; filter: none; transform: none; transition: none; }
 .gallery-dialog::backdrop { background: oklch(0.15 0.02 250 / 85%); backdrop-filter: blur(5px); }
 @media (max-width: 380px) { .hero-footer button { min-height: 28px; } }
+
+/* Integrate the official logo's white background into the light surface without altering its colors. */
+#inicio .hero-brand, nav[aria-label="Navegação da clínica"] > a[href="#inicio"] { mix-blend-mode: multiply; }
+.dark #inicio .hero-brand, .dark nav[aria-label="Navegação da clínica"] > a[href="#inicio"] { mix-blend-mode: normal; }
