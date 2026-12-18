@@ -246,3 +246,9 @@ article[id^="procedimento-"] { scroll-margin-top: 100px; }
 /* Integrate the official logo's white background into the light surface without altering its colors. */
 #inicio .hero-brand, nav[aria-label="Navegação da clínica"] > a[href="#inicio"] { mix-blend-mode: multiply; }
 .dark #inicio .hero-brand, .dark nav[aria-label="Navegação da clínica"] > a[href="#inicio"] { mix-blend-mode: normal; }
+
+/* An explicit solid backdrop is required inside the header's z-index stacking context. */
+#inicio .hero-header { background-color: var(--background); isolation: isolate; }
+#inicio .hero-brand { background: transparent; mix-blend-mode: multiply; }
+#inicio .hero-brand .hero-logo { background: transparent; }
+.dark #inicio .hero-brand { mix-blend-mode: normal; }
