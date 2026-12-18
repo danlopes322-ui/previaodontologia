@@ -1,6 +1,6 @@
 ﻿export const CRO = "CRO SP-CD-81905";
 export const tratamentos = [
-  { id: "avaliacao", nome: "Avaliação", img: "/img/hero-avaliacao.jpg", frase: "Avaliação completa para entender suas necessidades e indicar o melhor cuidado." },
+  { id: "avaliacao", nome: "Avaliação", img: "/img/hero-avaliacao.jpg", frase: "Conheça as opções de cuidado para o seu sorriso." },
   { id: "facetas", nome: "Facetas de resina", img: "/img/hero-lentes.jpg", frase: "Avaliação individual para melhorias estéticas do sorriso." },
   { id: "lentes", nome: "Lentes de contato dental (porcelana)", img: "/img/hero-lentes.jpg", frase: "Planejamento estético conforme as necessidades de cada paciente." },
   { id: "implantes", nome: "Implantes dentários", img: "/img/hero-implantes.jpg", frase: "Alternativas para reabilitação de dentes perdidos." },

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowRight } from "lucide-react";
-import { tratamentos } from "./data";
+import { ArrowLeft, ArrowRight, Camera, Mic, PhoneOff, User, X } from "lucide-react";
+import { CRO, depoimentos, textos, tratamentos } from "./data";
+import { Varredura } from "./motion";
 import { BotaoPilula, Dente, Etiqueta } from "./ui";
 
 const i = (n: number) => ({ ["--i" as string]: n });
@@ -9,74 +10,259 @@ export function Sobre() {
   return (
     <section id="sobre" className="mx-auto max-w-[1240px] px-5 py-24 md:px-8 md:py-36">
       <div className="grid gap-10 md:grid-cols-[1fr_2.2fr]">
+                <div><Etiqueta>Sobre a clínica</Etiqueta><img data-foco src="/img/odonto-amizade-placa.webp" alt="Placa da Clínica Odonto Amizade" onError={(e) => { e.currentTarget.onerror = null; if (!e.currentTarget.src.endsWith("/img/luciana-protese.webp")) e.currentTarget.src = "/img/luciana-protese.webp"; }} className="mt-6 aspect-[3/2] w-full rounded-3xl bg-background object-contain" loading="lazy" /><div className="mt-6 border-l-2 border-acento-claro pl-4"><p className="text-5xl font-medium text-primary">Mais de 14 anos</p><p className="mt-2 text-muted-foreground">Proporcionando autoestima</p></div></div>
         <div>
-          <Etiqueta>Sobre a cl?nica</Etiqueta>
-          <img data-foco src="/img/odonto-amizade-placa.webp" alt="Placa da Cl?nica Odonto Amizade" onError={(e) => { e.currentTarget.onerror = null; if (!e.currentTarget.src.endsWith("/img/luciana-protese.webp")) e.currentTarget.src = "/img/luciana-protese.webp"; }} className="mt-6 aspect-[3/2] w-full rounded-3xl bg-background object-contain" loading="lazy" width={900} height={600} />
-          <div className="mt-6 border-l-2 border-acento-claro pl-4">
-            <p className="text-5xl font-medium text-primary">Mais de 14 anos</p>
-            <p className="mt-2 text-muted-foreground">Cuidando de sorrisos em Sumar?</p>
-          </div>
-        </div>
-        <div>
-          <h2 className="text-[clamp(1.75rem,3.6vw,2.9rem)] font-medium leading-tight">Seja bem-vindo(a) ? Cl?nica <span className="text-primary">Odonto Amizade!</span></h2>
-          <p className="mt-6 text-lg leading-relaxed text-muted-foreground">Um sorriso saud?vel vai al?m da est?tica: est? relacionado ao conforto, ? mastiga??o, ? autoestima e ? qualidade de vida. Na Odonto Amizade, reunimos cuidados preventivos, tratamentos restauradores e solu??es est?ticas para diferentes necessidades, sempre com avalia??o individual.</p>
-          <p className="mt-4 text-lg leading-relaxed text-muted-foreground">H? mais de 14 anos no Parque da Amizade, em Nova Veneza, Sumar?, nossa proposta ? acolher cada paciente com aten??o, esclarecer d?vidas e construir um planejamento que respeite suas necessidades e expectativas.</p>
-          <ul className="mt-8 grid gap-3 text-sm text-muted-foreground sm:grid-cols-3">
-            <li className="rounded-2xl border border-border bg-gelo px-4 py-3"><span className="block text-base font-medium text-primary">Avalia??o individual</span>Plano claro, sem pressa.</li>
-            <li className="rounded-2xl border border-border bg-gelo px-4 py-3"><span className="block text-base font-medium text-primary">Cuidado completo</span>Preven??o, est?tica e reabilita??o.</li>
-            <li className="rounded-2xl border border-border bg-gelo px-4 py-3"><span className="block text-base font-medium text-primary">Atendimento local</span>Nova Veneza, Sumar?-SP.</li>
-          </ul>
-          <div className="mt-8"><a href="https://wa.me/5519981776328?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Odonto%20Amizade." className="inline-flex items-center gap-4 rounded-full bg-primary py-2 pl-5 pr-2 font-medium text-primary-foreground transition-colors hover:bg-acento-forte">Agende sua avalia??o<span className="grid size-9 place-items-center rounded-full bg-white text-primary"><ArrowRight className="size-4" /></span></a></div>
+          <h2 className="text-[clamp(1.75rem,3.6vw,2.9rem)] font-medium leading-tight">Seja bem-vindo(a) à Clínica <span className="text-primary">Odonto Amizade!</span></h2>
+          <p className="mt-6 text-lg leading-relaxed text-muted-foreground">Um sorriso saudável vai além da estética: está relacionado ao conforto, à mastigação, à autoestima e à qualidade de vida. Na Odonto Amizade, reunimos cuidados preventivos, tratamentos restauradores e soluções estéticas para diferentes necessidades, sempre com avaliação individual.</p>
+          <p className="mt-4 text-lg leading-relaxed text-muted-foreground">Há mais de 14 anos no Parque da Amizade, em Nova Veneza, Sumaré, nossa proposta é acolher cada paciente com atenção, esclarecer dúvidas e construir um planejamento que respeite suas necessidades e expectativas.</p>
+          <div className="mt-8"><a href="https://wa.me/5519981776328" className="inline-flex items-center gap-4 rounded-full bg-primary py-2 pl-5 pr-2 font-medium text-primary-foreground transition-colors hover:bg-acento-forte">Agende sua avaliação<span className="grid size-9 place-items-center rounded-full bg-white text-primary"><ArrowRight className="size-4" /></span></a></div>
         </div>
       </div>
     </section>
   );
 }
 
-const detalhes: Record<string, string> = {
-  facetas: "Aplicadas diretamente sobre a superf?cie dental, as facetas de resina permitem corrigir determinadas altera??es de formato, cor e pequenas irregularidades. O planejamento considera a preserva??o dos dentes, a mordida e a manuten??o ao longo do tempo.",
-  lentes: "L?minas finas de cer?mica planejadas para modificar aspectos est?ticos do sorriso, como formato e propor??es. A indica??o exige avalia??o da estrutura dental, da sa?de gengival e da oclus?o.",
-  implantes: "Os implantes podem substituir ra?zes de dentes ausentes e servir de suporte para pr?teses. O planejamento considera a condi??o ?ssea, a sa?de geral e bucal e as etapas de cicatriza??o.",
-  gengivoplastia: "Remodela??o do contorno gengival para casos em que a propor??o entre dentes e gengiva pode ser aprimorada. A indica??o depende da avalia??o periodontal e das caracter?sticas anat?micas.",
-  ortodontia: "A ortodontia busca melhorar o alinhamento dos dentes e a rela??o entre as arcadas. A escolha do aparelho e o tempo de tratamento dependem do diagn?stico e do acompanhamento individual.",
-  endodontia: "O tratamento endod?ntico (canal) ? indicado quando a parte interna do dente est? comprometida por c?rie profunda, trauma ou inflama??o. O objetivo ? remover a infec??o, aliviar o desconforto e preservar o dente natural sempre que poss?vel.",
-  clareamento: "Tratamento que busca reduzir determinadas altera??es de cor dos dentes naturais. A t?cnica ? escolhida ap?s avalia??o da sensibilidade, das restaura??es existentes e da sa?de bucal.",
-  proteses: "Pr?teses podem contribuir para recuperar a mastiga??o, a fala e a est?tica quando h? perda ou comprometimento de dentes. O tipo de reabilita??o ? definido conforme as condi??es de cada paciente.",
-  botox: "A toxina botul?nica pode ser indicada para fins terap?uticos, como bruxismo e dor muscular, e tamb?m para fins est?ticos. A aplica??o ? planejada ap?s avalia??o individual, considerando necessidades e expectativas.",
-  harmonizacao: "A harmoniza??o facial re?ne procedimentos que buscam equil?brio e harmonia dos tra?os do rosto, respeitando a naturalidade. O plano ? definido ap?s avalia??o das caracter?sticas faciais e dos objetivos de cada paciente.",
-  siso: "A remo??o dos terceiros molares pode ser indicada em situa??es espec?ficas, como falta de espa?o, inflama??es recorrentes ou altera??es identificadas em exames. Nem todo siso precisa ser extra?do.",
-  geral: "Avalia??es peri?dicas, orienta??es de higiene, preven??o e cuidados cl?nicos ajudam a identificar altera??es precocemente e a manter a sa?de dos dentes e gengivas.",
-};
+const detalhes: Record<string,string> = {"facetas":"Aplicadas diretamente sobre a superfície dental, as facetas de resina permitem corrigir determinadas alterações de formato, cor e pequenas irregularidades. O planejamento considera a preservação dos dentes, a mordida e a manutenção ao longo do tempo.","lentes":"Lâminas finas de cerâmica planejadas para modificar aspectos estéticos do sorriso, como formato e proporções. A indicação exige avaliação da estrutura dental, da saúde gengival e da oclusão.","implantes":"Os implantes podem substituir raízes de dentes ausentes e servir de suporte para próteses. O planejamento considera a condição óssea, a saúde geral e bucal e as etapas de cicatrização.","gengivoplastia":"Remodelação do contorno gengival para casos em que a proporção entre dentes e gengiva pode ser aprimorada. A indicação depende da avaliação periodontal e das características anatômicas.","ortodontia":"A ortodontia busca melhorar o alinhamento dos dentes e a relação entre as arcadas. A escolha do aparelho e o tempo de tratamento dependem do diagnóstico e do acompanhamento individual.","endodontia":"O tratamento endodôntico (canal) é indicado quando a parte interna do dente está comprometida por cárie profunda, trauma ou inflamação. O objetivo é remover a infecção, aliviar o desconforto e preservar o dente natural sempre que possível.","clareamento":"Tratamento que busca reduzir determinadas alterações de cor dos dentes naturais. A técnica é escolhida após avaliação da sensibilidade, das restaurações existentes e da saúde bucal.","proteses":"Próteses podem contribuir para recuperar a mastigação, a fala e a estética quando há perda ou comprometimento de dentes. O tipo de reabilitação é definido conforme as condições de cada paciente.","botox":"A toxina botulínica pode ser indicada para fins terapêuticos, como bruxismo e dor muscular, e também para fins estéticos. A aplicação é planejada após avaliação individual, considerando necessidades e expectativas.","harmonizacao":"A harmonização facial reúne procedimentos que buscam equilíbrio e harmonia dos traços do rosto, respeitando a naturalidade. O plano é definido após avaliação das características faciais e dos objetivos de cada paciente.","siso":"A remoção dos terceiros molares pode ser indicada em situações específicas, como falta de espaço, inflamações recorrentes ou alterações identificadas em exames. Nem todo siso precisa ser extraído.","geral":"Avaliações periódicas, orientações de higiene, prevenção e cuidados clínicos ajudam a identificar alterações precocemente e a manter a saúde dos dentes e gengivas."};
 
 export function Procedimentos() {
   return (
-    <section id="procedimentos" className="px-3 pb-16">
+    <section id="motivos" className="px-3 pb-16">
       <div className="rounded-[28px] bg-gelo px-5 py-20 md:px-8">
         <div className="mx-auto max-w-[1240px]">
           <Etiqueta>Nossos procedimentos</Etiqueta>
-          <div className="mt-6 grid items-center gap-6 md:grid-cols-2">
-            <div>
-              <h2 className="text-[clamp(2.2rem,4.5vw,3.8rem)] leading-tight">Cuidado completo para o seu sorriso</h2>
-              <p className="mt-5 text-lg leading-relaxed text-muted-foreground">Da preven??o ? reabilita??o oral, conhe?a as possibilidades de tratamento. Cada indica??o ? definida ap?s avalia??o odontol?gica, considerando sa?de, fun??o e est?tica.</p>
-            </div>
-            <figure data-foco>
-              <img src="/img/consultorio-2-16.jpg" alt="Interior da Cl?nica Odonto Amizade em Sumar?" className="photo-frame mx-auto block aspect-[4/5] w-full max-w-[460px] object-cover object-center" loading="lazy" width={920} height={1150} />
-              <figcaption className="mt-2 text-xs text-muted-foreground">Espa?o da cl?nica.</figcaption>
-            </figure>
-          </div>
+          <div className="mt-6 grid items-center gap-6 md:grid-cols-2"><div><h2 className="text-[clamp(2.2rem,4.5vw,3.8rem)] leading-tight">Cuidado completo para o seu sorriso</h2><p className="mt-5 text-lg leading-relaxed text-muted-foreground">Da prevenção à reabilitação oral, conheça as possibilidades de tratamento. Cada indicação é definida após avaliação odontológica, considerando saúde, função e estética.</p></div><figure data-foco><img src="/img/consultorio-2-16.jpg" alt="Interior da Clínica Odonto Amizade" className="photo-frame mx-auto block aspect-[4/5] w-full max-w-[460px] object-cover object-center" loading="lazy" /><figcaption className="mt-2 text-xs text-muted-foreground">Espaço da clínica.</figcaption></figure></div>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {tratamentos.filter((t) => t.id !== "avaliacao").map((t) => (
+            {tratamentos.filter(t => t.id !== "avaliacao").map(t => (
               <article key={t.id} data-foco className="premium-card flex min-w-0 flex-col rounded-3xl bg-background p-7">
                 <Dente className="size-9 text-primary" />
                 <h3 className="mt-6 text-2xl font-medium">{t.nome}</h3>
                 <p className="mt-3 flex-1 text-muted-foreground">{detalhes[t.id] ?? t.frase}</p>
-                <a className="mt-6 font-medium text-primary underline-offset-4 hover:underline" href="#agendamento" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent("odonto:procedimento", { detail: t.id })); document.getElementById("agendamento")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }}>Consultar sobre o tratamento ?</a>
+                <a className="mt-6 font-medium text-primary" href="#agendamento" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent("odonto:procedimento", {detail:t.id})); document.getElementById("agendamento")?.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); }}>Consultar sobre o tratamento →</a>
               </article>
             ))}
           </div>
-          <p className="mt-8 text-muted-foreground">Cada sorriso tem necessidades pr?prias. Agende uma avalia??o para conhecer as alternativas, esclarecer d?vidas e compreender as etapas do cuidado indicado para voc?.</p>
+          <p className="mt-8 text-muted-foreground">Cada sorriso tem necessidades próprias. Agende uma avaliação para conhecer as alternativas, esclarecer dúvidas e compreender as etapas do cuidado indicado para você.</p>
         </div>
       </div>
+    </section>
+  );
+}
+
+function Barras() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [on, setOn] = useState(false);
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => { if (e?.isIntersecting) { setOn(true); io.disconnect(); } }, { threshold: 0.5 });
+    if (ref.current) io.observe(ref.current);
+    return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!on) return;
+    let v = 0;
+    const t = setInterval(() => { v += 1; setN(v); if (v >= 60) clearInterval(t); }, 24);
+    return () => clearInterval(t);
+  }, [on]);
+  return (
+    <div ref={ref}>
+      <div className="flex items-baseline justify-between"><span className="text-sm text-muted-foreground">Agenda desta semana</span><span className="text-2xl font-medium tabular-nums">{n}% preenchida</span></div>
+      <div className="mt-3 flex h-16 items-end gap-1">
+        {Array.from({ length: 24 }).map((_, k) => (
+          <span key={k} className={`flex-1 origin-bottom rounded-full ${k < 14 ? "bg-primary" : "bg-border"}`}
+            style={{ height: `${50 + ((k * 37) % 50)}%`, transform: on ? "scaleY(1)" : "scaleY(0)", transition: `transform .7s var(--macio) ${k * 40}ms` }} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function Consulta() {
+  return (
+    <section id="consulta" className="mx-auto grid max-w-[1240px] gap-10 px-5 pb-24 md:grid-cols-2 md:px-8 md:pb-36">
+      <div className="flex flex-col">
+        <div><Etiqueta>Primeira consulta</Etiqueta></div>
+        <h2 data-foco style={i(1)} className="mt-6 text-[clamp(2.2rem,4.5vw,3.8rem)] leading-[1.02]">Primeiro eu escuto,<br />depois eu trato</h2>
+        <p data-foco style={i(2)} className="mt-6 max-w-md text-[17px] leading-relaxed text-muted-foreground">
+          A primeira consulta dura 50 minutos. Você conta o que incomoda, eu examino com calma e, no fim, entrego o plano por escrito, com cada etapa e cada retorno.
+        </p>
+        <div data-foco style={i(3)} className="mt-auto grid gap-5 pt-10 sm:grid-cols-[1.1fr_1fr]">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-hero">
+            <img src="/img/retrato.jpg" alt="Dra. Lia numa chamada de vídeo" className="h-full w-full object-cover" />
+            <div className="absolute right-3 top-3 grid h-20 w-16 place-items-center rounded-xl bg-hero text-primary-foreground/80">
+              <div className="flex flex-col items-center gap-1 text-[10px]"><User className="size-5" />Você</div>
+            </div>
+            <div className="absolute inset-x-0 bottom-3 flex justify-center gap-2" aria-hidden>
+              <span className="vidro grid size-10 place-items-center rounded-full text-primary-foreground"><Mic className="size-4" /></span>
+              <span className="vidro grid size-10 place-items-center rounded-full text-primary-foreground"><Camera className="size-4" /></span>
+              <span className="grid size-10 place-items-center rounded-full bg-destructive text-destructive-foreground"><PhoneOff className="size-4" /></span>
+            </div>
+          </div>
+          <div className="flex flex-col justify-end gap-4">
+            <div>
+              <p className="text-lg font-medium">Dra. Lia Prudente</p>
+              <p className="text-sm text-muted-foreground">Cirurgiã-dentista · Clínica geral</p>
+              <p className="text-sm text-muted-foreground">{CRO}</p>
+            </div>
+            <p className="text-[15px] leading-relaxed">Prefere conversar antes de vir? Marque 15 minutos comigo por vídeo para saber como é a consulta e o que trazer.</p>
+            <div><BotaoPilula href="https://wa.me/5519981776328" variante="acento">Agendar conversa</BotaoPilula></div>
+          </div>
+        </div>
+      </div>
+      <div data-foco style={i(2)} className="relative min-h-[560px] overflow-hidden rounded-3xl">
+        <img src="/img/consultorio.jpg" alt="O consultório" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-x-5 bottom-5">
+          <div className="absolute inset-x-4 -top-3 h-10 rounded-2xl bg-background/70" />
+          <div className="relative space-y-4 rounded-2xl bg-background p-5 shadow-xl">
+            <div className="flex justify-between border-b border-border pb-3 text-sm"><span className="text-muted-foreground">Revisões recomendadas por ano</span><span className="font-medium">2 visitas</span></div>
+            <div className="flex justify-between border-b border-border pb-3 text-sm"><span className="text-muted-foreground">Duração da primeira consulta</span><span className="font-medium">50 min</span></div>
+            <Barras />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Motivos() {
+  const fila = useRef<HTMLDivElement>(null);
+  const [pos, setPos] = useState({ ini: true, fim: false });
+  const upd = () => { const f = fila.current; if (f) setPos({ ini: f.scrollLeft < 8, fim: f.scrollLeft + f.clientWidth >= f.scrollWidth - 8 }); };
+  const mover = (d: number) => fila.current?.scrollBy({ left: d * 360, behavior: "smooth" });
+  useEffect(() => {
+    const f = fila.current; if (!f) return;
+    let x = 0, s = 0, arr = false;
+    const down = (e: PointerEvent) => { if (e.pointerType !== "mouse") return; arr = true; x = e.clientX; s = f.scrollLeft; f.style.cursor = "grabbing"; };
+    const move = (e: PointerEvent) => { if (arr) f.scrollLeft = s - (e.clientX - x); };
+    const up = () => { arr = false; f.style.cursor = ""; };
+    f.addEventListener("pointerdown", down); window.addEventListener("pointermove", move); window.addEventListener("pointerup", up);
+    return () => { f.removeEventListener("pointerdown", down); window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); };
+  }, []);
+  const card = "shrink-0 snap-start overflow-hidden rounded-3xl";
+  return (
+    <section id="motivos" className="px-3">
+      <div className="rounded-[28px] bg-gelo py-20 md:py-28">
+        <div className="mx-auto flex max-w-[1240px] items-end justify-between px-5 md:px-8">
+          <h2 data-foco className="text-[clamp(2.2rem,4.5vw,3.8rem)] leading-[1.02]">Por que tratar<br />comigo?</h2>
+          <div className="hidden gap-2 md:flex">
+            <button type="button" aria-label="Voltar" disabled={pos.ini} onClick={() => mover(-1)} className="grid size-12 place-items-center rounded-full border border-border bg-background transition-opacity disabled:opacity-30"><ArrowLeft className="size-5" /></button>
+            <button type="button" aria-label="Avançar" disabled={pos.fim} onClick={() => mover(1)} className="grid size-12 place-items-center rounded-full bg-primary text-primary-foreground transition-opacity disabled:opacity-30"><ArrowRight className="size-5" /></button>
+          </div>
+        </div>
+        <div className="mx-auto mt-12 max-w-[1240px] md:px-8">
+          <div ref={fila} onScroll={upd} tabIndex={0} onKeyDown={(e) => { if (e.key === "ArrowRight") mover(1); if (e.key === "ArrowLeft") mover(-1); }}
+            className="no-scrollbar flex select-none items-end gap-4 overflow-x-auto px-5 outline-none md:px-0">
+            <article data-foco className={`${card} relative h-[420px] w-[300px]`}>
+              <img src="/img/hero-lentes.jpg" alt="" draggable={false} className="h-full w-full object-cover object-right" />
+              <h3 className="absolute inset-x-5 bottom-5 text-2xl leading-tight text-primary-foreground">Molde digital, sem massa na boca</h3>
+            </article>
+            <article data-foco style={i(1)} className={`${card} flex h-[420px] w-[300px] flex-col justify-between bg-primary p-6 text-primary-foreground`}>
+              <div className="flex items-center gap-3"><img src="/img/retrato.jpg" alt="" className="size-11 rounded-full object-cover" /><span className="rounded-full bg-primary-foreground/15 px-3 py-1 text-xs">Plano por escrito</span></div>
+              <div>
+                <h3 className="text-3xl leading-tight">Do exame ao último retorno</h3>
+                <p className="mt-3 text-sm text-primary-foreground/80">Cada etapa, data e retorno ficam no papel, com você, desde o primeiro dia.</p>
+              </div>
+            </article>
+            <article data-foco style={i(2)} className={`${card} h-[520px] w-[360px]`}>
+              <img src="/img/hero-avaliacao.jpg" alt="Dra. Lia mostrando o plano" draggable={false} className="h-full w-full object-cover object-[75%_center]" />
+            </article>
+            <article data-foco style={i(3)} className={`${card} flex h-[420px] w-[300px] flex-col justify-between bg-background p-6`}>
+              <div><p className="text-6xl font-medium tracking-tight">3</p><p className="mt-2 text-muted-foreground">etapas na primeira consulta: escuta, exame e plano</p></div>
+              <div className="flex h-40 items-end gap-3">
+                {["Escuta", "Exame", "Plano"].map((e, k) => (
+                  <div key={e} className="flex flex-1 flex-col items-center gap-2">
+                    <div className="w-full rounded-2xl bg-secondary" style={{ height: `${50 + k * 40}px` }} />
+                    <span className="text-xs text-muted-foreground">{e}</span>
+                  </div>
+                ))}
+              </div>
+            </article>
+            <article data-foco style={i(4)} className={`${card} relative h-[420px] w-[300px]`}>
+              <img src="/img/consultorio.jpg" alt="" draggable={false} className="h-full w-full object-cover" />
+              <h3 className="absolute inset-x-5 bottom-5 rounded-2xl bg-background/90 p-4 text-xl leading-tight">Uma pessoa por horário</h3>
+            </article>
+            <div className="w-1 shrink-0" />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Depoimentos() {
+  const [k, setK] = useState(0);
+  const d = depoimentos[k]!;
+  const ir = (n: number) => setK((n + depoimentos.length) % depoimentos.length);
+  return (
+    <section id="depoimentos" className="mx-auto max-w-[1240px] px-5 py-24 md:px-8 md:py-36">
+      <div className="grid items-center gap-10 md:grid-cols-[1fr_2fr_1fr]">
+        <div key={`f${k}`} data-foco className="aspect-square max-w-[220px] rounded-3xl bg-gelo p-6 flex flex-col justify-between">
+          <div className="flex justify-between text-sm text-muted-foreground"><span>Tratamento</span><span>{d.ano}</span></div>
+          <p className="text-2xl font-medium tracking-tight">{d.trat}</p>
+        </div>
+        <div className="relative">
+          <span className="absolute -left-2 -top-6 text-8xl leading-none text-primary md:-left-10" aria-hidden>“</span>
+          <Varredura key={k} texto={d.fala} className="text-[clamp(1.5rem,2.6vw,2.2rem)] font-medium leading-[1.2] tracking-[-0.03em]" />
+          <p className="mt-6 text-sm text-muted-foreground">Paciente desde {d.ano} · Depoimento autorizado</p>
+        </div>
+        <div className="relative">
+          <img key={`i${k}`} data-foco src={d.img} alt="" className="aspect-[3/4] w-full rounded-3xl object-cover" />
+          <div className="absolute bottom-4 right-4 flex gap-2">
+            <button type="button" aria-label="Depoimento anterior" onClick={() => ir(k - 1)} className="grid size-11 place-items-center rounded-full bg-background"><ArrowLeft className="size-4" /></button>
+            <button type="button" aria-label="Próximo depoimento" onClick={() => ir(k + 1)} className="grid size-11 place-items-center rounded-full bg-primary text-primary-foreground"><ArrowRight className="size-4" /></button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Conteudo() {
+  const dlg = useRef<HTMLDialogElement>(null);
+  const [aberto, setAberto] = useState<number | null>(null);
+  const abrir = (n: number) => { setAberto(n); dlg.current?.showModal(); document.documentElement.style.overflow = "hidden"; };
+  const fechar = () => { dlg.current?.close(); };
+  const t = aberto !== null ? textos[aberto] : null;
+  return (
+    <section id="conteudo" className="mx-auto max-w-[1240px] px-5 pb-24 md:px-8 md:pb-36">
+      <div className="grid gap-6 md:grid-cols-[1fr_2.2fr]">
+        <div><Etiqueta>Conteúdo</Etiqueta></div>
+        <h2 data-foco className="text-[clamp(2.2rem,4.5vw,3.8rem)] leading-[1.02]">As dúvidas que mais<br />ouço na cadeira</h2>
+      </div>
+      <div className="mt-14 grid gap-5 md:grid-cols-3">
+        {textos.map((x, n) => (
+          <button key={x.titulo} type="button" data-foco style={i(n)} onClick={() => abrir(n)} className="group flex flex-col rounded-3xl bg-gelo p-3 text-left transition-colors hover:bg-secondary">
+            <div className="relative overflow-hidden rounded-2xl">
+              <img src={x.img} alt="" className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <span className="absolute left-3 top-3 rounded-full bg-background px-3 py-1 text-xs">{x.tema}</span>
+            </div>
+            <div className="flex flex-1 flex-col p-3">
+              <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                <img src="/img/retrato.jpg" alt="" className="size-6 rounded-full object-cover" /> Dra. Lia Prudente · {x.data} · {x.min} min
+              </div>
+              <h3 className="mt-4 text-xl leading-snug">{x.titulo}</h3>
+              <span className="mt-6 inline-flex items-center gap-2 text-sm text-primary">Ler o texto <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" /></span>
+            </div>
+          </button>
+        ))}
+      </div>
+      <div className="mt-12 flex justify-center"><BotaoPilula href="#contato" variante="acento">Agendar avaliação</BotaoPilula></div>
+      <dialog ref={dlg} onClose={() => { document.documentElement.style.overflow = ""; setAberto(null); }}
+        onClick={(e) => { if (e.target === dlg.current) fechar(); }}
+        className="m-auto max-h-[88vh] w-[min(720px,92vw)] rounded-3xl bg-background p-0 text-foreground">
+        {t && (
+          <article className="p-8 md:p-12">
+            <div className="flex items-start justify-between gap-6">
+              <span className="rounded-full bg-gelo px-3 py-1 text-xs">{t.tema}</span>
+              <button type="button" aria-label="Fechar" onClick={fechar} className="grid size-10 place-items-center rounded-full bg-gelo hover:bg-secondary"><X className="size-4" /></button>
+            </div>
+            <h3 className="mt-6 text-4xl leading-tight">{t.titulo}</h3>
+            <p className="mt-3 text-sm text-muted-foreground">Dra. Lia Prudente · {t.data} · {t.min} min de leitura</p>
+            <img src={t.img} alt="" className="mt-8 aspect-[16/9] w-full rounded-2xl object-cover" />
+            {t.corpo.map((p) => <p key={p} className="mt-6 text-[17px] leading-relaxed">{p}</p>)}
+            <div className="mt-10"><BotaoPilula variante="acento" onClick={() => { fechar(); location.hash = "contato"; }}>Falar comigo</BotaoPilula></div>
+          </article>
+        )}
+      </dialog>
     </section>
   );
 }
@@ -96,83 +282,41 @@ export function Contato() {
     e.preventDefault();
     if (tel.replace(/\D/g, "").length < 10) { setErro(false); requestAnimationFrame(() => setErro(true)); return; }
     setOk(true);
-    window.location.href = "https://wa.me/5519981776328?text=" + encodeURIComponent("Ol?! Gostaria de agendar uma avalia??o. Meu WhatsApp: " + tel);
+    window.location.href = "https://wa.me/5519981776328?text=" + encodeURIComponent("Olá! Gostaria de agendar uma avaliação. Meu WhatsApp: " + tel);
   };
   const col = "relative w-fit after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0 after:bg-current after:transition-all hover:after:w-full";
   return (
     <section id="contato" className="px-3 pb-3">
       <div className="rounded-[28px] bg-gelo px-5 pt-20 md:px-12 md:pt-28">
         <div className="mx-auto grid max-w-[1180px] gap-10 md:grid-cols-2">
-          <div>
-            <h2 data-foco className="text-[clamp(2.4rem,5vw,4.4rem)] leading-[1]">Seu sorriso importa.<br />Fale com nossa equipe.</h2>
-            <p data-foco className="mt-6 max-w-md text-[17px] leading-relaxed text-muted-foreground">Agende sua avalia??o pelo WhatsApp e combine o melhor hor?rio para seu atendimento em Sumar?.</p>
-          </div>
+          <h2 data-foco className="text-[clamp(2.4rem,5vw,4.4rem)] leading-[1]">Seu sorriso importa.<br />Fale com nossa equipe.</h2>
           <div data-foco style={i(1)} className="md:pt-3">
+            <p className="max-w-md text-[17px] leading-relaxed text-muted-foreground">Agende sua avaliação pelo WhatsApp e combine o melhor horário para seu atendimento.</p>
             {ok ? (
-              <div className="mt-6 rounded-3xl bg-background p-5 ring-1 ring-border">
-                <p className="font-medium text-primary">Continue seu agendamento pelo WhatsApp.</p>
-                <p className="mt-2 text-sm text-muted-foreground">Se a conversa n?o abriu, clique no bot?o abaixo.</p>
-                <div className="mt-4 flex flex-wrap gap-3">
-                  <a href={"https://wa.me/5519981776328?text=" + encodeURIComponent("Ol?! Gostaria de agendar uma avalia??o. Meu WhatsApp: " + tel)} className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground hover:bg-acento-forte">Abrir WhatsApp</a>
-                  <button type="button" onClick={() => setOk(false)} className="text-sm text-primary underline-offset-4 hover:underline">Corrigir o n?mero</button>
-                </div>
+              <div className="mt-6 rounded-3xl bg-background p-5">
+                <p>Continue seu agendamento pelo WhatsApp.</p>
+                <button type="button" onClick={() => setOk(false)} className="mt-3 text-sm text-primary underline-offset-4 hover:underline">Corrigir o número</button>
               </div>
             ) : (
-              <form onSubmit={enviar} noValidate className={`mt-6 flex items-center rounded-full bg-background p-1.5 pl-5 ring-1 ring-border ${erro ? "tremer ring-2 ring-destructive" : ""}`}>
-                <label htmlFor="whatsapp-rapido" className="sr-only">Seu WhatsApp</label>
-                <input id="whatsapp-rapido" inputMode="tel" autoComplete="tel" name="whatsapp" placeholder="(19) 99999-9999" value={tel}
+              <form onSubmit={enviar} noValidate className={`mt-6 flex items-center rounded-full bg-background p-1.5 pl-5 ${erro ? "tremer ring-2 ring-destructive" : ""}`} onAnimationEnd={() => {}}>
+                <input inputMode="tel" aria-label="Seu WhatsApp" placeholder="(00) 00000-0000" value={tel}
                   onChange={(e) => { setTel(mascara(e.target.value)); setErro(false); }} className="min-w-0 flex-1 bg-transparent outline-none" />
-                <button type="submit" className="rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-acento-forte">Quero agendar</button>
+                <button type="submit" className="rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground hover:bg-acento-forte">Quero agendar</button>
               </form>
             )}
             {erro && <p role="alert" className="mt-2 pl-5 text-sm text-destructive">Digite seu WhatsApp com DDD.</p>}
-            <p className="mt-4 pl-1 text-sm text-muted-foreground">Ou ligue: <a className="font-medium text-primary underline-offset-4 hover:underline" href="tel:+5519981776328">(19) 98177-6328</a></p>
           </div>
         </div>
 
-        <div data-foco className="mx-auto mt-12 grid max-w-[1180px] gap-6 rounded-3xl bg-background p-6 md:grid-cols-2 md:p-8">
-          <div>
-            <h3 className="text-2xl font-medium text-primary">Venha nos visitar</h3>
-            <p className="mt-3 leading-relaxed text-muted-foreground">Av. da Amizade, 3261 ? salas 2 e 3<br />Parque da Amizade (Nova Veneza), Sumar? ? SP<br />CEP 13175-375</p>
-            <a href="https://www.google.com/maps/search/?api=1&query=Odonto%20Amizade%20Av.%20da%20Amizade%203261%20Sumar%C3%A9%20SP" target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-primary-foreground transition-colors hover:bg-acento-forte">Como chegar <ArrowRight size={18} /></a>
-          </div>
-          <div>
-            <h3 className="text-2xl font-medium text-primary">Hor?rios de atendimento</h3>
-            <p className="mt-3 leading-relaxed text-muted-foreground">Segunda a sexta-feira<br />8h ?s 11h e 13h ?s 18h<br />Agendamento recomendado</p>
-            <p className="mt-4 text-sm text-muted-foreground">Atendimento com hora marcada para oferecer mais calma e aten??o em cada consulta.</p>
-            <a href="https://wa.me/5519981776328?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Odonto%20Amizade." className="mt-5 inline-block font-medium text-primary underline-offset-4 hover:underline">Agendar pelo WhatsApp</a>
-          </div>
-        </div>
-
+        <div data-foco className="mx-auto mt-12 grid max-w-[1180px] gap-6 rounded-3xl bg-background p-6 md:grid-cols-2 md:p-8"><div><h3 className="text-2xl font-medium text-primary">Venha nos visitar</h3><p className="mt-3 leading-relaxed text-muted-foreground">Av. da Amizade, 3261 — salas 2 e 3<br/>Parque da Amizade (Nova Veneza), Sumaré — SP<br/>CEP 13175-375</p><a href="https://www.google.com/maps/search/?api=1&query=Odonto%20Amizade%20Av.%20da%20Amizade%203261%20Sumar%C3%A9%20SP" target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-primary-foreground transition-colors hover:bg-acento-forte">Como chegar <ArrowRight size={18}/></a></div><div><h3 className="text-2xl font-medium text-primary">Horários de atendimento</h3><p className="mt-3 leading-relaxed text-muted-foreground">Segunda a sexta-feira<br/>8h às 11h e das 13h às 18h<br/>Agendamento recomendado</p><a href="https://wa.me/5519981776328" className="mt-5 inline-block font-medium text-primary">Agendar pelo WhatsApp</a></div></div>
         <div className="luxo-footer mx-auto mt-16 grid max-w-[1180px] gap-10 md:grid-cols-[1fr_1fr_1fr_1.5fr]">
+          <div><p className="text-sm text-muted-foreground">Site</p><ul className="mt-4 space-y-2">{[["Sobre a clínica", "#sobre"], ["Dra. Luciana", "#profissional"], ["Procedimentos", "#motivos"], ["Perguntas frequentes", "#duvidas"], ["Agendamento", "#contato"]].map(([l, h]) => <li key={h}><a className={col} href={h}>{l}</a></li>)}</ul></div>
+          <div><p className="text-sm text-muted-foreground">Tratamentos</p><ul className="mt-4 space-y-2">{tratamentos.map((t) => <li key={t.id}><a className={col} href={"https://wa.me/5519981776328?text=" + encodeURIComponent("Olá! Gostaria de saber mais sobre " + t.nome)}>{t.nome}</a></li>)}</ul></div>
+          <div><p className="text-sm text-muted-foreground">Atendimento</p><ul className="mt-4 space-y-2 text-[15px]"><li>Segunda a sexta-feira</li><li>8h às 11h e 13h às 18h</li><li>Agendamento recomendado</li><li><a className="hover:text-primary underline underline-offset-4" href="https://www.google.com/maps/search/?api=1&query=Odonto%20Amizade%20Av.%20da%20Amizade%203261%20Sumar%C3%A9%20SP" target="_blank" rel="noopener noreferrer">Av. da Amizade, 3261 — salas 2 e 3</a></li><li>Parque da Amizade (Nova Veneza), Sumaré — SP</li><li>CEP 13175-375</li></ul></div>
           <div>
-            <p className="text-sm text-muted-foreground">Site</p>
-            <ul className="mt-4 space-y-2">
-              {[["Sobre a cl?nica", "#sobre"], ["Dra. Luciana", "#profissional"], ["Procedimentos", "#procedimentos"], ["Perguntas frequentes", "#duvidas"], ["Agendamento", "#agendamento"]].map(([l, h]) => <li key={h}><a className={col} href={h}>{l}</a></li>)}
-            </ul>
-          </div>
-          <div>
-            <p className="text-sm text-muted-foreground">Tratamentos</p>
-            <ul className="mt-4 space-y-2">
-              {tratamentos.map((t) => <li key={t.id}><a className={col} href={"https://wa.me/5519981776328?text=" + encodeURIComponent("Ol?! Gostaria de saber mais sobre " + t.nome + " na Odonto Amizade.")}>{t.nome}</a></li>)}
-            </ul>
-          </div>
-          <div>
-            <p className="text-sm text-muted-foreground">Atendimento</p>
-            <ul className="mt-4 space-y-2 text-[15px]">
-              <li>Segunda a sexta-feira</li>
-              <li>8h ?s 11h e 13h ?s 18h</li>
-              <li>Agendamento recomendado</li>
-              <li><a className="underline underline-offset-4 hover:text-acento-claro" href="https://www.google.com/maps/search/?api=1&query=Odonto%20Amizade%20Av.%20da%20Amizade%203261%20Sumar%C3%A9%20SP" target="_blank" rel="noopener noreferrer">Av. da Amizade, 3261 ? salas 2 e 3</a></li>
-              <li>Parque da Amizade (Nova Veneza), Sumar? ? SP</li>
-              <li>CEP 13175-375</li>
-            </ul>
-          </div>
-          <div>
-            <p className="text-sm text-muted-foreground">Contato</p>
-            <a href="https://wa.me/5519981776328?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Odonto%20Amizade." className="mt-4 block text-2xl font-medium tracking-tight hover:text-acento-claro md:text-3xl">(19) 98177-6328</a>
-            <a href="tel:+5519981776328" className="mt-3 inline-block text-sm text-muted-foreground underline-offset-4 hover:underline">Ligar para a cl?nica</a>
-            <p className="mt-6 text-sm text-muted-foreground">WhatsApp ? o canal mais r?pido para agendamento.</p>
+            <p className="text-sm text-muted-foreground">WhatsApp</p>
+            <a href="https://wa.me/5519981776328" className="mt-4 block text-2xl font-medium tracking-tight hover:text-primary md:text-3xl">(19) 98177-6328</a>
+            
           </div>
         </div>
 
@@ -180,8 +324,8 @@ export function Contato() {
           Odonto <span className="text-muted-foreground/25 transition-colors duration-500 group-hover:text-primary">Amizade</span>
         </p>
         <div className="mx-auto flex max-w-[1180px] flex-col gap-2 py-8 text-xs text-muted-foreground md:flex-row md:justify-between">
-          <span>? 2026 Consult?rio Odonto Amizade LTDA ? Dra. Luciana Gomes Gouv?a Tardelli ? CRO SP-CD-81905</span>
-          <a href="#inicio" className="hover:text-foreground">Voltar ao topo ?</a>
+          <span>© 2026 Consultório Odonto Amizade LTDA · Dra. Luciana Gomes Gouvêa Tardelli · CRO SP-CD-81905</span>
+          <a href="#inicio" className="hover:text-foreground">Voltar ao topo ↑</a>
         </div>
       </div>
     </section>
@@ -195,9 +339,9 @@ export function BarraFixa() {
     let ult = window.scrollY;
     const on = () => {
       const y = window.scrollY;
-      setVer(y > window.innerHeight * 0.7 && y < ult);
+      setVer(y > window.innerHeight * 0.9 && y < ult);
       ult = y;
-      const ids = ["sobre", "profissional", "procedimentos", "jornada", "galeria", "duvidas", "agendamento", "contato"];
+      const ids = ["sobre", "profissional", "motivos", "jornada", "galeria", "duvidas", "agendamento", "contato"];
       let a = "";
       ids.forEach((id) => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < window.innerHeight * 0.4) a = id; });
       setSec(a);
@@ -205,16 +349,17 @@ export function BarraFixa() {
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
-  const links = [["Sobre", "sobre"], ["Dra. Luciana", "profissional"], ["Procedimentos", "procedimentos"], ["Galeria", "galeria"], ["D?vidas", "duvidas"]];
+  const links = [["Sobre", "sobre"], ["Dra. Luciana", "profissional"], ["Procedimentos", "motivos"], ["Galeria", "galeria"], ["Dúvidas", "duvidas"]];
   return (
-    <nav aria-label="Navega??o principal" className={`fixed left-1/2 top-4 z-50 flex w-max max-w-[calc(100vw-24px)] -translate-x-1/2 items-center gap-1 rounded-full bg-background/95 p-1.5 pl-4 shadow-lg ring-1 ring-border backdrop-blur transition-all duration-500 ${ver ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-24 opacity-0"}`}>
-      <a href="#inicio" className="mr-2 flex shrink-0 items-center" aria-label="Ir para o in?cio">
-        <img src="/img/logo-odonto-amizade.png" alt="Odonto Amizade" className="h-20 w-auto md:h-24" width={320} height={100} decoding="async" />
-      </a>
+    <nav className={`fixed left-1/2 top-4 z-50 flex -translate-x-1/2 max-w-[calc(100vw-24px)] w-max items-center gap-1 rounded-full bg-background p-1.5 pl-4 shadow-lg ring-1 ring-border transition-all duration-500 ${ver ? "translate-y-0 opacity-100" : "-translate-y-24 opacity-0"}`}>
+      <a href="#inicio" className="mr-2 flex h-14 w-[116px] shrink-0 items-center justify-center overflow-hidden md:w-[132px]"><img src="/img/logo-odonto-amizade.png" alt="Odonto Amizade" className="h-auto w-full max-w-none shrink-0" /></a>
       {links.map(([l, id]) => (
-        <a key={id} href={`#${id}`} aria-current={sec === id ? "true" : undefined} className={`hidden shrink-0 whitespace-nowrap rounded-full px-3 py-2 text-sm transition-colors lg:block ${sec === id ? "bg-gelo text-foreground" : "text-muted-foreground hover:text-foreground"}`}>{l}</a>
+        <a key={id} href={`#${id}`} className={`hidden shrink-0 whitespace-nowrap rounded-full px-3 py-2 text-sm transition-colors lg:block ${sec === id ? "bg-gelo text-foreground" : "text-muted-foreground hover:text-foreground"}`}>{l}</a>
       ))}
       <a href="#agendamento" className="ml-2 shrink-0 whitespace-nowrap rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-acento-forte">Agendar</a>
     </nav>
   );
 }
+
+
+

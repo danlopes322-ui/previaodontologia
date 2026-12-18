@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 const slides = [
-  { id: "apresentacao", nome: "Dra. Luciana", img: "/img/luciana-nova-capa-01.webp", frase: "Cuidado, saúde e autoestima." },
-  { id: "planejamento", nome: "Planejamento", img: "/img/luciana-nova-capa-02.webp", frase: "Cada sorriso merece atenção individual." },
-  { id: "acolhimento", nome: "Acolhimento", img: "/img/luciana-nova-capa-03.webp", frase: "Sua saúde bucal é nossa prioridade." },
+  { id: "apresentacao", nome: "Dra. Luciana", img: "/img/luciana-capa-premium-01.webp", frase: "Cuidado, saúde e autoestima." },
+  { id: "planejamento", nome: "Planejamento", img: "/img/luciana-capa-premium-02.webp", frase: "Cada sorriso merece atenção individual." },
+  { id: "acolhimento", nome: "Acolhimento", img: "/img/luciana-capa-premium-03.webp", frase: "Sua saúde bucal é nossa prioridade." },
 ];
 import { BotaoPilula } from "./ui";
 
@@ -49,9 +49,9 @@ export function Hero() {
 
   return (
     <section id="inicio" ref={ref} className="p-3">
-      <div className="relative flex min-h-[calc(100svh-24px)] flex-col overflow-hidden rounded-[28px] bg-background text-foreground">
+      <div className="hero-layout rounded-[28px] bg-background text-foreground">
         {/* Fotos */}
-        <div className="relative order-2 mx-5 h-[clamp(320px,56svh,540px)] overflow-hidden rounded-[22px] md:absolute md:inset-y-5 md:left-auto md:right-5 md:order-none md:mx-0 md:h-auto md:w-[49%]">
+        <div className="hero-photos relative overflow-hidden rounded-[22px]">
           {slides.map((tr, i) => {
             const on = i === atual;
             const saindo = i === anterior;
@@ -60,10 +60,11 @@ export function Hero() {
                 key={tr.id}
                 src={tr.img}
                 alt={on ? `Odonto Amizade - ${tr.nome}` : ""}
-                className="absolute inset-0 h-full w-full object-cover object-[center_18%] md:object-[center_18%]"
+                className="absolute inset-0 h-full w-full object-cover"
                 decoding="async"
                 fetchPriority={i === 0 ? "high" : "auto"}
                 style={{
+                  objectPosition: i === 0 ? "left 18%" : i === 2 ? "right 18%" : "center 18%",
                   opacity: on || saindo ? 1 : 0,
                   filter: on ? "blur(0)" : "blur(18px)",
                   transform: on ? "scale(1)" : "scale(1.04)",
@@ -78,33 +79,33 @@ export function Hero() {
         </div>
 
         {/* Topo */}
-        <header className="relative z-10 order-0 flex flex-wrap items-center justify-between gap-3 p-5 md:p-8">
-          <a href="#inicio" data-foco style={{ ["--i" as string]: 1 }} className="flex items-center">
-            <img src="/img/logo-odonto-amizade.png" alt="Odonto Amizade" className="h-36 w-auto md:h-52" width={520} height={160} decoding="async" fetchPriority="high" />
+        <header className="hero-header relative z-10 flex flex-wrap items-center justify-between gap-3">
+          <a href="#inicio" data-foco style={{ ["--i" as string]: 1 }} className="hero-brand flex items-center">
+            <img src="/img/logo-odonto-amizade.png" alt="Odonto Amizade" className="hero-logo" />
           </a>
-          <a href="https://wa.me/5519981776328" data-foco style={{ ["--i" as string]: 2 }} className="rounded-full bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-acento-forte">
+          <a href="https://wa.me/5519981776328" data-foco style={{ ["--i" as string]: 2 }} className="shrink-0 whitespace-nowrap rounded-full bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-acento-forte">
             Agendar avaliação
           </a>
         </header>
 
         {/* Texto */}
-        <div className="relative z-10 order-1 flex flex-1 flex-col px-5 pb-8 pt-6 md:max-w-[49%] md:justify-center md:px-8 lg:px-12 md:pb-12">
-          <p className="mb-4 inline-flex w-fit items-center gap-2 rounded-full border border-acento-claro/60 bg-white/70 px-4 py-1.5 text-sm font-medium tracking-wide text-primary">Odontologia &bull; Sumaré — SP</p>
-          <h1 data-foco style={{ ["--i" as string]: 3 }} className="text-[clamp(2.25rem,4.7vw,4.8rem)] leading-[1.03] tracking-[-0.035em] text-foreground">
+        <div className="hero-copy relative z-10 flex min-w-0 flex-col justify-center">
+          <p className="hero-kicker text-sm font-medium tracking-wide text-primary">Medicina e Saúde · Sumaré — SP</p>
+          <h1 data-foco style={{ ["--i" as string]: 3 }} className="hero-title leading-[1.08] tracking-[-0.035em] text-foreground">
             Aqui começa a sua <span className="text-primary">transformação</span>
           </h1>
-          <p data-foco style={{ ["--i" as string]: 4 }} className="mt-6 max-w-md text-[17px] leading-relaxed text-muted-foreground">
-            Há mais de 14 anos em Sumaré cuidando de sorrisos com atenção, técnica e acolhimento.
+          <p data-foco style={{ ["--i" as string]: 4 }} className="hero-description max-w-md text-[17px] leading-relaxed text-muted-foreground">
+            14 anos proporcionando autoestima.
           </p>
-          <div data-foco style={{ ["--i" as string]: 5 }} className="mt-8">
+          <div data-foco style={{ ["--i" as string]: 5 }} className="hero-cta">
             <BotaoPilula href="https://wa.me/5519981776328">Agende a sua avaliação</BotaoPilula>
           </div>
         </div>
 
         {/* Pílulas */}
-        <div className="relative z-10 order-3 px-5 pt-5 pb-4 md:max-w-[49%] md:px-12 md:pb-6">
-          <p key={t.id} data-foco className="mb-4 hidden max-w-sm text-sm text-muted-foreground md:block">{t.frase}</p>
-          <div data-foco style={{ ["--i" as string]: 7 }} className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 md:mx-0 md:px-0">
+        <div className="hero-controls relative z-10 min-w-0">
+          <p key={t.id} data-foco className="hero-caption max-w-sm text-sm text-muted-foreground">{t.frase}</p>
+          <div data-foco style={{ ["--i" as string]: 7 }} className="flex flex-wrap gap-2">
             {slides.map((tr, i) => (
               <button
                 key={tr.id}
@@ -120,7 +121,7 @@ export function Hero() {
         </div>
 
         {/* Pé */}
-        <div data-foco style={{ ["--i" as string]: 8 }} className="relative z-10 order-4 px-5 pb-5 md:max-w-[49%] md:px-12 md:pb-6">
+        <div data-foco style={{ ["--i" as string]: 8 }} className="hero-footer relative z-10 min-w-0">
           <div className="relative h-px bg-border">
             <div
               key={`${atual}-${ciclo}`}
@@ -128,7 +129,7 @@ export function Hero() {
               style={{ width: ativo ? "100%" : "0%", animation: ativo ? `crescer ${TEMPO}ms linear forwards` : "none" }}
             />
           </div>
-          <div className="mt-4 flex items-center justify-between text-xs text-muted-foreground">
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 text-xs text-muted-foreground">
             <span className="hidden xl:inline">Cuidado, saúde e autoestima</span>
             <span className="flex items-center gap-3">
               <button type="button" onClick={() => ir(atual - 1)} className="hover:text-primary">Anterior</button>
@@ -139,7 +140,47 @@ export function Hero() {
           </div>
         </div>
       </div>
-      <style>{`@keyframes crescer { from { width: 0 } to { width: 100% } }`}</style>
+      <style>{`
+@keyframes crescer { from { width: 0 } to { width: 100% } }
+.hero-layout { --hero-pad: clamp(18px, 3.3vw, 48px); display:flex; flex-direction:column; min-height:calc(100svh - 24px); }
+.hero-header { order:0; padding:12px var(--hero-pad) 4px; }
+.hero-brand { flex:0 1 auto; min-width:0; width:clamp(126px, 16vw, 200px); height:clamp(72px, 11svh, 115px); overflow:hidden; justify-content:center; }
+.hero-logo { width:100%; height:auto; max-width:none; flex-shrink:0; }
+.hero-copy { order:1; padding:18px var(--hero-pad) 22px; }
+.hero-kicker { margin-bottom:10px; }
+.hero-title { font-size:clamp(2rem, 6.4vw, 3.25rem); overflow-wrap:break-word; text-wrap:balance; }
+.hero-description { margin-top:clamp(12px,2.2vh,22px); }
+.hero-cta { margin-top:clamp(14px,2.4vh,26px); }
+.hero-photos { order:2; height:clamp(300px,54svh,530px); margin:0 var(--hero-pad); flex:none; background:var(--gelo); }
+.hero-controls { order:3; padding:16px var(--hero-pad) 10px; }
+.hero-caption { margin-bottom:9px; min-height:2.5em; }
+.hero-footer { order:4; padding:8px var(--hero-pad) 20px; }
+@media(min-width:900px) {
+ .hero-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-rows:auto minmax(min-content,1fr) auto auto; column-gap:8px; }
+ .hero-header { grid-column:1; grid-row:1; padding-top:clamp(10px,2svh,24px); padding-bottom:0; }
+ .hero-brand { height:clamp(88px,15svh,132px); width:clamp(150px,16vw,216px); }
+ .hero-copy { grid-column:1; grid-row:2; padding-top:clamp(8px,2svh,28px); padding-bottom:clamp(8px,2svh,28px); }
+ .hero-title { font-size:clamp(2.1rem,min(4.15vw,7.4svh),4.65rem); }
+ .hero-photos { grid-column:2; grid-row:1 / 5; align-self:stretch; height:auto; min-height:0; margin:16px 16px 16px 0; }
+ .hero-controls { grid-column:1; grid-row:3; padding-top:8px; padding-bottom:10px; }
+ .hero-footer { grid-column:1; grid-row:4; padding-top:8px; padding-bottom:16px; }
+}
+@media(min-width:900px) and (max-height:740px) {
+ .hero-title { font-size:clamp(2rem,min(3.9vw,7svh),3.6rem); }
+ .hero-header { padding-top:8px; }
+ .hero-brand { height:clamp(80px,14svh,103px); width:clamp(150px,15vw,200px); }
+ .hero-copy { padding-top:8px; padding-bottom:8px; }
+ .hero-description,.hero-cta { margin-top:12px; }
+ .hero-caption { min-height:1.5em; margin-bottom:8px; }
+ .hero-controls { padding-top:6px; padding-bottom:6px; }
+ .hero-footer { padding-bottom:12px; }
+}
+@media(max-width:380px) {
+ .hero-header { gap:6px; }
+ .hero-brand { width:116px; height:70px; }
+ .hero-title { font-size:1.95rem; }
+}
+`}</style>
     </section>
   );
 }
