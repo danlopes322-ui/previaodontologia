@@ -57,7 +57,7 @@ export function Hero() {
   const t = slides[atual]!;
 
   return (
-    <section id="inicio" ref={ref} className="p-3">
+    <section id="inicio" ref={ref} className="px-3 pb-3 pt-[92px]">
       <div className="hero-layout rounded-[28px] bg-background text-foreground">
         {/* Fotos */}
         <div className="hero-photos relative overflow-hidden rounded-[22px]">
@@ -90,16 +90,6 @@ export function Hero() {
             );
           })}
         </div>
-
-        {/* Topo */}
-        <header className="hero-header relative z-10 flex flex-wrap items-center justify-between gap-3">
-          <a href="#inicio" data-foco style={{ ["--i" as string]: 1 }} className="hero-brand flex items-center">
-            <img src="/img/logo-odonto-amizade.png" alt="Odonto Amizade" className="hero-logo" width={510} height={510} decoding="async" />
-          </a>
-          <a href="https://wa.me/5519981776328" data-foco style={{ ["--i" as string]: 2 }} className="shrink-0 whitespace-nowrap rounded-full bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-acento-forte">
-            Agendar avaliação
-          </a>
-        </header>
 
         {/* Texto */}
         <div className="hero-copy relative z-10 flex min-w-0 flex-col justify-center">
@@ -156,10 +146,7 @@ export function Hero() {
       </div>
       <style>{`
 @keyframes crescer { from { width: 0 } to { width: 100% } }
-.hero-layout { --hero-pad: clamp(18px, 3.3vw, 48px); display:flex; flex-direction:column; min-height:calc(100svh - 24px); }
-.hero-header { order:0; padding:12px var(--hero-pad) 4px; }
-.hero-brand { flex:0 1 auto; min-width:0; width:clamp(126px, 16vw, 200px); height:clamp(72px, 11svh, 115px); overflow:hidden; justify-content:center; }
-.hero-logo { width:100%; height:auto; max-width:none; flex-shrink:0; }
+.hero-layout { --hero-pad: clamp(18px, 3.3vw, 48px); display:flex; flex-direction:column; min-height:calc(100svh - 104px); }
 .hero-copy { order:1; padding:18px var(--hero-pad) 22px; }
 .hero-kicker { margin-bottom:10px; }
 .hero-title { font-size:clamp(2rem, 6.4vw, 3.25rem); overflow-wrap:break-word; text-wrap:balance; }
@@ -170,19 +157,15 @@ export function Hero() {
 .hero-caption { margin-bottom:9px; min-height:2.5em; }
 .hero-footer { order:4; padding:8px var(--hero-pad) 20px; }
 @media(min-width:900px) {
- .hero-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-rows:auto minmax(min-content,1fr) auto auto; column-gap:8px; }
- .hero-header { grid-column:1; grid-row:1; padding-top:clamp(10px,2svh,24px); padding-bottom:0; }
- .hero-brand { height:clamp(88px,15svh,132px); width:clamp(150px,16vw,216px); }
- .hero-copy { grid-column:1; grid-row:2; padding-top:clamp(8px,2svh,28px); padding-bottom:clamp(8px,2svh,28px); }
+ .hero-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-rows:minmax(min-content,1fr) auto auto; column-gap:8px; }
+ .hero-copy { grid-column:1; grid-row:1; padding-top:clamp(8px,2svh,28px); padding-bottom:clamp(8px,2svh,28px); }
  .hero-title { font-size:clamp(2.1rem,min(4.15vw,7.4svh),4.65rem); }
- .hero-photos { grid-column:2; grid-row:1 / 5; align-self:stretch; height:auto; min-height:0; margin:16px 16px 16px 0; }
- .hero-controls { grid-column:1; grid-row:3; padding-top:8px; padding-bottom:10px; }
- .hero-footer { grid-column:1; grid-row:4; padding-top:8px; padding-bottom:16px; }
+ .hero-photos { grid-column:2; grid-row:1 / 4; align-self:stretch; height:auto; min-height:0; margin:16px 16px 16px 0; }
+ .hero-controls { grid-column:1; grid-row:2; padding-top:8px; padding-bottom:10px; }
+ .hero-footer { grid-column:1; grid-row:3; padding-top:8px; padding-bottom:16px; }
 }
 @media(min-width:900px) and (max-height:740px) {
  .hero-title { font-size:clamp(2rem,min(3.9vw,7svh),3.6rem); }
- .hero-header { padding-top:8px; }
- .hero-brand { height:clamp(80px,14svh,103px); width:clamp(150px,15vw,200px); }
  .hero-copy { padding-top:8px; padding-bottom:8px; }
  .hero-description,.hero-cta { margin-top:12px; }
  .hero-caption { min-height:1.5em; margin-bottom:8px; }
@@ -190,8 +173,6 @@ export function Hero() {
  .hero-footer { padding-bottom:12px; }
 }
 @media(max-width:380px) {
- .hero-header { gap:6px; }
- .hero-brand { width:116px; height:70px; }
  .hero-title { font-size:1.95rem; }
 }
 `}</style>

@@ -333,15 +333,10 @@ export function Contato() {
 }
 
 export function BarraFixa() {
-  const [ver, setVer] = useState(false);
   const [sec, setSec] = useState("");
   const [menuAberto, setMenuAberto] = useState(false);
   useEffect(() => {
     const on = () => {
-      const header = document.querySelector("#inicio .hero-header");
-      const show = header ? header.getBoundingClientRect().bottom <= 16 : window.scrollY > 100;
-      setVer(show);
-      if (!show) setMenuAberto(false);
       const ids = ["sobre", "profissional", "motivos", "jornada", "galeria", "duvidas", "agendamento", "contato"];
       let a = "";
       ids.forEach((id) => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < window.innerHeight * 0.4) a = id; });
@@ -354,14 +349,14 @@ export function BarraFixa() {
   }, []);
   const links = [["Sobre", "sobre"], ["Dra. Luciana", "profissional"], ["Procedimentos", "motivos"], ["Galeria", "galeria"], ["Dúvidas", "duvidas"]];
   return (
-    <nav aria-label="Navegação da clínica" aria-hidden={!ver} inert={!ver} className={`fixed left-1/2 top-4 z-50 flex -translate-x-1/2 max-w-[calc(100vw-24px)] w-max items-center gap-1 rounded-full bg-background p-1.5 pl-4 shadow-lg ring-1 ring-border transition-all duration-500 ${ver ? "translate-y-0 opacity-100" : "-translate-y-24 opacity-0 pointer-events-none"}`}>
-      <a href="#inicio" className="mr-1 flex h-14 w-[92px] shrink-0 sm:w-[116px] items-center justify-center overflow-hidden md:w-[132px]"><img src="/img/logo-odonto-amizade.png" alt="Odonto Amizade" className="h-auto w-full max-w-none shrink-0" /></a>
+    <nav aria-label="Navegação da clínica" className="fixed left-1/2 top-4 z-50 flex -translate-x-1/2 max-w-[calc(100vw-24px)] w-max items-center gap-1 rounded-full bg-background p-1.5 pl-4 shadow-lg ring-1 ring-border">
+      <a href="#inicio" onClick={()=>setMenuAberto(false)} className="mr-1 flex h-14 w-[92px] shrink-0 sm:w-[116px] items-center justify-center overflow-hidden md:w-[132px]"><img src="/img/logo-odonto-amizade.png" alt="Odonto Amizade" className="h-auto w-full max-w-none shrink-0" /></a>
       {links.map(([l, id]) => (
         <a key={id} href={`#${id}`} aria-current={sec===id?"location":undefined} className={`hidden shrink-0 whitespace-nowrap rounded-full px-3 py-2 text-sm transition-colors lg:block ${sec === id ? "bg-gelo text-foreground" : "text-muted-foreground hover:text-foreground"}`}>{l}</a>
       ))}
       <button type="button" className="rounded-full px-2 py-2 text-sm font-medium text-primary lg:hidden" aria-expanded={menuAberto} aria-controls="menu-secoes" onClick={()=>setMenuAberto(v=>!v)}>Menu</button>
       {menuAberto && <div id="menu-secoes" className="absolute inset-x-0 top-[calc(100%+8px)] grid gap-1 rounded-2xl border border-border bg-background p-3 shadow-lg lg:hidden">{links.map(([l,id])=><a key={id} href={"#"+id} onClick={()=>setMenuAberto(false)} className="rounded-xl px-3 py-2 text-sm text-primary hover:bg-gelo">{l}</a>)}<a href="#contato" onClick={()=>setMenuAberto(false)} className="rounded-xl px-3 py-2 text-sm text-primary hover:bg-gelo">Contato</a></div>}
-      <a href="#agendamento" className="ml-1 shrink-0 whitespace-nowrap rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-acento-forte">Agendar</a>
+      <a href="#agendamento" onClick={()=>setMenuAberto(false)} className="ml-1 shrink-0 whitespace-nowrap rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-acento-forte">Agendar</a>
     </nav>
   );
 }
