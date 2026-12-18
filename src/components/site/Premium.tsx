@@ -1,6 +1,6 @@
 ﻿import { useEffect, useRef, useState, type FormEvent } from "react";
 import { tratamentos } from "./data";
-import { ArrowRight, ChevronDown, ShieldCheck, HeartHandshake, ClipboardList } from "lucide-react";
+import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, X, ShieldCheck, HeartHandshake, ClipboardList } from "lucide-react";
 import { Etiqueta } from "./ui";
 
 const wa = (msg: string) => "https://wa.me/5519981776328?text=" + encodeURIComponent(msg);
@@ -34,17 +34,18 @@ export function WhatsAppFixo(){return <a href={wa("Olá! Gostaria de agendar uma
 export function GaleriaClinica() {
   const [failed, setFailed] = useState<string[]>([]);
   const [active, setActive] = useState<string | null>(null);
+  const isOpen = active !== null;
   const dialogRef = useRef<HTMLDialogElement>(null);
   const openerRef = useRef<HTMLButtonElement | null>(null);
   useEffect(() => {
-    if (!active) return;
+    if (!isOpen) return;
     const dlg = dialogRef.current;
     if (!dlg) return;
     const before = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     if (!dlg.open) dlg.showModal();
     return () => { if (dlg.open) dlg.close(); document.body.style.overflow = before; openerRef.current?.focus(); };
-  }, [active]);
+  }, [isOpen]);
   type GalleryPhoto = { src: string; label: string; group: "atendimento" | "estrutura"; framing: "portrait" | "landscape" | "original" };
   const existing: GalleryPhoto[] = Array.from({length:10},(_,i)=>({
     src: "/img/odonto-premium-"+String(i+1).padStart(2,"0")+".webp",
@@ -70,41 +71,81 @@ export function GaleriaClinica() {
     {src:"/img/atendimento-clinica-09.webp",label:"Orientação ao paciente no consultório",group:"atendimento",framing:"landscape"},
     {src:"/img/atendimento-clinica-10.webp",label:"Conversa com paciente durante consulta",group:"atendimento",framing:"landscape"},
   ];
-  const visible = (photos: GalleryPhoto[]) => photos.filter(p=>!failed.includes(p.src));
-  const attendance = visible(existing.filter(p=>p.group==="atendimento"));
-  const newCare = visible(clinicalCare);
-  const landscapeCare = newCare.filter(p=>p.framing==="landscape");
-  const portraitCare = newCare.filter(p=>p.framing==="portrait");
-  const structure = visible(existing.filter(p=>p.group==="estrutura"));
-  const newStructure = visible(clinic);
-  if(!attendance.length && !newCare.length && !structure.length && !newStructure.length) return null;
-  const renderPhoto = (p: GalleryPhoto) => {
-    const frame = p.framing==="portrait" ? (p.group==="estrutura"?"aspect-[2/3] lg:col-span-2":"aspect-[2/3]") : p.framing==="landscape" ? (p.group==="estrutura"?"aspect-[3/2] lg:col-span-4":"aspect-[3/2]") : p.group==="atendimento" ? "aspect-[4/5]" : "aspect-[4/3]";
-    const position = p.framing!=="original" ? "object-contain object-center" : p.group==="atendimento" ? "object-cover object-[center_35%]" : "object-cover object-center";
-    return <button key={p.src} type="button" data-foco onClick={e=>{openerRef.current=e.currentTarget;setActive(p.src);}} aria-haspopup="dialog" aria-label={"Ampliar "+p.label} className={`photo-frame group block w-full self-start relative ${frame}`}>
-      <img src={p.src} alt={p.label} loading="lazy" decoding="async" fetchPriority="low" width={p.framing==="portrait"?733:p.framing==="landscape"?1100:undefined} height={p.framing==="portrait"?1100:p.framing==="landscape"?734:undefined} onError={()=>setFailed(old=>old.includes(p.src)?old:[...old,p.src])} className={`block h-full w-full transition-transform duration-700 group-hover:scale-[1.025] ${position}`} />
-    </button>;
+  const visible = (photos: GalleryPhoto[]) => photos.filter(p => !failed.includes(p.src));
+  const featuredCare = [clinicalCare[1]!, clinicalCare[8]!, ...clinicalCare.filter((_, i) => i !== 1 && i !== 8)];
+  const groups = [
+    { id: "estrutura", title: "Estrutura da clínica", photos: visible([...clinic, ...existing.filter(p => p.group === "estrutura")]) },
+    { id: "atendimento", title: "Atendimento odontológico", photos: visible([...featuredCare, ...existing.filter(p => p.group === "atendimento")]) },
+  ].filter(group => group.photos.length > 0);
+  const currentGroup = groups.find(group => group.photos.some(photo => photo.src === active));
+  const activeIndex = currentGroup?.photos.findIndex(photo => photo.src === active) ?? -1;
+  const activePhoto = currentGroup?.photos[activeIndex];
+  const openPhoto = (photo: GalleryPhoto, opener: HTMLButtonElement) => {
+    openerRef.current = opener;
+    setActive(photo.src);
   };
-  return <section id="galeria" className="mx-auto max-w-[1240px] px-5 py-16 md:px-8 md:py-24">
-    <Etiqueta>Conheça nosso espaço</Etiqueta>
-    <h2 className="mt-5 text-[clamp(2rem,4vw,3.6rem)] leading-tight text-primary">Um olhar sobre a Odonto Amizade</h2>
-    <p className="mt-4 max-w-2xl text-muted-foreground">Veja os espaços da Odonto Amizade em Sumaré e acompanhe registros de atendimento no consultório.</p>
-    {(newStructure.length>0 || structure.length>0) && <div className="mt-10">
-      <h3 className="mb-5 text-xl font-medium text-primary">Estrutura da clínica</h3>
-      {newStructure.length>0 && <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-12">{newStructure.map(renderPhoto)}</div>}
-      {structure.length>0 && <div className={`grid gap-4 sm:grid-cols-2 lg:grid-cols-4 ${newStructure.length?"mt-4":""}`}>{structure.map(renderPhoto)}</div>}
-    </div>}
-    {(newCare.length>0 || attendance.length>0) && <div className="mt-10">
-      <h3 className="mb-5 text-xl font-medium text-primary">Atendimento odontológico</h3>
-      {landscapeCare.length>0 && <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{landscapeCare.map(renderPhoto)}</div>}
-      {portraitCare.length>0 && <div className="mx-auto mt-4 grid max-w-[900px] grid-cols-1 gap-4 sm:grid-cols-3">{portraitCare.map(renderPhoto)}</div>}
-      {attendance.length>0 && <div className={`grid gap-4 sm:grid-cols-2 lg:grid-cols-3 ${newCare.length?"mt-4":""}`}>{attendance.map(renderPhoto)}</div>}
-    </div>}
-    {active&&<dialog ref={dialogRef} aria-label="Foto ampliada" className="gallery-dialog fixed inset-0 m-auto max-h-[94svh] max-w-[96vw] overflow-auto rounded-2xl border-0 bg-black/90 p-3 text-white" onCancel={e=>{e.preventDefault();setActive(null);}} onClick={e=>{if(e.target===e.currentTarget)setActive(null);}}>
-      <div className="mb-3 flex justify-end"><button autoFocus type="button" className="rounded-full bg-white px-4 py-2 text-black" onClick={()=>setActive(null)}>Fechar</button></div>
-      <img src={active} alt={[...clinic,...clinicalCare,...existing].find(p=>p.src===active)?.label??"Foto da Odonto Amizade"} className="mx-auto block max-h-[77svh] max-w-full rounded-xl object-contain" />
-    </dialog>}
-  </section>;
+  const navigate = (direction: number) => {
+    if (!currentGroup || activeIndex < 0) return;
+    const length = currentGroup.photos.length;
+    setActive(currentGroup.photos[(activeIndex + direction + length) % length]!.src);
+  };
+  const markFailed = (src: string) => {
+    if (active === src) {
+      const next = currentGroup?.photos.filter(photo => photo.src !== src)[0];
+      setActive(next?.src ?? null);
+    }
+    setFailed(previous => previous.includes(src) ? previous : [...previous, src]);
+  };
+  if (!groups.length) return null;
+
+  return (
+    <section id="galeria" className="mx-auto max-w-[1240px] px-5 py-12 md:px-8 md:py-20">
+      <Etiqueta>Conheça nosso espaço</Etiqueta>
+      <div className="mt-5 max-w-3xl">
+        <h2 className="text-[clamp(2rem,4vw,3.4rem)] leading-tight text-primary">Um olhar sobre a Odonto Amizade</h2>
+        <p className="mt-3 text-muted-foreground">Conheça os ambientes da clínica e os registros de atendimento da Dra. Luciana.</p>
+      </div>
+      <div className="mt-7 grid gap-4 lg:grid-cols-2 lg:gap-6">
+        {groups.map(group => {
+          const preview = [...group.photos.filter(photo => photo.framing === "landscape"), ...group.photos.filter(photo => photo.framing !== "landscape")].slice(0, 2);
+          return (
+            <article key={group.id} data-foco className="min-w-0 rounded-[24px] border border-border bg-gelo/50 p-4 sm:p-5">
+              <div className="grid grid-cols-2 gap-2 sm:gap-3">
+                {preview.map(photo => (
+                  <button key={photo.src} type="button" aria-haspopup="dialog" aria-label={"Ampliar " + photo.label} onClick={event => openPhoto(photo, event.currentTarget)} className="group relative block aspect-[3/2] min-w-0 overflow-hidden rounded-xl border border-border bg-background shadow-sm sm:rounded-2xl">
+                    <img src={photo.src} alt={photo.label} loading="lazy" decoding="async" fetchPriority="low" width={photo.framing === "portrait" ? 733 : photo.framing === "landscape" ? 1100 : undefined} height={photo.framing === "portrait" ? 1100 : photo.framing === "landscape" ? 734 : undefined} onError={() => markFailed(photo.src)} className="block h-full w-full object-cover object-center motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105" />
+                  </button>
+                ))}
+              </div>
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <h3 className="text-lg font-medium leading-tight text-primary sm:text-xl">{group.title}</h3>
+                  <p className="mt-1 text-sm text-muted-foreground">{group.photos.length} {group.photos.length === 1 ? "foto" : "fotos"}</p>
+                </div>
+                <button type="button" aria-haspopup="dialog" onClick={event => openPhoto(group.photos[0]!, event.currentTarget)} className="inline-flex shrink-0 items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-acento-forte">
+                  Ver fotos <ArrowRight size={16} aria-hidden="true" />
+                </button>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+      {isOpen && activePhoto && currentGroup && (
+        <dialog ref={dialogRef} aria-label={currentGroup.title} className="gallery-dialog fixed inset-0 m-auto max-h-[94svh] w-[96vw] max-w-[960px] overflow-auto rounded-2xl border-0 bg-black/95 p-3 text-white sm:p-5" onCancel={event => { event.preventDefault(); setActive(null); }} onClick={event => { if (event.target === event.currentTarget) setActive(null); }} onKeyDown={event => { if (event.key === "ArrowLeft" || event.key === "ArrowRight") { event.preventDefault(); navigate(event.key === "ArrowLeft" ? -1 : 1); } }}>
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <div className="min-w-0"><p className="font-medium">{currentGroup.title}</p><p className="text-sm text-white/75" aria-live="polite">Foto {activeIndex + 1} de {currentGroup.photos.length}</p></div>
+            <button autoFocus type="button" aria-label="Fechar galeria" className="grid size-11 shrink-0 place-items-center rounded-full bg-white text-black" onClick={() => setActive(null)}><X size={22} aria-hidden="true" /></button>
+          </div>
+          <img key={activePhoto.src} src={activePhoto.src} alt={activePhoto.label} decoding="async" onError={() => markFailed(activePhoto.src)} className="mx-auto block max-h-[63svh] w-full rounded-xl object-contain sm:max-h-[69svh]" />
+          <div className="mt-3 flex items-center justify-between gap-3">
+            <button type="button" aria-label="Foto anterior" disabled={currentGroup.photos.length < 2} className="grid size-11 shrink-0 place-items-center rounded-full bg-white/15 transition-colors hover:bg-white/25 disabled:opacity-40" onClick={() => navigate(-1)}><ChevronLeft size={23} aria-hidden="true" /></button>
+            <p className="min-w-0 text-center text-sm leading-relaxed text-white/85">{activePhoto.label}</p>
+            <button type="button" aria-label="Próxima foto" disabled={currentGroup.photos.length < 2} className="grid size-11 shrink-0 place-items-center rounded-full bg-white/15 transition-colors hover:bg-white/25 disabled:opacity-40" onClick={() => navigate(1)}><ChevronRight size={23} aria-hidden="true" /></button>
+          </div>
+        </dialog>
+      )}
+    </section>
+  );
 }
 
 export function Agendamento() {
