@@ -32,12 +32,51 @@ export function Duvidas() {
 export function WhatsAppFixo(){return <a href={wa("Olá! Gostaria de agendar uma avaliação na Odonto Amizade.")} aria-label="Agendar pelo WhatsApp" className="whatsapp-premium fixed bottom-5 right-5 z-40 grid size-14 place-items-center rounded-full bg-[#25D366] text-white shadow-xl transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4"><svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.015-1.04 2.479 0 1.463 1.065 2.876 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.244c.002-5.45 4.438-9.884 9.888-9.884a9.82 9.82 0 0 1 6.988 2.9 9.83 9.83 0 0 1 2.893 6.994c-.002 5.45-4.437 9.886-9.885 9.886m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892a11.86 11.86 0 0 0 1.588 5.946L.057 24l6.305-1.654a11.89 11.89 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.892a11.82 11.82 0 0 0-3.48-8.413"/></svg></a>;}
 
 export function GaleriaClinica() {
- const [failed,setFailed]=useState<string[]>([]);
- const [active,setActive]=useState<string|null>(null);
- const photos=Array.from({length:10},(_,i)=>({src:"/img/odonto-premium-"+String(i+1).padStart(2,"0")+".webp",label:i<6?"Atendimento odontológico":"Estrutura da clínica",group:i<6?"atendimento":"estrutura"}));
- const visible=photos.filter(p=>!failed.includes(p.src));
- if(!visible.length)return null;
- return <section id="galeria" className="mx-auto max-w-[1240px] px-5 py-16 md:px-8 md:py-24"><Etiqueta>Conheça nosso espaço</Etiqueta><h2 className="mt-5 text-[clamp(2rem,4vw,3.6rem)] leading-tight text-primary">Um olhar sobre a Odonto Amizade</h2><p className="mt-4 max-w-2xl text-muted-foreground">Conheça nossa proposta de cuidado odontológico e atendimento humanizado.</p>{["atendimento","estrutura"].map(group=>{const list=visible.filter(p=>p.group===group);return list.length>0&&<div key={group} className="mt-10"><h3 className="mb-5 text-xl font-medium text-primary">{group==="atendimento"?"Atendimento odontológico":"Estrutura da clínica"}</h3><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{list.map(p=><button key={p.src} type="button" data-foco onClick={()=>setActive(p.src)} aria-label={"Ampliar "+p.label} className="photo-frame group block w-full"><img src={p.src} alt={p.label} loading="lazy" onError={()=>setFailed(old=>old.includes(p.src)?old:[...old,p.src])} className={`block w-full object-cover transition-transform duration-700 group-hover:scale-[1.025] ${p.group==="atendimento"?"aspect-[4/5] object-[center_35%]":"aspect-[4/3] object-center"}`} /></button>)}</div></div>})}{active&&<div role="dialog" aria-modal="true" aria-label="Foto ampliada" className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-5" onClick={()=>setActive(null)} onKeyDown={e=>{if(e.key==="Escape")setActive(null)}}><button autoFocus type="button" className="absolute right-5 top-5 rounded-full bg-white px-4 py-2 text-black" onClick={()=>setActive(null)}>Fechar</button><img src={active} alt="Imagem ampliada" className="max-h-[85vh] max-w-full rounded-xl object-contain" /></div>}</section>;
+  const [failed, setFailed] = useState<string[]>([]);
+  const [active, setActive] = useState<string | null>(null);
+  type GalleryPhoto = { src: string; label: string; group: "atendimento" | "estrutura"; framing: "portrait" | "landscape" | "original" };
+  const existing: GalleryPhoto[] = Array.from({length:10},(_,i)=>({
+    src: "/img/odonto-premium-"+String(i+1).padStart(2,"0")+".webp",
+    label: i<6?"Atendimento odontológico":"Estrutura da clínica",
+    group: i<6?"atendimento":"estrutura",
+    framing: "original",
+  }));
+  const clinic: GalleryPhoto[] = [
+    {src:"/img/estrutura-clinica-04.webp",label:"Vista ampla da sala de atendimento odontológico",group:"estrutura",framing:"landscape"},
+    {src:"/img/estrutura-clinica-03.webp",label:"Cadeira odontológica e bancada do consultório",group:"estrutura",framing:"landscape"},
+    {src:"/img/estrutura-clinica-01.webp",label:"Detalhe da cadeira e do refletor odontológico",group:"estrutura",framing:"portrait"},
+    {src:"/img/estrutura-clinica-02.webp",label:"Cadeira odontológica, refletor e área de apoio",group:"estrutura",framing:"portrait"},
+  ];
+  const visible = (photos: GalleryPhoto[]) => photos.filter(p=>!failed.includes(p.src));
+  const attendance = visible(existing.filter(p=>p.group==="atendimento"));
+  const structure = visible(existing.filter(p=>p.group==="estrutura"));
+  const newStructure = visible(clinic);
+  if(!attendance.length && !structure.length && !newStructure.length) return null;
+  const renderPhoto = (p: GalleryPhoto) => {
+    const frame = p.framing==="portrait" ? "aspect-[2/3] lg:col-span-2" : p.framing==="landscape" ? "aspect-[3/2] lg:col-span-4" : p.group==="atendimento" ? "aspect-[4/5]" : "aspect-[4/3]";
+    const position = p.group==="atendimento" ? "object-cover object-[center_35%]" : p.framing==="original" ? "object-cover object-center" : "object-contain object-center";
+    return <button key={p.src} type="button" data-foco onClick={()=>setActive(p.src)} aria-label={"Ampliar "+p.label} className={`photo-frame group block w-full self-start relative ${frame}`}>
+      <img src={p.src} alt={p.label} loading="lazy" decoding="async" onError={()=>setFailed(old=>old.includes(p.src)?old:[...old,p.src])} className={`block h-full w-full transition-transform duration-700 group-hover:scale-[1.025] ${position}`} />
+    </button>;
+  };
+  return <section id="galeria" className="mx-auto max-w-[1240px] px-5 py-16 md:px-8 md:py-24">
+    <Etiqueta>Conheça nosso espaço</Etiqueta>
+    <h2 className="mt-5 text-[clamp(2rem,4vw,3.6rem)] leading-tight text-primary">Um olhar sobre a Odonto Amizade</h2>
+    <p className="mt-4 max-w-2xl text-muted-foreground">Conheça nossa proposta de cuidado odontológico e atendimento humanizado.</p>
+    {(newStructure.length>0 || structure.length>0) && <div className="mt-10">
+      <h3 className="mb-5 text-xl font-medium text-primary">Estrutura da clínica</h3>
+      {newStructure.length>0 && <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-12">{newStructure.map(renderPhoto)}</div>}
+      {structure.length>0 && <div className={`grid gap-4 sm:grid-cols-2 lg:grid-cols-4 ${newStructure.length?"mt-4":""}`}>{structure.map(renderPhoto)}</div>}
+    </div>}
+    {attendance.length>0 && <div className="mt-10">
+      <h3 className="mb-5 text-xl font-medium text-primary">Atendimento odontológico</h3>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{attendance.map(renderPhoto)}</div>
+    </div>}
+    {active&&<div role="dialog" aria-modal="true" aria-label="Foto ampliada" className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-5" onClick={()=>setActive(null)} onKeyDown={e=>{if(e.key==="Escape")setActive(null)}}>
+      <button autoFocus type="button" className="absolute right-5 top-5 rounded-full bg-white px-4 py-2 text-black" onClick={()=>setActive(null)}>Fechar</button>
+      <img src={active} alt="Imagem ampliada" className="max-h-[85vh] max-w-full rounded-xl object-contain" />
+    </div>}
+  </section>;
 }
 
 export function Agendamento() {
