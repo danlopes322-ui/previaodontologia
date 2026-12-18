@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 const slides = [
-  { id: "apresentacao", nome: "Dra. Luciana", img: "/img/luciana-capa-premium-01.webp", frase: "Cuidado, saúde e autoestima." },
-  { id: "planejamento", nome: "Planejamento", img: "/img/luciana-capa-premium-02.webp", frase: "Cada sorriso merece atenção individual." },
-  { id: "acolhimento", nome: "Acolhimento", img: "/img/luciana-capa-premium-03.webp", frase: "Sua saúde bucal é nossa prioridade." },
+  { id: "apresentacao", nome: "Dra. Luciana", img: "/img/luciana-capa-premium-01.webp", frase: "Cuidado, saúde e autoestima.", alt: "Dra. Luciana Tardelli no consultório Odonto Amizade em Sumaré" },
+  { id: "planejamento", nome: "Planejamento", img: "/img/luciana-capa-premium-02.webp", frase: "Cada sorriso merece atenção individual.", alt: "Dra. Luciana Tardelli sorrindo de jaleco branco" },
+  { id: "acolhimento", nome: "Acolhimento", img: "/img/luciana-capa-premium-03.webp", frase: "Sua saúde bucal é nossa prioridade.", alt: "Dra. Luciana Tardelli com espelho odontológico" },
 ];
 import { BotaoPilula } from "./ui";
 
@@ -13,11 +13,12 @@ export function Hero() {
   const [anterior, setAnterior] = useState<number | null>(null);
   const [ciclo, setCiclo] = useState(0);
   const [ativo, setAtivo] = useState(true);
+  const [pausado, setPausado] = useState(false);
   const ref = useRef<HTMLElement>(null);
 
   const ir = (n: number) => {
     const alvo = (n + slides.length) % slides.length;
-    setAtual((a) => { if (a !== alvo) setAnterior(a); return alvo; });
+    if (alvo !== atual) { setAnterior(atual); setAtual(alvo); }
     setCiclo((c) => c + 1);
   };
 
@@ -27,17 +28,25 @@ export function Hero() {
     if (!el) return;
     let visivel = true;
     const upd = () => setAtivo(visivel && !document.hidden);
-    const io = new IntersectionObserver(([e]) => { visivel = !!e?.isIntersecting; upd(); });
-    io.observe(el);
+    const io = "IntersectionObserver" in window ? new IntersectionObserver(([e]) => { visivel = !!e?.isIntersecting; upd(); }) : null;
+    io?.observe(el);
+    upd();
     document.addEventListener("visibilitychange", upd);
-    return () => { io.disconnect(); document.removeEventListener("visibilitychange", upd); };
+    return () => { io?.disconnect(); document.removeEventListener("visibilitychange", upd); };
   }, []);
 
   useEffect(() => {
-    if (!ativo || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!ativo || pausado) return;
     const t = setTimeout(() => ir(atual + 1), TEMPO);
     return () => clearTimeout(t);
-  }, [atual, ciclo, ativo]);
+  }, [atual, ciclo, ativo, pausado]);
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => { if (media.matches) setPausado(true); };
+    sync(); media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
 
   useEffect(() => {
     if (anterior === null) return;
@@ -59,7 +68,11 @@ export function Hero() {
               <img
                 key={tr.id}
                 src={tr.img}
-                alt={on ? `Odonto Amizade - ${tr.nome}` : ""}
+                alt={on ? tr.alt : ""}
+                aria-hidden={!on}
+                width={900}
+                height={1350}
+                loading={i === 0 ? "eager" : "lazy"}
                 className="absolute inset-0 h-full w-full object-cover"
                 decoding="async"
                 fetchPriority={i === 0 ? "high" : "auto"}
@@ -81,7 +94,7 @@ export function Hero() {
         {/* Topo */}
         <header className="hero-header relative z-10 flex flex-wrap items-center justify-between gap-3">
           <a href="#inicio" data-foco style={{ ["--i" as string]: 1 }} className="hero-brand flex items-center">
-            <img src="/img/logo-odonto-amizade.png" alt="Odonto Amizade" className="hero-logo" />
+            <img src="/img/logo-odonto-amizade.png" alt="Odonto Amizade" className="hero-logo" width={510} height={510} decoding="async" />
           </a>
           <a href="https://wa.me/5519981776328" data-foco style={{ ["--i" as string]: 2 }} className="shrink-0 whitespace-nowrap rounded-full bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-acento-forte">
             Agendar avaliação
@@ -90,12 +103,12 @@ export function Hero() {
 
         {/* Texto */}
         <div className="hero-copy relative z-10 flex min-w-0 flex-col justify-center">
-          <p className="hero-kicker text-sm font-medium tracking-wide text-primary">Medicina e Saúde · Sumaré — SP</p>
+          <p className="hero-kicker text-sm font-medium tracking-wide text-primary">Dentista em Sumaré · Nova Veneza — SP</p>
           <h1 data-foco style={{ ["--i" as string]: 3 }} className="hero-title leading-[1.08] tracking-[-0.035em] text-foreground">
             Aqui começa a sua <span className="text-primary">transformação</span>
           </h1>
           <p data-foco style={{ ["--i" as string]: 4 }} className="hero-description max-w-md text-[17px] leading-relaxed text-muted-foreground">
-            14 anos proporcionando autoestima.
+            Mais de 14 anos de cuidado odontológico em Sumaré, com avaliação individual e atendimento acolhedor.
           </p>
           <div data-foco style={{ ["--i" as string]: 5 }} className="hero-cta">
             <BotaoPilula href="https://wa.me/5519981776328">Agende a sua avaliação</BotaoPilula>
@@ -103,7 +116,7 @@ export function Hero() {
         </div>
 
         {/* Pílulas */}
-        <div className="hero-controls relative z-10 min-w-0">
+        <div className="hero-controls relative z-10 min-w-0" role="group" aria-label="Controles das fotos da Dra. Luciana">
           <p key={t.id} data-foco className="hero-caption max-w-sm text-sm text-muted-foreground">{t.frase}</p>
           <div data-foco style={{ ["--i" as string]: 7 }} className="flex flex-wrap gap-2">
             {slides.map((tr, i) => (
@@ -126,17 +139,18 @@ export function Hero() {
             <div
               key={`${atual}-${ciclo}`}
               className="absolute inset-y-0 left-0 bg-acento-claro"
-              style={{ width: ativo ? "100%" : "0%", animation: ativo ? `crescer ${TEMPO}ms linear forwards` : "none" }}
+              style={{ width: ativo && !pausado ? "100%" : "0%", animation: ativo && !pausado ? `crescer ${TEMPO}ms linear forwards` : "none" }}
             />
           </div>
           <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 text-xs text-muted-foreground">
-            <span className="hidden xl:inline">Cuidado, saúde e autoestima</span>
-            <span className="flex items-center gap-3">
+            <span className="hidden 2xl:inline">Cuidado, saúde e autoestima</span>
+            <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <button type="button" onClick={() => ir(atual - 1)} className="hover:text-primary">Anterior</button>
               <span className="tabular-nums text-primary">{String(atual + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}</span>
               <button type="button" onClick={() => ir(atual + 1)} className="hover:text-primary">Próximo</button>
+              <button type="button" onClick={() => { setPausado(p => !p); setCiclo(c => c + 1); }} className="rounded px-1 py-1 font-medium hover:text-primary" aria-label={pausado ? "Retomar apresentação de fotos" : "Pausar apresentação de fotos"}>{pausado ? "Retomar" : "Pausar"}</button>
             </span>
-            <span className="hidden xl:inline">Sumaré — SP</span>
+            <span className="hidden 2xl:inline">Sumaré — SP</span>
           </div>
         </div>
       </div>

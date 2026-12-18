@@ -33,11 +33,11 @@ export function Procedimentos() {
           <div className="mt-6 grid items-center gap-6 md:grid-cols-2"><div><h2 className="text-[clamp(2.2rem,4.5vw,3.8rem)] leading-tight">Cuidado completo para o seu sorriso</h2><p className="mt-5 text-lg leading-relaxed text-muted-foreground">Da prevenção à reabilitação oral, conheça as possibilidades de tratamento. Cada indicação é definida após avaliação odontológica, considerando saúde, função e estética.</p></div><figure data-foco><img src="/img/consultorio-2-16.jpg" alt="Interior da Clínica Odonto Amizade" className="photo-frame mx-auto block aspect-[4/5] w-full max-w-[460px] object-cover object-center" loading="lazy" /><figcaption className="mt-2 text-xs text-muted-foreground">Espaço da clínica.</figcaption></figure></div>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {tratamentos.filter(t => t.id !== "avaliacao").map(t => (
-              <article key={t.id} data-foco className="premium-card flex min-w-0 flex-col rounded-3xl bg-background p-7">
+              <article key={t.id} id={"procedimento-"+t.id} data-foco className="premium-card flex min-w-0 flex-col rounded-3xl bg-background p-7">
                 <Dente className="size-9 text-primary" />
                 <h3 className="mt-6 text-2xl font-medium">{t.nome}</h3>
                 <p className="mt-3 flex-1 text-muted-foreground">{detalhes[t.id] ?? t.frase}</p>
-                <a className="mt-6 font-medium text-primary" href="#agendamento" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent("odonto:procedimento", {detail:t.id})); document.getElementById("agendamento")?.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); }}>Consultar sobre o tratamento →</a>
+                <a className="mt-6 font-medium text-primary" href="#agendamento" aria-label={"Consultar sobre "+t.nome} onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent("odonto:procedimento", {detail:t.id})); document.getElementById("agendamento")?.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); }}>Consultar sobre o tratamento →</a>
               </article>
             ))}
           </div>
@@ -280,7 +280,7 @@ export function Contato() {
   const [ok, setOk] = useState(false);
   const enviar = (e: FormEvent) => {
     e.preventDefault();
-    if (tel.replace(/\D/g, "").length < 10) { setErro(false); requestAnimationFrame(() => setErro(true)); return; }
+    if (!/^\d{10,11}$/.test(tel.replace(/\D/g, ""))) { setErro(false); requestAnimationFrame(() => setErro(true)); return; }
     setOk(true);
     window.location.href = "https://wa.me/5519981776328?text=" + encodeURIComponent("Olá! Gostaria de agendar uma avaliação. Meu WhatsApp: " + tel);
   };
@@ -299,7 +299,7 @@ export function Contato() {
               </div>
             ) : (
               <form onSubmit={enviar} noValidate className={`mt-6 flex items-center rounded-full bg-background p-1.5 pl-5 ${erro ? "tremer ring-2 ring-destructive" : ""}`} onAnimationEnd={() => {}}>
-                <input inputMode="tel" aria-label="Seu WhatsApp" placeholder="(00) 00000-0000" value={tel}
+                <input type="tel" inputMode="tel" autoComplete="tel-national" aria-label="Seu WhatsApp" placeholder="(19) 99999-9999" value={tel}
                   onChange={(e) => { setTel(mascara(e.target.value)); setErro(false); }} className="min-w-0 flex-1 bg-transparent outline-none" />
                 <button type="submit" className="rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground hover:bg-acento-forte">Quero agendar</button>
               </form>
@@ -308,10 +308,10 @@ export function Contato() {
           </div>
         </div>
 
-        <div data-foco className="mx-auto mt-12 grid max-w-[1180px] gap-6 rounded-3xl bg-background p-6 md:grid-cols-2 md:p-8"><div><h3 className="text-2xl font-medium text-primary">Venha nos visitar</h3><p className="mt-3 leading-relaxed text-muted-foreground">Av. da Amizade, 3261 — salas 2 e 3<br/>Parque da Amizade (Nova Veneza), Sumaré — SP<br/>CEP 13175-375</p><a href="https://www.google.com/maps/search/?api=1&query=Odonto%20Amizade%20Av.%20da%20Amizade%203261%20Sumar%C3%A9%20SP" target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-primary-foreground transition-colors hover:bg-acento-forte">Como chegar <ArrowRight size={18}/></a></div><div><h3 className="text-2xl font-medium text-primary">Horários de atendimento</h3><p className="mt-3 leading-relaxed text-muted-foreground">Segunda a sexta-feira<br/>8h às 11h e das 13h às 18h<br/>Agendamento recomendado</p><a href="https://wa.me/5519981776328" className="mt-5 inline-block font-medium text-primary">Agendar pelo WhatsApp</a></div></div>
+        <div data-foco className="mx-auto mt-12 grid max-w-[1180px] gap-6 rounded-3xl bg-background p-6 md:grid-cols-2 md:p-8"><div><h3 className="text-2xl font-medium text-primary">Venha nos visitar</h3><p className="mt-3 leading-relaxed text-muted-foreground">Av. da Amizade, 3261 — salas 2 e 3<br/>Parque da Amizade (Nova Veneza), Sumaré — SP<br/>CEP 13175-375</p><a href="https://www.google.com/maps/search/?api=1&query=Odonto%20Amizade%20Av.%20da%20Amizade%203261%20Sumar%C3%A9%20SP" target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-primary-foreground transition-colors hover:bg-acento-forte">Como chegar <ArrowRight size={18}/></a></div><div><h3 className="text-2xl font-medium text-primary">Horários de atendimento</h3><p className="mt-3 leading-relaxed text-muted-foreground">Segunda a sexta-feira<br/>8h às 11h e das 13h às 18h<br/>Agendamento recomendado</p><div className="mt-5 flex flex-wrap gap-x-5 gap-y-2"><a href="https://wa.me/5519981776328" className="font-medium text-primary">Agendar pelo WhatsApp</a><a href="tel:+5519981776328" className="font-medium text-primary">Ligar: (19) 98177-6328</a></div></div></div>
         <div className="luxo-footer mx-auto mt-16 grid max-w-[1180px] gap-10 md:grid-cols-[1fr_1fr_1fr_1.5fr]">
-          <div><p className="text-sm text-muted-foreground">Site</p><ul className="mt-4 space-y-2">{[["Sobre a clínica", "#sobre"], ["Dra. Luciana", "#profissional"], ["Procedimentos", "#motivos"], ["Perguntas frequentes", "#duvidas"], ["Agendamento", "#contato"]].map(([l, h]) => <li key={h}><a className={col} href={h}>{l}</a></li>)}</ul></div>
-          <div><p className="text-sm text-muted-foreground">Tratamentos</p><ul className="mt-4 space-y-2">{tratamentos.map((t) => <li key={t.id}><a className={col} href={"https://wa.me/5519981776328?text=" + encodeURIComponent("Olá! Gostaria de saber mais sobre " + t.nome)}>{t.nome}</a></li>)}</ul></div>
+          <div><p className="text-sm text-muted-foreground">Site</p><ul className="mt-4 space-y-2">{[["Sobre a clínica", "#sobre"], ["Dra. Luciana", "#profissional"], ["Procedimentos", "#motivos"], ["Perguntas frequentes", "#duvidas"], ["Galeria", "#galeria"], ["Agendamento", "#agendamento"], ["Contato", "#contato"]].map(([l, h]) => <li key={h}><a className={col} href={h}>{l}</a></li>)}</ul></div>
+          <div><p className="text-sm text-muted-foreground">Tratamentos</p><ul className="mt-4 space-y-2">{tratamentos.map((t) => <li key={t.id}><a className={col} href={t.id==="avaliacao"?"#agendamento":"#procedimento-"+t.id}>{t.nome}</a></li>)}</ul></div>
           <div><p className="text-sm text-muted-foreground">Atendimento</p><ul className="mt-4 space-y-2 text-[15px]"><li>Segunda a sexta-feira</li><li>8h às 11h e 13h às 18h</li><li>Agendamento recomendado</li><li><a className="hover:text-primary underline underline-offset-4" href="https://www.google.com/maps/search/?api=1&query=Odonto%20Amizade%20Av.%20da%20Amizade%203261%20Sumar%C3%A9%20SP" target="_blank" rel="noopener noreferrer">Av. da Amizade, 3261 — salas 2 e 3</a></li><li>Parque da Amizade (Nova Veneza), Sumaré — SP</li><li>CEP 13175-375</li></ul></div>
           <div>
             <p className="text-sm text-muted-foreground">WhatsApp</p>
@@ -335,11 +335,14 @@ export function Contato() {
 export function BarraFixa() {
   const [ver, setVer] = useState(false);
   const [sec, setSec] = useState("");
+  const [menuAberto, setMenuAberto] = useState(false);
   useEffect(() => {
     let ult = window.scrollY;
     const on = () => {
       const y = window.scrollY;
-      setVer(y > window.innerHeight * 0.9 && y < ult);
+      const show = y > window.innerHeight * 0.9 && y < ult;
+      setVer(show);
+      if (!show) setMenuAberto(false);
       ult = y;
       const ids = ["sobre", "profissional", "motivos", "jornada", "galeria", "duvidas", "agendamento", "contato"];
       let a = "";
@@ -351,12 +354,14 @@ export function BarraFixa() {
   }, []);
   const links = [["Sobre", "sobre"], ["Dra. Luciana", "profissional"], ["Procedimentos", "motivos"], ["Galeria", "galeria"], ["Dúvidas", "duvidas"]];
   return (
-    <nav className={`fixed left-1/2 top-4 z-50 flex -translate-x-1/2 max-w-[calc(100vw-24px)] w-max items-center gap-1 rounded-full bg-background p-1.5 pl-4 shadow-lg ring-1 ring-border transition-all duration-500 ${ver ? "translate-y-0 opacity-100" : "-translate-y-24 opacity-0"}`}>
-      <a href="#inicio" className="mr-2 flex h-14 w-[116px] shrink-0 items-center justify-center overflow-hidden md:w-[132px]"><img src="/img/logo-odonto-amizade.png" alt="Odonto Amizade" className="h-auto w-full max-w-none shrink-0" /></a>
+    <nav aria-label="Navegação da clínica" aria-hidden={!ver} inert={!ver} className={`fixed left-1/2 top-4 z-50 flex -translate-x-1/2 max-w-[calc(100vw-24px)] w-max items-center gap-1 rounded-full bg-background p-1.5 pl-4 shadow-lg ring-1 ring-border transition-all duration-500 ${ver ? "translate-y-0 opacity-100" : "-translate-y-24 opacity-0 pointer-events-none"}`}>
+      <a href="#inicio" className="mr-1 flex h-14 w-[92px] shrink-0 sm:w-[116px] items-center justify-center overflow-hidden md:w-[132px]"><img src="/img/logo-odonto-amizade.png" alt="Odonto Amizade" className="h-auto w-full max-w-none shrink-0" /></a>
       {links.map(([l, id]) => (
-        <a key={id} href={`#${id}`} className={`hidden shrink-0 whitespace-nowrap rounded-full px-3 py-2 text-sm transition-colors lg:block ${sec === id ? "bg-gelo text-foreground" : "text-muted-foreground hover:text-foreground"}`}>{l}</a>
+        <a key={id} href={`#${id}`} aria-current={sec===id?"location":undefined} className={`hidden shrink-0 whitespace-nowrap rounded-full px-3 py-2 text-sm transition-colors lg:block ${sec === id ? "bg-gelo text-foreground" : "text-muted-foreground hover:text-foreground"}`}>{l}</a>
       ))}
-      <a href="#agendamento" className="ml-2 shrink-0 whitespace-nowrap rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-acento-forte">Agendar</a>
+      <button type="button" className="rounded-full px-2 py-2 text-sm font-medium text-primary lg:hidden" aria-expanded={menuAberto} aria-controls="menu-secoes" onClick={()=>setMenuAberto(v=>!v)}>Menu</button>
+      {menuAberto && <div id="menu-secoes" className="absolute inset-x-0 top-[calc(100%+8px)] grid gap-1 rounded-2xl border border-border bg-background p-3 shadow-lg lg:hidden">{links.map(([l,id])=><a key={id} href={"#"+id} onClick={()=>setMenuAberto(false)} className="rounded-xl px-3 py-2 text-sm text-primary hover:bg-gelo">{l}</a>)}<a href="#contato" onClick={()=>setMenuAberto(false)} className="rounded-xl px-3 py-2 text-sm text-primary hover:bg-gelo">Contato</a></div>}
+      <a href="#agendamento" className="ml-1 shrink-0 whitespace-nowrap rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-acento-forte">Agendar</a>
     </nav>
   );
 }

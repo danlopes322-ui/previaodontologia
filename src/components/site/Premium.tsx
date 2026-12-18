@@ -1,4 +1,4 @@
-﻿import { useEffect, useState, type FormEvent } from "react";
+﻿import { useEffect, useRef, useState, type FormEvent } from "react";
 import { tratamentos } from "./data";
 import { ArrowRight, ChevronDown, ShieldCheck, HeartHandshake, ClipboardList } from "lucide-react";
 import { Etiqueta } from "./ui";
@@ -15,7 +15,7 @@ const perguntas = [
 
 export function Profissional() {
   return <section id="profissional" className="mx-auto grid max-w-[1240px] items-center gap-8 px-5 py-16 md:grid-cols-[0.85fr_1.15fr] md:gap-12 md:px-8 md:py-24 lg:gap-16">
-    <div data-foco className="portrait-frame photo-frame mx-auto w-full max-w-[490px] aspect-[4/5]"><img src="/img/luciana-sobre-premium.webp" alt="Retrato da Dra. Luciana" loading="lazy" className="block h-full w-full object-cover object-[center_22%]" /></div>
+    <div data-foco className="portrait-frame photo-frame mx-auto w-full max-w-[490px] aspect-[4/5]"><img src="/img/luciana-sobre-premium.webp" alt="Dra. Luciana Gomes Gouvêa Tardelli, cirurgiã-dentista em Sumaré" width={900} height={1350} decoding="async" loading="lazy" className="block h-full w-full object-cover object-[center_22%]" /></div>
     <div data-foco className="professional-copy"><Etiqueta>Conheça a profissional</Etiqueta><h2 className="mt-6 text-[clamp(2rem,3.65vw,3.4rem)] font-medium leading-[1.12] tracking-[-0.035em] text-primary">Dra. Luciana Gomes Gouvêa Tardelli</h2><p className="mt-3 text-lg font-medium">Cirurgiã-dentista · CRO SP-CD-81905</p><div aria-hidden="true" className="mt-5 h-[2px] w-14 bg-acento-claro" /><p className="mt-6 text-[17px] leading-relaxed text-muted-foreground">A Dra. Luciana atua em Sumaré, no consultório Odonto Amizade, oferecendo atendimento odontológico com foco no cuidado individual. Sua proposta é compreender as necessidades de cada paciente e orientar as alternativas de tratamento de forma clara e acolhedora.</p><p className="mt-4 leading-relaxed text-muted-foreground">Da avaliação inicial aos cuidados de manutenção, a saúde bucal, a função mastigatória e a estética são consideradas em conjunto. Converse com a equipe para esclarecer dúvidas e conhecer as possibilidades para seu sorriso.</p><a href={wa("Olá! Gostaria de agendar uma avaliação com a Dra. Luciana.")} className="mt-8 inline-flex items-center gap-3 rounded-full bg-primary px-6 py-3 text-primary-foreground transition-colors hover:bg-acento-forte">Agendar avaliação <ArrowRight size={18}/></a></div>
   </section>;
 }
@@ -34,6 +34,17 @@ export function WhatsAppFixo(){return <a href={wa("Olá! Gostaria de agendar uma
 export function GaleriaClinica() {
   const [failed, setFailed] = useState<string[]>([]);
   const [active, setActive] = useState<string | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const openerRef = useRef<HTMLButtonElement | null>(null);
+  useEffect(() => {
+    if (!active) return;
+    const dlg = dialogRef.current;
+    if (!dlg) return;
+    const before = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    if (!dlg.open) dlg.showModal();
+    return () => { if (dlg.open) dlg.close(); document.body.style.overflow = before; openerRef.current?.focus(); };
+  }, [active]);
   type GalleryPhoto = { src: string; label: string; group: "atendimento" | "estrutura"; framing: "portrait" | "landscape" | "original" };
   const existing: GalleryPhoto[] = Array.from({length:10},(_,i)=>({
     src: "/img/odonto-premium-"+String(i+1).padStart(2,"0")+".webp",
@@ -70,14 +81,14 @@ export function GaleriaClinica() {
   const renderPhoto = (p: GalleryPhoto) => {
     const frame = p.framing==="portrait" ? (p.group==="estrutura"?"aspect-[2/3] lg:col-span-2":"aspect-[2/3]") : p.framing==="landscape" ? (p.group==="estrutura"?"aspect-[3/2] lg:col-span-4":"aspect-[3/2]") : p.group==="atendimento" ? "aspect-[4/5]" : "aspect-[4/3]";
     const position = p.framing!=="original" ? "object-contain object-center" : p.group==="atendimento" ? "object-cover object-[center_35%]" : "object-cover object-center";
-    return <button key={p.src} type="button" data-foco onClick={()=>setActive(p.src)} aria-label={"Ampliar "+p.label} className={`photo-frame group block w-full self-start relative ${frame}`}>
-      <img src={p.src} alt={p.label} loading="lazy" decoding="async" onError={()=>setFailed(old=>old.includes(p.src)?old:[...old,p.src])} className={`block h-full w-full transition-transform duration-700 group-hover:scale-[1.025] ${position}`} />
+    return <button key={p.src} type="button" data-foco onClick={e=>{openerRef.current=e.currentTarget;setActive(p.src);}} aria-haspopup="dialog" aria-label={"Ampliar "+p.label} className={`photo-frame group block w-full self-start relative ${frame}`}>
+      <img src={p.src} alt={p.label} loading="lazy" decoding="async" fetchPriority="low" width={p.framing==="portrait"?733:p.framing==="landscape"?1100:undefined} height={p.framing==="portrait"?1100:p.framing==="landscape"?734:undefined} onError={()=>setFailed(old=>old.includes(p.src)?old:[...old,p.src])} className={`block h-full w-full transition-transform duration-700 group-hover:scale-[1.025] ${position}`} />
     </button>;
   };
   return <section id="galeria" className="mx-auto max-w-[1240px] px-5 py-16 md:px-8 md:py-24">
     <Etiqueta>Conheça nosso espaço</Etiqueta>
     <h2 className="mt-5 text-[clamp(2rem,4vw,3.6rem)] leading-tight text-primary">Um olhar sobre a Odonto Amizade</h2>
-    <p className="mt-4 max-w-2xl text-muted-foreground">Conheça nossa proposta de cuidado odontológico e atendimento humanizado.</p>
+    <p className="mt-4 max-w-2xl text-muted-foreground">Veja os espaços da Odonto Amizade em Sumaré e acompanhe registros de atendimento no consultório.</p>
     {(newStructure.length>0 || structure.length>0) && <div className="mt-10">
       <h3 className="mb-5 text-xl font-medium text-primary">Estrutura da clínica</h3>
       {newStructure.length>0 && <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-12">{newStructure.map(renderPhoto)}</div>}
@@ -89,10 +100,10 @@ export function GaleriaClinica() {
       {portraitCare.length>0 && <div className="mx-auto mt-4 grid max-w-[900px] grid-cols-1 gap-4 sm:grid-cols-3">{portraitCare.map(renderPhoto)}</div>}
       {attendance.length>0 && <div className={`grid gap-4 sm:grid-cols-2 lg:grid-cols-3 ${newCare.length?"mt-4":""}`}>{attendance.map(renderPhoto)}</div>}
     </div>}
-    {active&&<div role="dialog" aria-modal="true" aria-label="Foto ampliada" className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-5" onClick={()=>setActive(null)} onKeyDown={e=>{if(e.key==="Escape")setActive(null)}}>
-      <button autoFocus type="button" className="absolute right-5 top-5 rounded-full bg-white px-4 py-2 text-black" onClick={()=>setActive(null)}>Fechar</button>
-      <img src={active} alt="Imagem ampliada" className="max-h-[85vh] max-w-full rounded-xl object-contain" />
-    </div>}
+    {active&&<dialog ref={dialogRef} aria-label="Foto ampliada" className="gallery-dialog fixed inset-0 m-auto max-h-[94svh] max-w-[96vw] overflow-auto rounded-2xl border-0 bg-black/90 p-3 text-white" onCancel={e=>{e.preventDefault();setActive(null);}} onClick={e=>{if(e.target===e.currentTarget)setActive(null);}}>
+      <div className="mb-3 flex justify-end"><button autoFocus type="button" className="rounded-full bg-white px-4 py-2 text-black" onClick={()=>setActive(null)}>Fechar</button></div>
+      <img src={active} alt={[...clinic,...clinicalCare,...existing].find(p=>p.src===active)?.label??"Foto da Odonto Amizade"} className="mx-auto block max-h-[77svh] max-w-full rounded-xl object-contain" />
+    </dialog>}
   </section>;
 }
 
