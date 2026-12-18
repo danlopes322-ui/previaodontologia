@@ -47,14 +47,29 @@ export function GaleriaClinica() {
     {src:"/img/estrutura-clinica-01.webp",label:"Detalhe da cadeira e do refletor odontológico",group:"estrutura",framing:"portrait"},
     {src:"/img/estrutura-clinica-02.webp",label:"Cadeira odontológica, refletor e área de apoio",group:"estrutura",framing:"portrait"},
   ];
+  const clinicalCare: GalleryPhoto[] = [
+    {src:"/img/atendimento-clinica-01.webp",label:"Detalhe do ambiente durante atendimento",group:"atendimento",framing:"landscape"},
+    {src:"/img/atendimento-clinica-02.webp",label:"Dra. Luciana realizando atendimento odontológico",group:"atendimento",framing:"landscape"},
+    {src:"/img/atendimento-clinica-03.webp",label:"Atendimento na cadeira odontológica",group:"atendimento",framing:"portrait"},
+    {src:"/img/atendimento-clinica-04.webp",label:"Acompanhamento odontológico no consultório",group:"atendimento",framing:"portrait"},
+    {src:"/img/atendimento-clinica-05.webp",label:"Cuidado odontológico durante consulta",group:"atendimento",framing:"portrait"},
+    {src:"/img/atendimento-clinica-06.webp",label:"Detalhe de atendimento odontológico",group:"atendimento",framing:"landscape"},
+    {src:"/img/atendimento-clinica-07.webp",label:"Dra. Luciana durante procedimento odontológico",group:"atendimento",framing:"landscape"},
+    {src:"/img/atendimento-clinica-08.webp",label:"Atendimento odontológico com instrumental",group:"atendimento",framing:"landscape"},
+    {src:"/img/atendimento-clinica-09.webp",label:"Orientação ao paciente no consultório",group:"atendimento",framing:"landscape"},
+    {src:"/img/atendimento-clinica-10.webp",label:"Conversa com paciente durante consulta",group:"atendimento",framing:"landscape"},
+  ];
   const visible = (photos: GalleryPhoto[]) => photos.filter(p=>!failed.includes(p.src));
   const attendance = visible(existing.filter(p=>p.group==="atendimento"));
+  const newCare = visible(clinicalCare);
+  const landscapeCare = newCare.filter(p=>p.framing==="landscape");
+  const portraitCare = newCare.filter(p=>p.framing==="portrait");
   const structure = visible(existing.filter(p=>p.group==="estrutura"));
   const newStructure = visible(clinic);
-  if(!attendance.length && !structure.length && !newStructure.length) return null;
+  if(!attendance.length && !newCare.length && !structure.length && !newStructure.length) return null;
   const renderPhoto = (p: GalleryPhoto) => {
-    const frame = p.framing==="portrait" ? "aspect-[2/3] lg:col-span-2" : p.framing==="landscape" ? "aspect-[3/2] lg:col-span-4" : p.group==="atendimento" ? "aspect-[4/5]" : "aspect-[4/3]";
-    const position = p.group==="atendimento" ? "object-cover object-[center_35%]" : p.framing==="original" ? "object-cover object-center" : "object-contain object-center";
+    const frame = p.framing==="portrait" ? (p.group==="estrutura"?"aspect-[2/3] lg:col-span-2":"aspect-[2/3]") : p.framing==="landscape" ? (p.group==="estrutura"?"aspect-[3/2] lg:col-span-4":"aspect-[3/2]") : p.group==="atendimento" ? "aspect-[4/5]" : "aspect-[4/3]";
+    const position = p.framing!=="original" ? "object-contain object-center" : p.group==="atendimento" ? "object-cover object-[center_35%]" : "object-cover object-center";
     return <button key={p.src} type="button" data-foco onClick={()=>setActive(p.src)} aria-label={"Ampliar "+p.label} className={`photo-frame group block w-full self-start relative ${frame}`}>
       <img src={p.src} alt={p.label} loading="lazy" decoding="async" onError={()=>setFailed(old=>old.includes(p.src)?old:[...old,p.src])} className={`block h-full w-full transition-transform duration-700 group-hover:scale-[1.025] ${position}`} />
     </button>;
@@ -68,9 +83,11 @@ export function GaleriaClinica() {
       {newStructure.length>0 && <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-12">{newStructure.map(renderPhoto)}</div>}
       {structure.length>0 && <div className={`grid gap-4 sm:grid-cols-2 lg:grid-cols-4 ${newStructure.length?"mt-4":""}`}>{structure.map(renderPhoto)}</div>}
     </div>}
-    {attendance.length>0 && <div className="mt-10">
+    {(newCare.length>0 || attendance.length>0) && <div className="mt-10">
       <h3 className="mb-5 text-xl font-medium text-primary">Atendimento odontológico</h3>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{attendance.map(renderPhoto)}</div>
+      {landscapeCare.length>0 && <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{landscapeCare.map(renderPhoto)}</div>}
+      {portraitCare.length>0 && <div className="mx-auto mt-4 grid max-w-[900px] grid-cols-1 gap-4 sm:grid-cols-3">{portraitCare.map(renderPhoto)}</div>}
+      {attendance.length>0 && <div className={`grid gap-4 sm:grid-cols-2 lg:grid-cols-3 ${newCare.length?"mt-4":""}`}>{attendance.map(renderPhoto)}</div>}
     </div>}
     {active&&<div role="dialog" aria-modal="true" aria-label="Foto ampliada" className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-5" onClick={()=>setActive(null)} onKeyDown={e=>{if(e.key==="Escape")setActive(null)}}>
       <button autoFocus type="button" className="absolute right-5 top-5 rounded-full bg-white px-4 py-2 text-black" onClick={()=>setActive(null)}>Fechar</button>
