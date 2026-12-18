@@ -337,20 +337,20 @@ export function BarraFixa() {
   const [sec, setSec] = useState("");
   const [menuAberto, setMenuAberto] = useState(false);
   useEffect(() => {
-    let ult = window.scrollY;
     const on = () => {
-      const y = window.scrollY;
-      const show = y > window.innerHeight * 0.9 && y < ult;
+      const header = document.querySelector("#inicio .hero-header");
+      const show = header ? header.getBoundingClientRect().bottom <= 16 : window.scrollY > 100;
       setVer(show);
       if (!show) setMenuAberto(false);
-      ult = y;
       const ids = ["sobre", "profissional", "motivos", "jornada", "galeria", "duvidas", "agendamento", "contato"];
       let a = "";
       ids.forEach((id) => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < window.innerHeight * 0.4) a = id; });
       setSec(a);
     };
+    on();
     window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
+    window.addEventListener("resize", on);
+    return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); };
   }, []);
   const links = [["Sobre", "sobre"], ["Dra. Luciana", "profissional"], ["Procedimentos", "motivos"], ["Galeria", "galeria"], ["Dúvidas", "duvidas"]];
   return (
