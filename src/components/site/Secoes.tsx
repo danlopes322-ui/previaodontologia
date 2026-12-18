@@ -81,13 +81,13 @@ export function Consulta() {
     <section id="consulta" className="mx-auto grid max-w-[1240px] gap-10 px-5 pb-24 md:grid-cols-2 md:px-8 md:pb-36">
       <div className="flex flex-col">
         <div><Etiqueta>Primeira consulta</Etiqueta></div>
-        <h2 data-foco style={i(1)} className="mt-6 text-[clamp(2.2rem,4.5vw,3.8rem)] leading-[1.02]">Primeiro eu escuto,<br />depois eu trato</h2>
+        <h2 data-foco style={i(1)} className="mt-6 text-[clamp(2.2rem,4.5vw,3.8rem)] leading-[1.02]">Primeiro a gente escuta,<br />depois cuida</h2>
         <p data-foco style={i(2)} className="mt-6 max-w-md text-[17px] leading-relaxed text-muted-foreground">
-          A primeira consulta dura 50 minutos. Você conta o que incomoda, eu examino com calma e, no fim, entrego o plano por escrito, com cada etapa e cada retorno.
+          A primeira consulta dura 50 minutos. Você conta o que incomoda, a Dra. Luciana examina com calma e, no fim, você recebe um plano por escrito, com cada etapa e cada retorno.
         </p>
         <div data-foco style={i(3)} className="mt-auto grid gap-5 pt-10 sm:grid-cols-[1.1fr_1fr]">
           <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-hero">
-            <img src="/img/retrato.jpg" alt="Dra. Lia numa chamada de vídeo" className="h-full w-full object-cover" />
+            <img src="/img/retrato.jpg" alt="Dra. Luciana em atendimento por vídeo" className="h-full w-full object-cover" />
             <div className="absolute right-3 top-3 grid h-20 w-16 place-items-center rounded-xl bg-hero text-primary-foreground/80">
               <div className="flex flex-col items-center gap-1 text-[10px]"><User className="size-5" />Você</div>
             </div>
@@ -99,11 +99,11 @@ export function Consulta() {
           </div>
           <div className="flex flex-col justify-end gap-4">
             <div>
-              <p className="text-lg font-medium">Dra. Lia Prudente</p>
-              <p className="text-sm text-muted-foreground">Cirurgiã-dentista · Clínica geral</p>
+              <p className="text-lg font-medium">Dra. Luciana Tardelli</p>
+              <p className="text-sm text-muted-foreground">Cirurgiã-dentista · CRO SP-CD-81905</p>
               <p className="text-sm text-muted-foreground">{CRO}</p>
             </div>
-            <p className="text-[15px] leading-relaxed">Prefere conversar antes de vir? Marque 15 minutos comigo por vídeo para saber como é a consulta e o que trazer.</p>
+            <p className="text-[15px] leading-relaxed">Prefere conversar antes de vir? Chame no WhatsApp para tirar dúvidas e entender como funciona a consulta.</p>
             <div><BotaoPilula href="https://wa.me/5519981776328" variante="acento">Agendar conversa</BotaoPilula></div>
           </div>
         </div>
@@ -142,7 +142,7 @@ export function Motivos() {
     <section id="motivos" className="px-3">
       <div className="rounded-[28px] bg-gelo py-20 md:py-28">
         <div className="mx-auto flex max-w-[1240px] items-end justify-between px-5 md:px-8">
-          <h2 data-foco className="text-[clamp(2.2rem,4.5vw,3.8rem)] leading-[1.02]">Por que tratar<br />comigo?</h2>
+          <h2 data-foco className="text-[clamp(2.2rem,4.5vw,3.8rem)] leading-[1.02]">Por que escolher a<br />Odonto Amizade?</h2>
           <div className="hidden gap-2 md:flex">
             <button type="button" aria-label="Voltar" disabled={pos.ini} onClick={() => mover(-1)} className="grid size-12 place-items-center rounded-full border border-border bg-background transition-opacity disabled:opacity-30"><ArrowLeft className="size-5" /></button>
             <button type="button" aria-label="Avançar" disabled={pos.fim} onClick={() => mover(1)} className="grid size-12 place-items-center rounded-full bg-primary text-primary-foreground transition-opacity disabled:opacity-30"><ArrowRight className="size-5" /></button>
@@ -159,11 +159,11 @@ export function Motivos() {
               <div className="flex items-center gap-3"><img src="/img/retrato.jpg" alt="" className="size-11 rounded-full object-cover" /><span className="rounded-full bg-primary-foreground/15 px-3 py-1 text-xs">Plano por escrito</span></div>
               <div>
                 <h3 className="text-3xl leading-tight">Do exame ao último retorno</h3>
-                <p className="mt-3 text-sm text-primary-foreground/80">Cada etapa, data e retorno ficam no papel, com você, desde o primeiro dia.</p>
+                <p className="mt-3 text-sm text-primary-foreground/80">Cada etapa, data e retorno ficam claros para você desde o primeiro dia.</p>
               </div>
             </article>
             <article data-foco style={i(2)} className={`${card} h-[520px] w-[360px]`}>
-              <img src="/img/hero-avaliacao.jpg" alt="Dra. Lia mostrando o plano" draggable={false} className="h-full w-full object-cover object-[75%_center]" />
+              <img src="/img/hero-avaliacao.jpg" alt="Dra. Luciana apresentando o plano de tratamento" draggable={false} className="h-full w-full object-cover object-[75%_center]" />
             </article>
             <article data-foco style={i(3)} className={`${card} flex h-[420px] w-[300px] flex-col justify-between bg-background p-6`}>
               <div><p className="text-6xl font-medium tracking-tight">3</p><p className="mt-2 text-muted-foreground">etapas na primeira consulta: escuta, exame e plano</p></div>
@@ -178,7 +178,7 @@ export function Motivos() {
             </article>
             <article data-foco style={i(4)} className={`${card} relative h-[420px] w-[300px]`}>
               <img src="/img/consultorio.jpg" alt="" draggable={false} className="h-full w-full object-cover" />
-              <h3 className="absolute inset-x-5 bottom-5 rounded-2xl bg-background/90 p-4 text-xl leading-tight">Uma pessoa por horário</h3>
+              <h3 className="absolute inset-x-5 bottom-5 rounded-2xl bg-background/90 p-4 text-xl leading-tight">Atendimento individual por horário</h3>
             </article>
             <div className="w-1 shrink-0" />
           </div>
@@ -226,7 +226,7 @@ export function Conteudo() {
     <section id="conteudo" className="mx-auto max-w-[1240px] px-5 pb-24 md:px-8 md:pb-36">
       <div className="grid gap-6 md:grid-cols-[1fr_2.2fr]">
         <div><Etiqueta>Conteúdo</Etiqueta></div>
-        <h2 data-foco className="text-[clamp(2.2rem,4.5vw,3.8rem)] leading-[1.02]">As dúvidas que mais<br />ouço na cadeira</h2>
+        <h2 data-foco className="text-[clamp(2.2rem,4.5vw,3.8rem)] leading-[1.02]">As dúvidas que mais<br />chegam até nós</h2>
       </div>
       <div className="mt-14 grid gap-5 md:grid-cols-3">
         {textos.map((x, n) => (
@@ -237,7 +237,7 @@ export function Conteudo() {
             </div>
             <div className="flex flex-1 flex-col p-3">
               <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                <img src="/img/retrato.jpg" alt="" className="size-6 rounded-full object-cover" /> Dra. Lia Prudente · {x.data} · {x.min} min
+                <img src="/img/retrato.jpg" alt="" className="size-6 rounded-full object-cover" /> Dra. Luciana Tardelli · {x.data} · {x.min} min
               </div>
               <h3 className="mt-4 text-xl leading-snug">{x.titulo}</h3>
               <span className="mt-6 inline-flex items-center gap-2 text-sm text-primary">Ler o texto <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" /></span>
@@ -256,10 +256,10 @@ export function Conteudo() {
               <button type="button" aria-label="Fechar" onClick={fechar} className="grid size-10 place-items-center rounded-full bg-gelo hover:bg-secondary"><X className="size-4" /></button>
             </div>
             <h3 className="mt-6 text-4xl leading-tight">{t.titulo}</h3>
-            <p className="mt-3 text-sm text-muted-foreground">Dra. Lia Prudente · {t.data} · {t.min} min de leitura</p>
+            <p className="mt-3 text-sm text-muted-foreground">Dra. Luciana Tardelli · {t.data} · {t.min} min de leitura</p>
             <img src={t.img} alt="" className="mt-8 aspect-[16/9] w-full rounded-2xl object-cover" />
             {t.corpo.map((p) => <p key={p} className="mt-6 text-[17px] leading-relaxed">{p}</p>)}
-            <div className="mt-10"><BotaoPilula variante="acento" onClick={() => { fechar(); location.hash = "contato"; }}>Falar comigo</BotaoPilula></div>
+            <div className="mt-10"><BotaoPilula variante="acento" onClick={() => { fechar(); location.hash = "contato"; }}>Falar com a equipe</BotaoPilula></div>
           </article>
         )}
       </dialog>
@@ -299,7 +299,7 @@ export function Contato() {
               </div>
             ) : (
               <form onSubmit={enviar} noValidate className={`mt-6 flex items-center rounded-full bg-background p-1.5 pl-5 ${erro ? "tremer ring-2 ring-destructive" : ""}`} onAnimationEnd={() => {}}>
-                <input inputMode="tel" aria-label="Seu WhatsApp" placeholder="(00) 00000-0000" value={tel}
+                <input inputMode="tel" aria-label="Seu WhatsApp" placeholder="(19) 99999-9999" value={tel}
                   onChange={(e) => { setTel(mascara(e.target.value)); setErro(false); }} className="min-w-0 flex-1 bg-transparent outline-none" />
                 <button type="submit" className="rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground hover:bg-acento-forte">Quero agendar</button>
               </form>
