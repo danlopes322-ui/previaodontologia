@@ -8,6 +8,22 @@ import { BotaoPilula } from "./ui";
 
 const TEMPO = 6500;
 
+// Wall-only overlays in the original portraits' 2:3 coordinate system.
+// Match the photo's cover crop and focal point at every viewport size.
+const wallContours = [
+  // Clinic: protect the portrait, lamp, screen, chair and instruments.
+  "M0 265 L25 265 Q17 255 25 239 Q26 205 47 190 L53 185 Q48 166 60 153 L54 128 Q50 76 85 61 L87 53 Q94 22 122 26 L360 55 V0 H0 Z M113 55 L323 76 L356 82 V330 L326 340 Q337 238 291 235 L291 269 L278 275 L278 286 Q205 283 254 334 L262 343 L244 351 L244 374 L211 373 L180 345 L177 326 Q246 332 221 279 L217 274 Q211 252 197 248 L186 229 L201 224 L214 235 L218 243 L225 275 L235 275 L235 207 L263 208 L270 238 L278 231 L271 207 L327 208 L329 129 L216 126 L216 204 L211 213 L202 224 L179 225 Q156 182 124 186 L130 177 Q150 154 141 114 Q138 72 113 55 Z",
+  // Smiling portrait.
+  "M0 0 H360 V540 H279 L274 472 Q309 425 310 335 L298 265 Q294 211 231 196 L223 173 L237 143 Q238 70 188 54 Q157 51 145 85 L138 116 L131 149 L149 191 Q91 200 90 261 L78 327 L80 378 L67 432 L78 500 L69 540 H0 Z",
+  // Portrait with mirror: keep the hand, handle and mirror clear.
+  "M0 0 H360 V490 L325 512 L263 485 L226 504 L239 414 Q263 394 248 367 L216 246 L240 232 L276 220 L312 179 L311 163 L337 131 Q351 132 349 117 Q337 106 330 122 L329 127 L305 156 Q273 139 252 179 L178 189 L189 143 Q183 69 151 72 Q109 73 106 140 L96 177 Q81 188 91 237 L106 304 L90 500 L92 524 H0 Z",
+];
+const wallMasks = wallContours.map(path => {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 540" width="360" height="540"><defs><filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4"/></filter></defs><path fill="white" filter="url(#soft)" d="${path}"/></svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+});
+
+
 const titulo = "Aqui começa a sua transformação";
 const palavras = titulo.split(" ");
 const tituloAnimado = (
@@ -118,20 +134,9 @@ export function Hero() {
           {slides.map((tr, i) => {
             const on = i === atual;
             const saindo = i === anterior;
+            const position = i === 0 ? "left 18%" : i === 2 ? "right 18%" : "center 18%";
             return (
-              <img
-                key={tr.id}
-                src={tr.img}
-                alt={on ? tr.alt : ""}
-                aria-hidden={!on}
-                width={900}
-                height={1350}
-                loading={i === 0 ? "eager" : "lazy"}
-                className="absolute inset-0 h-full w-full object-cover"
-                decoding="async"
-                fetchPriority={i === 0 ? "high" : "auto"}
-                style={{
-                  objectPosition: i === 0 ? "left 18%" : i === 2 ? "right 18%" : "center 18%",
+              <div key={tr.id} className="hero-slide absolute inset-0" style={{
                   opacity: on || saindo ? 1 : 0,
                   filter: on ? "blur(0)" : "blur(18px)",
                   transform: on ? "scale(1)" : "scale(1.04)",
@@ -139,8 +144,29 @@ export function Hero() {
                   transition: on
                     ? "opacity .75s var(--vai-volta), filter .9s var(--macio), transform 1.4s var(--macio)"
                     : "opacity .5s var(--vai-volta) .3s, filter .6s var(--macio)",
-                }}
-              />
+              }}>
+                <img
+                  src={tr.img}
+                  alt={on ? tr.alt : ""}
+                  aria-hidden={!on}
+                  width={900}
+                  height={1350}
+                  loading={i === 0 ? "eager" : "lazy"}
+                  className="absolute inset-0 h-full w-full object-cover"
+                  decoding="async"
+                  fetchPriority={i === 0 ? "high" : "auto"}
+                  style={{ objectPosition: position }}
+                />
+                <span aria-hidden="true" className="hero-wall absolute inset-0 pointer-events-none" style={{
+                  backgroundColor: wallMasks[i] ? "#eff9ff" : "transparent",
+                  opacity: [0.52, 0.62, 0.68][i],
+                  maskImage: wallMasks[i],
+                  WebkitMaskImage: wallMasks[i],
+                  maskSize: "cover", WebkitMaskSize: "cover",
+                  maskPosition: position, WebkitMaskPosition: position,
+                  maskRepeat: "no-repeat", WebkitMaskRepeat: "no-repeat",
+                }} />
+              </div>
             );
           })}
         </div>
@@ -197,6 +223,8 @@ export function Hero() {
         </div>
       </div>
       <style>{`
+@media (prefers-reduced-motion: reduce) { #inicio .hero-slide { transition: none !important; } }
+@supports not ((mask-image: url("")) or (-webkit-mask-image: url(""))) { .hero-wall { display:none; } }
 @keyframes odonto-letter-in {
   from { opacity: 0; }
   to { opacity: 1; }
