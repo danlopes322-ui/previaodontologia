@@ -36,6 +36,8 @@ export function WhatsAppFixo(){return <a href={wa("Olá! Gostaria de agendar uma
 export function GaleriaClinica() {
   const [failed, setFailed] = useState<string[]>([]);
   const [active, setActive] = useState<string | null>(null);
+  const [direction, setDirection] = useState(0);
+  const touchStart = useRef<{ x: number; y: number; id: number } | null>(null);
   const isOpen = active !== null;
   const dialogRef = useRef<HTMLDialogElement>(null);
   const openerRef = useRef<HTMLButtonElement | null>(null);
@@ -84,11 +86,14 @@ export function GaleriaClinica() {
   const activePhoto = currentGroup?.photos[activeIndex];
   const openPhoto = (photo: GalleryPhoto, opener: HTMLButtonElement) => {
     openerRef.current = opener;
+    setDirection(0);
     setActive(photo.src);
   };
   const navigate = (direction: number) => {
     if (!currentGroup || activeIndex < 0) return;
     const length = currentGroup.photos.length;
+    if (length < 2) return;
+    setDirection(direction);
     setActive(currentGroup.photos[(activeIndex + direction + length) % length]!.src);
   };
   const markFailed = (src: string) => {
@@ -138,7 +143,9 @@ export function GaleriaClinica() {
             <div className="min-w-0"><p className="font-medium">{currentGroup.title}</p><p className="text-sm text-white/75" aria-live="polite">Foto {activeIndex + 1} de {currentGroup.photos.length}</p></div>
             <button autoFocus type="button" aria-label="Fechar galeria" className="grid size-11 shrink-0 place-items-center rounded-full bg-white text-black" onClick={() => setActive(null)}><X size={22} aria-hidden="true" /></button>
           </div>
-          <img key={activePhoto.src} src={activePhoto.src} alt={activePhoto.label} decoding="async" onError={() => markFailed(activePhoto.src)} className="mx-auto block max-h-[63svh] w-full rounded-xl object-contain sm:max-h-[69svh]" />
+          <div className="odonto-gallery-stage" onPointerDown={event => { if (event.pointerType === "touch") { touchStart.current = { x: event.clientX, y: event.clientY, id: event.pointerId }; } }} onPointerUp={event => { const start = touchStart.current; touchStart.current = null; if (!start || start.id !== event.pointerId) return; const dx = event.clientX - start.x; const dy = event.clientY - start.y; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) navigate(dx < 0 ? 1 : -1); }} onPointerCancel={() => { touchStart.current = null; }}>
+            <img key={activePhoto.src} data-direction={direction} src={activePhoto.src} alt={activePhoto.label} decoding="async" draggable={false} onError={() => markFailed(activePhoto.src)} className="odonto-gallery-image mx-auto block h-full w-full rounded-xl object-contain" />
+          </div>
           <div className="mt-3 flex items-center justify-between gap-3">
             <button type="button" aria-label="Foto anterior" disabled={currentGroup.photos.length < 2} className="grid size-11 shrink-0 place-items-center rounded-full bg-white/15 transition-colors hover:bg-white/25 disabled:opacity-40" onClick={() => navigate(-1)}><ChevronLeft size={23} aria-hidden="true" /></button>
             <p className="min-w-0 text-center text-sm leading-relaxed text-white/85">{activePhoto.label}</p>

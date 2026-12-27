@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
+import { magnetMove, resetMagnet } from "./interacoes";
 
 export function Dente({ className = "size-6" }: { className?: string }) {
   return (
@@ -13,8 +14,8 @@ export function Etiqueta({ children }: { children: ReactNode }) {
   return <span data-foco className="inline-flex rounded-full border border-border px-4 py-1.5 text-sm text-muted-foreground">{children}</span>;
 }
 
-export function BotaoPilula({ href, children, variante = "branco", onClick }: { href?: string; children: ReactNode; variante?: "branco" | "acento"; onClick?: () => void }) {
-  const base = "group inline-flex items-center gap-3 rounded-full py-1.5 pl-5 pr-1.5 text-[15px] font-medium transition-colors duration-300";
+export function BotaoPilula({ href, children, variante = "branco", onClick, magnetico = false }: { href?: string; children: ReactNode; variante?: "branco" | "acento"; onClick?: () => void; magnetico?: boolean }) {
+  const base = "group inline-flex items-center gap-3 rounded-full py-1.5 pl-5 pr-1.5 text-[15px] font-medium transition-colors duration-300" + (magnetico ? " odonto-magnetic" : "");
   const cor = variante === "branco" ? "bg-background text-foreground hover:bg-primary hover:text-primary-foreground" : "bg-primary text-primary-foreground hover:bg-acento-forte";
   const circ = variante === "branco" ? "bg-primary text-primary-foreground group-hover:bg-background group-hover:text-primary" : "bg-background text-primary";
   const inner = (
@@ -26,5 +27,6 @@ export function BotaoPilula({ href, children, variante = "branco", onClick }: { 
       </span>
     </>
   );
-  return href ? <a href={href} className={`${base} ${cor}`}>{inner}</a> : <button type="button" onClick={onClick} className={`${base} ${cor}`}>{inner}</button>;
+  const movement = magnetico ? { onPointerMove: magnetMove, onPointerLeave: resetMagnet, onPointerCancel: resetMagnet } : {};
+  return href ? <a href={href} className={`${base} ${cor}`} {...movement}>{inner}</a> : <button type="button" onClick={onClick} className={`${base} ${cor}`} {...movement}>{inner}</button>;
 }

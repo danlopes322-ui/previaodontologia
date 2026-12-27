@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Activity, Anchor, ArrowLeft, ArrowRight, ArrowUp, Boxes, Camera, CircleMinus, ClipboardCheck, Clock3, Gem, Layers, MapPin, Mic, MoveHorizontal, PhoneOff, ScanFace, Scissors, ShieldCheck, Sparkles, Syringe, User, X, type LucideIcon } from "lucide-react";
 import { CRO, depoimentos, textos, tratamentos } from "./data";
 import { Varredura } from "./motion";
+import { tiltCard, resetTilt } from "./interacoes";
 import { BotaoPilula, Etiqueta } from "./ui";
 
 const i = (n: number) => ({ ["--i" as string]: n });
@@ -58,7 +59,7 @@ export function Procedimentos() {
           <div className="mt-6 grid items-center gap-6 md:grid-cols-2"><div><h2 className="text-[clamp(2.2rem,4.5vw,3.8rem)] leading-tight">Cuidado completo para o seu sorriso</h2><p className="mt-5 text-lg leading-relaxed text-muted-foreground">Da prevenção à reabilitação oral, conheça as possibilidades de tratamento. Cada indicação é definida após avaliação odontológica, considerando saúde, função e estética.</p></div><figure data-foco><img src="/img/consultorio-2-16.jpg" alt="Interior da Clínica Odonto Amizade" className="photo-frame mx-auto block aspect-[4/5] w-full max-w-[460px] object-cover object-center" loading="lazy" /><figcaption className="mt-2 text-xs text-muted-foreground">Espaço da clínica.</figcaption></figure></div>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {tratamentos.filter(t => t.id !== "avaliacao").map(t => (
-              <article key={t.id} id={"procedimento-"+t.id} data-foco className="premium-card flex min-w-0 flex-col rounded-3xl bg-background p-7">
+              <article key={t.id} id={"procedimento-"+t.id} data-foco onPointerMove={tiltCard} onPointerLeave={resetTilt} onPointerCancel={resetTilt} className="premium-card odonto-tilt flex min-w-0 flex-col rounded-3xl bg-background p-7">
                 <IconeProcedimento id={t.id} />
                 <h3 className="mt-5 text-2xl font-medium">{t.nome}</h3>
                 <p className="mt-3 flex-1 text-muted-foreground">{detalhes[t.id] ?? t.frase}</p>
@@ -388,6 +389,7 @@ export function Contato() {
 export function BarraFixa() {
   const [sec, setSec] = useState("");
   const [menuAberto, setMenuAberto] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
   useEffect(() => {
     const on = () => {
       const ids = ["sobre", "profissional", "motivos", "jornada", "galeria", "duvidas", "agendamento", "contato"];
@@ -400,12 +402,35 @@ export function BarraFixa() {
     window.addEventListener("resize", on);
     return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); };
   }, []);
+  const activeSection = sec === "jornada" ? "motivos" : sec;
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+    const update = () => {
+      const link = nav.querySelector<HTMLElement>('[data-nav-current="true"]');
+      if (link && link.offsetWidth > 0) {
+        nav.style.setProperty("--odonto-nav-x", link.offsetLeft + "px");
+        nav.style.setProperty("--odonto-nav-y", link.offsetTop + "px");
+        nav.style.setProperty("--odonto-nav-w", link.offsetWidth + "px");
+        nav.style.setProperty("--odonto-nav-h", link.offsetHeight + "px");
+        nav.style.setProperty("--odonto-nav-opacity", "1");
+      } else {
+        nav.style.setProperty("--odonto-nav-opacity", "0");
+      }
+    };
+    update();
+    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(update) : null;
+    observer?.observe(nav);
+    window.addEventListener("resize", update);
+    return () => { observer?.disconnect(); window.removeEventListener("resize", update); };
+  }, [activeSection]);
   const links = [["Sobre", "sobre"], ["Dra. Luciana", "profissional"], ["Procedimentos", "motivos"], ["Galeria", "galeria"], ["Dúvidas", "duvidas"]];
   return (
-    <nav aria-label="Navegação da clínica" className="fixed left-1/2 top-4 z-50 flex -translate-x-1/2 max-w-[calc(100vw-24px)] w-max items-center gap-1 rounded-full bg-background p-1.5 pl-4 shadow-lg ring-1 ring-border">
+    <nav ref={navRef} aria-label="Navegação da clínica" className="odonto-glass-nav fixed left-1/2 top-4 z-50 flex -translate-x-1/2 max-w-[calc(100vw-24px)] w-max items-center gap-1 rounded-full bg-background p-1.5 pl-4 shadow-lg ring-1 ring-border">
+      <span aria-hidden="true" className="odonto-nav-highlight" />
       <a href="#inicio" onClick={()=>setMenuAberto(false)} className="mr-1 flex h-14 w-[92px] shrink-0 sm:w-[116px] items-center justify-center overflow-hidden md:w-[132px]"><img src="/img/logo-odonto-amizade.png" alt="Odonto Amizade" className="h-auto w-full max-w-none shrink-0" /></a>
       {links.map(([l, id]) => (
-        <a key={id} href={`#${id}`} aria-current={sec===id?"location":undefined} className={`hidden shrink-0 whitespace-nowrap rounded-full px-3 py-2 text-sm transition-colors lg:block ${sec === id ? "bg-gelo text-foreground" : "text-muted-foreground hover:text-foreground"}`}>{l}</a>
+        <a key={id} href={`#${id}`} aria-current={activeSection===id?"location":undefined} data-nav-current={activeSection===id} className={`relative z-10 hidden shrink-0 whitespace-nowrap rounded-full px-3 py-2 text-sm transition-colors lg:block ${activeSection === id ? "text-foreground" : "text-muted-foreground hover:text-foreground"}`}>{l}</a>
       ))}
       <button type="button" className="rounded-full px-2 py-2 text-sm font-medium text-primary lg:hidden" aria-expanded={menuAberto} aria-controls="menu-secoes" onClick={()=>setMenuAberto(v=>!v)}>Menu</button>
       {menuAberto && <div id="menu-secoes" className="absolute inset-x-0 top-[calc(100%+8px)] grid gap-1 rounded-2xl border border-border bg-background p-3 shadow-lg lg:hidden">{links.map(([l,id])=><a key={id} href={"#"+id} onClick={()=>setMenuAberto(false)} className="rounded-xl px-3 py-2 text-sm text-primary hover:bg-gelo">{l}</a>)}<a href="#contato" onClick={()=>setMenuAberto(false)} className="rounded-xl px-3 py-2 text-sm text-primary hover:bg-gelo">Contato</a></div>}

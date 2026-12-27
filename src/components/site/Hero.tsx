@@ -101,7 +101,7 @@ export function Hero() {
             Mais de 14 anos de cuidado odontológico em Sumaré, com avaliação individual e atendimento acolhedor.
           </p>
           <div data-foco style={{ ["--i" as string]: 5 }} className="hero-cta">
-            <BotaoPilula href="https://wa.me/5519981776328">Agende a sua avaliação</BotaoPilula>
+            <BotaoPilula magnetico href="https://wa.me/5519981776328">Agende a sua avaliação</BotaoPilula>
           </div>
         </div>
 
