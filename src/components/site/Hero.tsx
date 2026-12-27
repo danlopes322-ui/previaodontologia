@@ -24,14 +24,14 @@ const wallMasks = wallContours.map(path => {
 });
 
 
-const titulo = "Aqui começa a sua transformação";
+const titulo = "Seu sorriso merece um cuidado especial";
 const palavras = titulo.split(" ");
 const tituloAnimado = (
   <h1 aria-label={titulo} className="hero-title leading-[1.08] tracking-[-0.035em] text-foreground">
     {palavras.map((palavra, indice) => {
       const inicio = palavras.slice(0, indice).join("").length;
       return (
-        <span key={palavra} aria-hidden="true" className={indice === palavras.length - 1 ? "text-primary" : undefined}>
+        <span key={palavra} aria-hidden="true" className={indice >= palavras.length - 2 ? "text-primary" : undefined}>
           {indice > 0 && " "}
           {Array.from(palavra, (letra, posicao) => (
             <span key={posicao} className="hero-letter" style={{ animationDelay: (inicio + posicao) * 25 + "ms" }}>{letra}</span>
@@ -154,7 +154,7 @@ export function Hero() {
                   loading={i === 0 ? "eager" : "lazy"}
                   className="absolute inset-0 h-full w-full object-cover"
                   decoding="async"
-                  fetchPriority={i === 0 ? "high" : "auto"}
+                  fetchPriority={i === 0 ? "high" : "low"}
                   style={{ objectPosition: position }}
                 />
                 <span aria-hidden="true" className="hero-wall absolute inset-0 pointer-events-none" style={{
@@ -176,10 +176,10 @@ export function Hero() {
           <p className="hero-kicker text-sm font-medium tracking-wide text-primary">Dentista em Sumaré · Nova Veneza — SP</p>
           {tituloAnimado}
           <p data-foco style={{ ["--i" as string]: 4 }} className="hero-description max-w-md text-[17px] leading-relaxed text-muted-foreground">
-            Mais de 14 anos de cuidado odontológico em Sumaré, com avaliação individual e atendimento acolhedor.
+            Mais de 14 anos de cuidado odontológico em Sumaré. Agende sua avaliação com a Dra. Luciana Tardelli.
           </p>
           <div data-foco style={{ ["--i" as string]: 5 }} className="hero-cta">
-            <BotaoPilula magnetico href="https://wa.me/5519981776328">Agende a sua avaliação</BotaoPilula>
+            <BotaoPilula magnetico href="https://wa.me/5519981776328">Agendar pelo WhatsApp</BotaoPilula>
           </div>
         </div>
 

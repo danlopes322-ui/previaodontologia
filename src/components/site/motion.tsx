@@ -3,6 +3,27 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "re
 /** Observes every [data-foco] element and adds .em-foco when it enters the screen. */
 export function useFocoGlobal() {
   useEffect(() => {
+    // Optional analytics hook. Never forward form values or the WhatsApp message.
+    const emit = (event: string, section: string) => {
+      const layer = (window as Window & { dataLayer?: {push: (value: Record<string,string>)=>unknown} }).dataLayer;
+      layer?.push({event, section});
+    };
+    const click = (e: MouseEvent) => {
+      const link = e.target instanceof Element ? e.target.closest("a") : null;
+      if (!link) return;
+      const section = link.closest("section")?.id || "navigation";
+      if (link.hostname === "wa.me") emit("whatsapp_click", section);
+      else if (link.hash === "#agendamento") emit("appointment_click", section);
+    };
+    const request = () => emit("whatsapp_request_started", "agendamento");
+    document.addEventListener("click", click, true);
+    window.addEventListener("odonto:solicitacao", request);
+    return () => {
+      document.removeEventListener("click", click, true);
+      window.removeEventListener("odonto:solicitacao", request);
+    };
+  }, []);
+  useEffect(() => {
     if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     document.querySelectorAll("[data-foco]").forEach(el => { if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add("em-foco"); });
     document.documentElement.classList.add("motion-ready");

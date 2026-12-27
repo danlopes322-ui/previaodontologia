@@ -14,6 +14,7 @@ const CLINIC_ID = SITE + "#clinica";
 const DENTIST_ID = SITE + "#dra-luciana";
 const PAGE_ID = SITE + "#webpage";
 const FAQ_ID = SITE + "#duvidas";
+const guias: Record<string,string> = {implantes:"implantes-dentarios",ortodontia:"ortodontia",clareamento:"clareamento-dental"};
 const schema = {
   "@context": "https://schema.org",
   "@graph": [
@@ -51,13 +52,13 @@ const schema = {
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
-            "@id": SITE + (t.id === "avaliacao" ? "#agendamento" : "#procedimento-" + t.id),
+            "@id": SITE + (guias[t.id] ?? (t.id === "avaliacao" ? "#agendamento" : "#procedimento-" + t.id)),
             name: t.nome,
             serviceType: t.nome,
             description: t.frase,
             provider: { "@id": CLINIC_ID },
             areaServed: { "@type": "City", name: "Sumaré", containedInPlace: { "@type": "State", name: "São Paulo" } },
-            url: SITE + (t.id === "avaliacao" ? "#agendamento" : "#procedimento-" + t.id),
+            url: SITE + (guias[t.id] ?? (t.id === "avaliacao" ? "#agendamento" : "#procedimento-" + t.id)),
           },
         })),
       },

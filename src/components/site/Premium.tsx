@@ -160,7 +160,7 @@ export function GaleriaClinica() {
 export function Agendamento() {
  const [procedimento,setProcedimento]=useState("avaliacao");
  const [erro,setErro]=useState("");
- useEffect(()=>{const handle=(event:Event)=>{const id=(event as CustomEvent<string>).detail;if(tratamentos.some(t=>t.id===id))setProcedimento(id);};window.addEventListener("odonto:procedimento",handle);return()=>window.removeEventListener("odonto:procedimento",handle);},[]);
+ useEffect(()=>{const preset=new URLSearchParams(window.location.search).get("tratamento");if(preset && tratamentos.some(t=>t.id===preset))setProcedimento(preset);const handle=(event:Event)=>{const id=(event as CustomEvent<string>).detail;if(tratamentos.some(t=>t.id===id))setProcedimento(id);};window.addEventListener("odonto:procedimento",handle);return()=>window.removeEventListener("odonto:procedimento",handle);},[]);
  const enviar=(e:FormEvent<HTMLFormElement>)=>{
   e.preventDefault();setErro("");
   const d=new FormData(e.currentTarget);
@@ -168,12 +168,13 @@ export function Agendamento() {
   if(nome.length<2|| !/^\d{10,11}$/.test(telefone)){setErro("Informe seu nome e um telefone válido com DDD.");return;}
   const turno=String(d.get("turno")??"Sem preferência");
   const tratamento=tratamentos.find(t=>t.id===procedimento)?.nome??"Avaliação";
+  window.dispatchEvent(new Event("odonto:solicitacao"));
   window.location.href=wa(["Olá! Gostaria de solicitar um agendamento na Odonto Amizade.","Nome: "+nome,"WhatsApp: "+telefone,"Interesse: "+tratamento,"Período preferido: "+turno].join("\n"));
  };
- const field="mt-2 w-full min-w-0 rounded-xl border border-border bg-background px-4 py-3 text-foreground";
+ const field="mt-2 text-base w-full min-w-0 rounded-xl border border-border bg-background px-4 py-3 text-foreground";
  return <section id="agendamento" className="px-3 py-10"><div className="mx-auto grid max-w-[1240px] gap-10 rounded-[28px] bg-gelo px-5 py-12 md:grid-cols-[0.85fr_1.15fr] md:px-10 md:py-20">
- <div data-foco><Etiqueta>Agendamento de avaliação</Etiqueta><h2 className="mt-5 text-[clamp(2rem,4vw,3.5rem)] leading-tight text-primary">Dê o primeiro passo para cuidar do seu sorriso.</h2><p className="mt-5 text-lg leading-relaxed text-muted-foreground">Preencha os dados ao lado e envie sua solicitação diretamente pelo WhatsApp. Nossa equipe poderá orientar você e confirmar a disponibilidade de horários.</p><p className="mt-6 font-medium text-primary">Segunda a sexta · 8h às 11h e 13h às 18h</p><p className="mt-2 text-sm text-muted-foreground">O envio da solicitação não confirma automaticamente a consulta.</p></div>
- <form onSubmit={enviar} className="rounded-3xl border border-border bg-white p-5 md:p-8"><h3 className="text-2xl text-primary">Solicite seu horário</h3><div className="mt-6 grid gap-4 sm:grid-cols-2">
+ <div data-foco><Etiqueta>Agendamento de avaliação</Etiqueta><h2 className="mt-5 text-[clamp(2rem,4vw,3.5rem)] leading-tight text-primary">Agende sua avaliação em Sumaré</h2><p className="mt-5 text-lg leading-relaxed text-muted-foreground">Escolha o tratamento e o período de sua preferência. A equipe confirma os horários disponíveis pelo WhatsApp.</p><p className="mt-6 font-medium text-primary">Segunda a sexta · 8h às 11h e 13h às 18h</p><p className="mt-2 text-sm text-muted-foreground">O envio da solicitação não confirma automaticamente a consulta.</p></div>
+ <form id="solicitar-horario" tabIndex={-1} onSubmit={enviar} className="rounded-3xl border border-border bg-white p-5 md:p-8"><h3 className="text-2xl text-primary">Solicite seu horário</h3><div className="mt-6 grid gap-4 sm:grid-cols-2">
  <label className="block text-sm font-medium sm:col-span-2">Nome completo <span aria-hidden="true">*</span><input name="nome" autoComplete="name" required minLength={2} maxLength={120} placeholder="Seu nome" className={field}/></label>
  <label className="block text-sm font-medium sm:col-span-2">WhatsApp com DDD <span aria-hidden="true">*</span><input name="telefone" type="tel" autoComplete="tel-national" inputMode="tel" required maxLength={18} placeholder="(19) 99999-9999" className={field}/></label>
  <label className="block text-sm font-medium sm:col-span-2">Procedimento de interesse<select name="procedimento" value={procedimento} onChange={e=>setProcedimento(e.target.value)} className={field}>{tratamentos.map(t=><option key={t.id} value={t.id}>{t.nome}</option>)}</select></label>

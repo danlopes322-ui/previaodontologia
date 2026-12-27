@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowLeft, ArrowRight, ArrowUp, Camera, Clock3, MapPin, Mic, PhoneOff, ShieldCheck, User, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, ArrowUp, Camera, ChevronDown, Clock3, MapPin, Mic, PhoneOff, ShieldCheck, User, X } from "lucide-react";
 import { CRO, depoimentos, textos, tratamentos } from "./data";
 import { Varredura } from "./motion";
 import { tiltCard, resetTilt } from "./interacoes";
@@ -16,7 +16,7 @@ export function Sobre() {
           <h2 className="text-[clamp(1.75rem,3.6vw,2.9rem)] font-medium leading-tight">Seja bem-vindo(a) à Clínica <span className="text-primary">Odonto Amizade!</span></h2>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">Um sorriso saudável vai além da estética: está relacionado ao conforto, à mastigação, à autoestima e à qualidade de vida. Na Odonto Amizade, reunimos cuidados preventivos, tratamentos restauradores e soluções estéticas para diferentes necessidades, sempre com avaliação individual.</p>
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground">Há mais de 14 anos no Parque da Amizade, em Nova Veneza, Sumaré, nossa proposta é acolher cada paciente com atenção, esclarecer dúvidas e construir um planejamento que respeite suas necessidades e expectativas.</p>
-          <div className="mt-8"><a href="https://wa.me/5519981776328" className="inline-flex items-center gap-4 rounded-full bg-primary py-2 pl-5 pr-2 font-medium text-primary-foreground transition-colors hover:bg-acento-forte">Agende sua avaliação<span className="grid size-9 place-items-center rounded-full bg-white text-primary"><ArrowRight className="size-4" /></span></a></div>
+          <div className="mt-8 flex flex-wrap items-center gap-5"><a href="https://wa.me/5519981776328" className="inline-flex items-center gap-4 rounded-full bg-primary py-2 pl-5 pr-2 font-medium text-primary-foreground transition-colors hover:bg-acento-forte">Agende sua avaliação<span className="grid size-9 place-items-center rounded-full bg-white text-primary"><ArrowRight className="size-4" /></span></a><a className="inline-flex min-h-11 items-center gap-2 font-medium text-primary underline underline-offset-4" href="https://www.google.com/maps/search/?api=1&amp;query=Odonto+Amizade+Dra+Luciana+Tardelli+Av.+da+Amizade+3261+Sumar%C3%A9+SP" target="_blank" rel="noopener noreferrer">Ver avaliações no Google Maps <ArrowRight size={16} aria-hidden="true" /></a></div>
         </div>
       </div>
     </section>
@@ -49,24 +49,33 @@ function IconeProcedimento({ id }: { id: string }) {
   );
 }
 
+const guias: Record<string, string> = {implantes: "/implantes-dentarios", ortodontia: "/ortodontia", clareamento: "/clareamento-dental"};
+
 export function Procedimentos() {
   return (
     <section id="motivos" className="px-3 pb-16">
       <div className="rounded-[28px] bg-gelo px-5 py-20 md:px-8">
         <div className="mx-auto max-w-[1240px]">
           <Etiqueta>Nossos procedimentos</Etiqueta>
-          <div className="mt-6 grid items-center gap-6 md:grid-cols-2"><div><h2 className="text-[clamp(2.2rem,4.5vw,3.8rem)] leading-tight">Cuidado completo para o seu sorriso</h2><p className="mt-5 text-lg leading-relaxed text-muted-foreground">Da prevenção à reabilitação oral, conheça as possibilidades de tratamento. Cada indicação é definida após avaliação odontológica, considerando saúde, função e estética.</p></div><figure data-foco><img src="/img/consultorio-2-16.jpg" alt="Interior da Clínica Odonto Amizade" className="photo-frame mx-auto block aspect-[4/5] w-full max-w-[460px] object-cover object-center" loading="lazy" /><figcaption className="mt-2 text-xs text-muted-foreground">Espaço da clínica.</figcaption></figure></div>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 grid items-center gap-6 md:grid-cols-2"><div><h2 className="text-[clamp(2.2rem,4.5vw,3.8rem)] leading-tight">Cuidado completo para o seu sorriso</h2><p className="mt-5 text-lg leading-relaxed text-muted-foreground">Da prevenção à reabilitação oral, conheça as possibilidades de tratamento. Cada indicação é definida após avaliação odontológica, considerando saúde, função e estética.</p></div><figure data-foco><img src="/img/consultorio-2-16.jpg" alt="Interior da Clínica Odonto Amizade" width={460} height={345} className="photo-frame mx-auto block aspect-[4/3] w-full max-w-[460px] object-cover object-center" loading="lazy" /><figcaption className="mt-2 text-xs text-muted-foreground">Espaço da clínica.</figcaption></figure></div>
+          <div className="treatment-grid mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {tratamentos.filter(t => t.id !== "avaliacao").map(t => (
               <article key={t.id} id={"procedimento-"+t.id} data-foco onPointerMove={tiltCard} onPointerLeave={resetTilt} onPointerCancel={resetTilt} className="premium-card odonto-tilt flex min-w-0 flex-col rounded-3xl bg-background p-7">
-                <IconeProcedimento id={t.id} />
-                <h3 className="mt-5 text-2xl font-medium">{t.nome}</h3>
-                <p className="mt-3 flex-1 text-muted-foreground">{detalhes[t.id] ?? t.frase}</p>
-                <a className="mt-6 font-medium text-primary" href="#agendamento" aria-label={"Consultar sobre "+t.nome} onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent("odonto:procedimento", {detail:t.id})); document.getElementById("agendamento")?.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); }}>Consultar sobre o tratamento →</a>
+                <div className="flex items-center gap-3">
+                  <IconeProcedimento id={t.id} />
+                  <h3 className="min-w-0 text-xl font-medium leading-tight">{t.nome}</h3>
+                </div>
+                <p className="mt-3 flex-1 text-muted-foreground">{t.frase}</p>
+                <details className="treatment-details">
+                  <summary aria-label={"Saiba mais sobre " + t.nome}>Saiba mais <ChevronDown size={16} aria-hidden="true" /></summary>
+                  <p className="pb-3 leading-relaxed text-muted-foreground">{detalhes[t.id]}</p>
+                  {guias[t.id] && <a className="mb-4 inline-block text-primary underline underline-offset-4" href={guias[t.id]}>Guia de {t.nome.toLowerCase()} em Sumaré</a>}
+                </details>
+                <a className="mt-6 font-medium text-primary" href="#agendamento" aria-label={"Consultar sobre "+t.nome} onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent("odonto:procedimento", {detail:t.id})); document.getElementById("solicitar-horario")?.focus({preventScroll:true}); document.getElementById("agendamento")?.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); }}>Agendar avaliação <ArrowRight size={17} aria-hidden="true" /></a>
               </article>
             ))}
           </div>
-          <p className="mt-8 text-muted-foreground">Cada sorriso tem necessidades próprias. Agende uma avaliação para conhecer as alternativas, esclarecer dúvidas e compreender as etapas do cuidado indicado para você.</p>
+
         </div>
       </div>
     </section>
@@ -292,48 +301,13 @@ export function Conteudo() {
   );
 }
 
-function mascara(v: string) {
-  const d = v.replace(/\D/g, "").slice(0, 11);
-  if (d.length <= 2) return d.length ? `(${d}` : "";
-  if (d.length <= 7) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
-  return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
-}
-
 export function Contato() {
-  const [tel, setTel] = useState("");
-  const [erro, setErro] = useState(false);
-  const [ok, setOk] = useState(false);
-  const enviar = (e: FormEvent) => {
-    e.preventDefault();
-    if (!/^\d{10,11}$/.test(tel.replace(/\D/g, ""))) { setErro(false); requestAnimationFrame(() => setErro(true)); return; }
-    setOk(true);
-    window.location.href = "https://wa.me/5519981776328?text=" + encodeURIComponent("Olá! Gostaria de agendar uma avaliação. Meu WhatsApp: " + tel);
-  };
   const col = "inline-block leading-relaxed transition-colors hover:underline underline-offset-4";
   return (
     <section id="contato" className="px-3 pb-3">
       <div className="rounded-[28px] bg-gelo px-5 pt-20 md:px-12 md:pt-28">
-        <div className="mx-auto grid max-w-[1180px] gap-10 md:grid-cols-2">
-          <h2 data-foco className="text-[clamp(2.4rem,5vw,4.4rem)] leading-[1]">Seu sorriso importa.<br />Fale com nossa equipe.</h2>
-          <div data-foco style={i(1)} className="md:pt-3">
-            <p className="max-w-md text-[17px] leading-relaxed text-muted-foreground">Agende sua avaliação pelo WhatsApp e combine o melhor horário para seu atendimento.</p>
-            {ok ? (
-              <div className="mt-6 rounded-3xl bg-background p-5">
-                <p>Continue seu agendamento pelo WhatsApp.</p>
-                <button type="button" onClick={() => setOk(false)} className="mt-3 text-sm text-primary underline-offset-4 hover:underline">Corrigir o número</button>
-              </div>
-            ) : (
-              <form onSubmit={enviar} noValidate className={`mt-6 flex items-center rounded-full bg-background p-1.5 pl-5 ${erro ? "tremer ring-2 ring-destructive" : ""}`} onAnimationEnd={() => {}}>
-                <input type="tel" inputMode="tel" autoComplete="tel-national" aria-label="Seu WhatsApp" placeholder="(19) 99999-9999" value={tel}
-                  onChange={(e) => { setTel(mascara(e.target.value)); setErro(false); }} className="min-w-0 flex-1 bg-transparent outline-none" />
-                <button type="submit" className="rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground hover:bg-acento-forte">Quero agendar</button>
-              </form>
-            )}
-            {erro && <p role="alert" className="mt-2 pl-5 text-sm text-destructive">Digite seu WhatsApp com DDD.</p>}
-          </div>
-        </div>
-
-        <div data-foco className="mx-auto mt-12 grid max-w-[1180px] gap-6 rounded-3xl bg-background p-6 md:grid-cols-2 md:p-8"><div><h3 className="text-2xl font-medium text-primary">Venha nos visitar</h3><p className="mt-3 leading-relaxed text-muted-foreground">Av. da Amizade, 3261 — salas 2 e 3<br/>Parque da Amizade (Nova Veneza), Sumaré — SP<br/>CEP 13175-375</p><a href="https://www.google.com/maps/search/?api=1&query=Odonto%20Amizade%20Av.%20da%20Amizade%203261%20Sumar%C3%A9%20SP" target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-primary-foreground transition-colors hover:bg-acento-forte">Como chegar <ArrowRight size={18}/></a></div><div><h3 className="text-2xl font-medium text-primary">Horários de atendimento</h3><p className="mt-3 leading-relaxed text-muted-foreground">Segunda a sexta-feira<br/>8h às 11h e das 13h às 18h<br/>Agendamento recomendado</p><div className="mt-5 flex flex-wrap gap-x-5 gap-y-2"><a href="https://wa.me/5519981776328" className="font-medium text-primary">Agendar pelo WhatsApp</a><a href="tel:+5519981776328" className="font-medium text-primary">Ligar: (19) 98177-6328</a></div></div></div>
+        <h2 className="mx-auto mb-6 max-w-[1180px] text-3xl text-primary">Onde fica a Odonto Amizade</h2>
+        <div data-foco className="mx-auto grid max-w-[1180px] gap-6 rounded-3xl bg-background p-6 md:grid-cols-2 md:p-8"><div><h3 className="text-2xl font-medium text-primary">Venha nos visitar</h3><p className="mt-3 leading-relaxed text-muted-foreground">Av. da Amizade, 3261 — salas 2 e 3<br/>Parque da Amizade (Nova Veneza), Sumaré — SP<br/>CEP 13175-375</p><a href="https://www.google.com/maps/search/?api=1&query=Odonto%20Amizade%20Av.%20da%20Amizade%203261%20Sumar%C3%A9%20SP" target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-primary-foreground transition-colors hover:bg-acento-forte">Como chegar <ArrowRight size={18}/></a></div><div><h3 className="text-2xl font-medium text-primary">Horários de atendimento</h3><p className="mt-3 leading-relaxed text-muted-foreground">Segunda a sexta-feira<br/>8h às 11h e das 13h às 18h<br/>Agendamento recomendado</p><div className="mt-5 flex flex-wrap gap-x-5 gap-y-2"><a href="https://wa.me/5519981776328" className="font-medium text-primary">Agendar pelo WhatsApp</a><a href="tel:+5519981776328" className="font-medium text-primary">Ligar: (19) 98177-6328</a></div></div></div>
         <footer className="luxo-footer mx-auto mt-12 max-w-[1180px]" aria-label="Informações da clínica">
           <div className="flex flex-col gap-5 border-b border-white/15 pb-7 sm:flex-row sm:items-center sm:justify-between">
             <div>

@@ -342,11 +342,7 @@ article[id^="procedimento-"] { scroll-margin-top: 100px; }
   border-radius: 24px;
   box-shadow: 0 3px 12px oklch(0.28 0.06 250 / 3%);
 }
-#motivos .premium-card > h3 {
-  font-size: clamp(1.25rem, 1.65vw, 1.5rem);
-  line-height: 1.25;
-  overflow-wrap: anywhere;
-}
+
 #motivos .premium-card > p {
   line-height: 1.65;
 }
@@ -361,9 +357,7 @@ article[id^="procedimento-"] { scroll-margin-top: 100px; }
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-@media (min-width: 640px) {
-  #motivos .premium-card > h3 { min-height: 2.5em; }
-}
+
 @media (hover:hover) and (pointer:fine) {
   #motivos .premium-card:hover {
     box-shadow: 0 12px 30px oklch(0.48 0.16 250 / 9%);
@@ -388,15 +382,7 @@ article[id^="procedimento-"] { scroll-margin-top: 100px; }
   #inicio .hero-footer button { min-height: 36px; }
   #contato .luxo-footer { overflow-wrap: anywhere; }
 }
-@media (max-width: 420px) {
-  #contato form {
-    display: grid;
-    gap: 8px;
-    padding: 8px;
-    border-radius: 20px;
-  }
-  #contato form input { padding: 12px; min-height: 44px; }
-}
+
 
 /* Aurora Background: layered ice-blue light behind the existing hero. */
 #inicio { position: relative; isolation: isolate; }
@@ -453,4 +439,43 @@ article[id^="procedimento-"] { scroll-margin-top: 100px; }
       animation-range: entry 0% exit 100%;
     }
   }
+}
+
+/* Compact treatment summaries and native, keyboard-accessible details */
+#motivos .treatment-grid .premium-card { padding:clamp(16px,1.6vw,22px); }
+#motivos .premium-card > div:first-child > span { width:54px; height:54px; }
+#motivos .premium-card h3 { font-size:clamp(1.08rem,1.45vw,1.25rem); text-wrap:balance; overflow-wrap:anywhere; }
+#motivos .premium-card > p { font-size:.96rem; line-height:1.5; }
+#motivos .premium-card > a { margin-top:0; gap:8px; border-top:1px solid var(--border); padding-top:8px; font-size:.94rem; }
+.treatment-details summary { cursor:pointer; display:flex; align-items:center; gap:6px; min-height:44px; font-size:.9rem; font-weight:500; color:var(--primary); }
+.treatment-details summary::-webkit-details-marker { display:none; }
+.treatment-details[open] summary svg { transform:rotate(180deg); }
+.treatment-grid:has(details[open]) { align-items:start; }
+#solicitar-horario, #solicitar-horario label { min-width:0; }
+#solicitar-horario select { text-overflow:ellipsis; }
+@media(max-width:639px) {
+  #inicio .hero-layout { --hero-pad:10px; min-height:0; }
+  #inicio .hero-copy { padding-block:8px 18px; }
+  #inicio .hero-kicker { font-size:clamp(.75rem,3.3vw,.875rem); }
+  #inicio .hero-description { line-height:1.5; font-size:1rem; margin-top:12px; }
+  #inicio .hero-cta { margin-top:16px; }
+  #inicio .hero-photos { height:clamp(280px, min(46svh,107vw),440px); }
+  #inicio .hero-controls > div { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; }
+  #inicio .hero-controls button { font-size:clamp(.74rem,3.25vw,.875rem); padding-inline:2px; }
+  #inicio .hero-footer { padding-top:2px; padding-bottom:4px; }
+  #inicio .hero-footer > div:last-child { margin-top:4px; }
+  #inicio .hero-footer button { min-height:44px; }
+  #motivos .premium-card > div:first-child > span { width:48px; height:48px; }
+  #motivos .premium-card img { width:42px; height:42px; }
+  #motivos > div, #agendamento > div, #contato > div { padding-inline:14px; }
+  #solicitar-horario { padding:16px; }
+  #solicitar-horario button { padding-inline:10px; font-size:.93rem; }
+  #contato .luxo-footer { padding-bottom:78px; }
+  .whatsapp-premium { width:48px; height:48px; right:12px; bottom:max(12px,env(safe-area-inset-bottom)); }
+}
+@media(max-width:359px) {
+  #inicio .hero-controls > div { display:flex; flex-wrap:wrap; }
+  #inicio .hero-controls button { flex:1 0 auto; padding-inline:7px; }
+  #inicio .hero-title { font-size:1.8rem; }
+  #inicio .hero-footer > div:last-child > span.flex { column-gap:7px; }
 }
