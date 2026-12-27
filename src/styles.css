@@ -307,3 +307,92 @@ article[id^="procedimento-"] { scroll-margin-top: 100px; }
 #conteudo-principal > #contato > div {
   padding-top: var(--odonto-panel-inset);
 }
+
+/* Acabamento editorial: contraste discreto, consistência de cards e alvos de toque. */
+#conteudo-principal .odonto-glass-nav {
+  box-shadow: 0 4px 18px oklch(0.28 0.06 250 / 9%), inset 0 1px 0 oklch(1 0 0 / 72%);
+}
+@supports ((backdrop-filter: blur(18px)) or (-webkit-backdrop-filter: blur(18px))) {
+  :root:not(.dark) #conteudo-principal .odonto-glass-nav {
+    background-color: color-mix(in oklab, var(--background) 89%, transparent);
+  }
+}
+#conteudo-principal .odonto-glass-nav > :is(button, a:not([href="#inicio"])) {
+  min-height: 44px;
+  align-content: center;
+}
+#menu-secoes {
+  max-height: calc(100dvh - 100px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+#inicio .hero-cta > a {
+  border: 1px solid var(--border);
+  min-height: 48px;
+}
+#inicio .hero-controls button {
+  min-height: 38px;
+}
+#inicio .hero-photos {
+  box-shadow: 0 5px 24px oklch(0.28 0.06 250 / 7%);
+}
+#motivos .premium-card {
+  padding: clamp(20px, 2.1vw, 28px);
+  border-radius: 24px;
+  box-shadow: 0 3px 12px oklch(0.28 0.06 250 / 3%);
+}
+#motivos .premium-card > h3 {
+  font-size: clamp(1.25rem, 1.65vw, 1.5rem);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+#motivos .premium-card > p {
+  line-height: 1.65;
+}
+#motivos .premium-card > a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 16px;
+  line-height: 1.4;
+}
+#motivos .premium-card > a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (min-width: 640px) {
+  #motivos .premium-card > h3 { min-height: 2.5em; }
+}
+@media (hover:hover) and (pointer:fine) {
+  #motivos .premium-card:hover {
+    box-shadow: 0 12px 30px oklch(0.48 0.16 250 / 9%);
+  }
+}
+:root:not(.dark) #galeria article {
+  background-color: var(--background);
+  box-shadow: 0 3px 14px oklch(0.28 0.06 250 / 4%);
+}
+#galeria article > div:last-child > button {
+  min-height: 44px;
+}
+#jornada article {
+  border: 1px solid var(--border);
+  padding: clamp(20px, 2.1vw, 28px);
+}
+#jornada article > h3 { margin-top: 20px; }
+#duvidas button { min-height: 48px; }
+#agendamento form :is(input:not([type="checkbox"]), select) { min-height: 44px; }
+@media (max-width: 639px) {
+  #inicio .hero-controls button { min-height: 44px; padding-inline: 12px; }
+  #inicio .hero-footer button { min-height: 36px; }
+  #contato .luxo-footer { overflow-wrap: anywhere; }
+}
+@media (max-width: 420px) {
+  #contato form {
+    display: grid;
+    gap: 8px;
+    padding: 8px;
+    border-radius: 20px;
+  }
+  #contato form input { padding: 12px; min-height: 44px; }
+}
