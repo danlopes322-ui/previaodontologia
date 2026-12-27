@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Activity, Anchor, ArrowLeft, ArrowRight, ArrowUp, Boxes, Camera, CircleMinus, ClipboardCheck, Clock3, Gem, Layers, MapPin, Mic, MoveHorizontal, PhoneOff, ScanFace, Scissors, ShieldCheck, Sparkles, Syringe, User, X, type LucideIcon } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUp, Camera, Clock3, MapPin, Mic, PhoneOff, ShieldCheck, User, X } from "lucide-react";
 import { CRO, depoimentos, textos, tratamentos } from "./data";
 import { Varredura } from "./motion";
 import { tiltCard, resetTilt } from "./interacoes";
@@ -25,27 +25,26 @@ export function Sobre() {
 
 const detalhes: Record<string,string> = {"facetas":"Aplicadas diretamente sobre a superfície dental, as facetas de resina permitem corrigir determinadas alterações de formato, cor e pequenas irregularidades. O planejamento considera a preservação dos dentes, a mordida e a manutenção ao longo do tempo.","lentes":"Lâminas finas de cerâmica planejadas para modificar aspectos estéticos do sorriso, como formato e proporções. A indicação exige avaliação da estrutura dental, da saúde gengival e da oclusão.","implantes":"Os implantes podem substituir raízes de dentes ausentes e servir de suporte para próteses. O planejamento considera a condição óssea, a saúde geral e bucal e as etapas de cicatrização.","gengivoplastia":"Remodelação do contorno gengival para casos em que a proporção entre dentes e gengiva pode ser aprimorada. A indicação depende da avaliação periodontal e das características anatômicas.","ortodontia":"A ortodontia busca melhorar o alinhamento dos dentes e a relação entre as arcadas. A escolha do aparelho e o tempo de tratamento dependem do diagnóstico e do acompanhamento individual.","endodontia":"O tratamento endodôntico (canal) é indicado quando a parte interna do dente está comprometida por cárie profunda, trauma ou inflamação. O objetivo é remover a infecção, aliviar o desconforto e preservar o dente natural sempre que possível.","clareamento":"Tratamento que busca reduzir determinadas alterações de cor dos dentes naturais. A técnica é escolhida após avaliação da sensibilidade, das restaurações existentes e da saúde bucal.","proteses":"Próteses podem contribuir para recuperar a mastigação, a fala e a estética quando há perda ou comprometimento de dentes. O tipo de reabilitação é definido conforme as condições de cada paciente.","botox":"A toxina botulínica pode ser indicada para fins terapêuticos, como bruxismo e dor muscular, e também para fins estéticos. A aplicação é planejada após avaliação individual, considerando necessidades e expectativas.","harmonizacao":"A harmonização facial reúne procedimentos que buscam equilíbrio e harmonia dos traços do rosto, respeitando a naturalidade. O plano é definido após avaliação das características faciais e dos objetivos de cada paciente.","siso":"A remoção dos terceiros molares pode ser indicada em situações específicas, como falta de espaço, inflamações recorrentes ou alterações identificadas em exames. Nem todo siso precisa ser extraído.","geral":"Avaliações periódicas, orientações de higiene, prevenção e cuidados clínicos ajudam a identificar alterações precocemente e a manter a saúde dos dentes e gengivas."};
 
-const iconesProcedimentos: Record<string, LucideIcon> = {
-  avaliacao: ClipboardCheck,
-  facetas: Layers,
-  lentes: Gem,
-  implantes: Anchor,
-  gengivoplastia: Scissors,
-  ortodontia: MoveHorizontal,
-  endodontia: Activity,
-  clareamento: Sparkles,
-  proteses: Boxes,
-  botox: Syringe,
-  harmonizacao: ScanFace,
-  siso: CircleMinus,
-  geral: ShieldCheck,
+const iconesProcedimentos: Record<string, string> = {
+  facetas: "/img/procedimentos/01-facetas-de-resina.svg",
+  lentes: "/img/procedimentos/02-lentes-de-contato-dental.svg",
+  implantes: "/img/procedimentos/03-implantes-dentarios.svg",
+  gengivoplastia: "/img/procedimentos/04-gengivoplastia.svg",
+  ortodontia: "/img/procedimentos/05-ortodontia.svg",
+  endodontia: "/img/procedimentos/06-endodontia-canal.svg",
+  clareamento: "/img/procedimentos/07-clareamento-dental.svg",
+  proteses: "/img/procedimentos/08-proteses-dentarias.svg",
+  botox: "/img/procedimentos/09-botox.svg",
+  harmonizacao: "/img/procedimentos/10-harmonizacao-facial.svg",
+  siso: "/img/procedimentos/11-extracao-dente-do-siso.svg",
+  geral: "/img/procedimentos/12-odontologia-geral.svg",
 };
 
 function IconeProcedimento({ id }: { id: string }) {
-  const Icone = iconesProcedimentos[id] ?? ShieldCheck;
+  const icon = iconesProcedimentos[id];
   return (
-    <span className="grid size-16 shrink-0 place-items-center rounded-2xl border border-border bg-gelo text-primary">
-      <Icone className="size-8" strokeWidth={1.65} aria-hidden="true" />
+    <span className="grid size-16 shrink-0 place-items-center rounded-2xl border border-border bg-gelo text-primary" aria-hidden="true">
+      {icon ? <img src={icon} alt="" width={48} height={48} loading="lazy" decoding="async" className="size-12 object-contain" /> : <ShieldCheck className="size-8" strokeWidth={1.65} />}
     </span>
   );
 }

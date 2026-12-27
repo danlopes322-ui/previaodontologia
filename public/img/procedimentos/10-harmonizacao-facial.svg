@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512"><title>Harmonização facial</title><g fill="none" stroke="#16405E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M32 7 C44 7 50 16 50 28.5 C50 42.5 42.5 54 32 56.5 C21.5 54 14 42.5 14 28.5 C14 16 20 7 32 7 Z" fill="#EAF3F7"/>
+<path d="M14.5 27 C14 14.5 21.5 6 32 6 C42.5 6 50 14.5 49.5 27 C46.5 17 40 13 32 13 C24 13 17.5 17 14.5 27 Z" fill="#DCEEF7" stroke="#2F80B5"/>
+<path d="M21.5 31.5 C23.5 33.5 26.5 33.5 28.5 31.5 M35.5 31.5 C37.5 33.5 40.5 33.5 42.5 31.5" stroke-width="2.5"/>
+<path d="M32 34.5 C31.2 37.5 31 39.5 32.8 40.5" stroke-width="2.2"/>
+<path d="M25.8 46.8 C28.8 44.2 31 45 32 46.4 C33 45 35.2 44.2 38.2 46.8 C36 50.4 28 50.4 25.8 46.8 Z" fill="#2F80B5" stroke="none"/>
+<circle cx="19.5" cy="39.5" r="1.9" fill="#2F80B5" stroke="none"/>
+<circle cx="44.5" cy="39.5" r="1.9" fill="#2F80B5" stroke="none"/>
+<path d="M54 9 L55.12 11.879999999999999 L58 13 L55.12 14.120000000000001 L54 17 L52.88 14.120000000000001 L50 13 L52.88 11.879999999999999 Z" fill="#2F80B5" stroke="none"/></g></svg>
