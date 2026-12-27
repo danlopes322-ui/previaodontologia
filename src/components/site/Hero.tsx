@@ -16,6 +16,41 @@ export function Hero() {
   const [pausado, setPausado] = useState(false);
   const ref = useRef<HTMLElement>(null);
 
+  const photoRef = useRef<HTMLDivElement>(null);
+
+  // Parallax adapted to the existing photo frame, without changing the image crop.
+  useEffect(() => {
+    const area = ref.current;
+    const photo = photoRef.current;
+    if (!area || !photo || !ativo || pausado) return;
+    const fine = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (min-width: 900px)");
+    let frame = 0;
+    const reset = () => {
+      cancelAnimationFrame(frame);
+      photo.style.removeProperty("--photo-x");
+      photo.style.removeProperty("--photo-y");
+    };
+    const move = (event: PointerEvent) => {
+      if (!fine.matches || event.pointerType === "touch") return;
+      const x = event.clientX / window.innerWidth * 2 - 1;
+      const y = event.clientY / window.innerHeight * 2 - 1;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        photo.style.setProperty("--photo-x", (x * 5).toFixed(2) + "px");
+        photo.style.setProperty("--photo-y", (y * 5).toFixed(2) + "px");
+      });
+    };
+    area.addEventListener("pointermove", move);
+    area.addEventListener("pointerleave", reset);
+    fine.addEventListener("change", reset);
+    return () => {
+      reset();
+      area.removeEventListener("pointermove", move);
+      area.removeEventListener("pointerleave", reset);
+      fine.removeEventListener("change", reset);
+    };
+  }, [ativo, pausado]);
+
   const ir = (n: number) => {
     const alvo = (n + slides.length) % slides.length;
     if (alvo !== atual) { setAnterior(atual); setAtual(alvo); }
@@ -58,9 +93,10 @@ export function Hero() {
 
   return (
     <section id="inicio" ref={ref} className="px-3 pb-3 pt-[92px]">
+      <div className="clinic-aurora" aria-hidden="true" data-running={ativo && !pausado} />
       <div className="hero-layout rounded-[28px] bg-background text-foreground">
         {/* Fotos */}
-        <div className="hero-photos relative overflow-hidden rounded-[22px]">
+        <div ref={photoRef} className="hero-photos relative overflow-hidden rounded-[22px]">
           {slides.map((tr, i) => {
             const on = i === atual;
             const saindo = i === anterior;
