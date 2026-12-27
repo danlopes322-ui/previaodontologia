@@ -8,6 +8,24 @@ import { BotaoPilula } from "./ui";
 
 const TEMPO = 6500;
 
+const titulo = "Aqui começa a sua transformação";
+const palavras = titulo.split(" ");
+const tituloAnimado = (
+  <h1 aria-label={titulo} className="hero-title leading-[1.08] tracking-[-0.035em] text-foreground">
+    {palavras.map((palavra, indice) => {
+      const inicio = palavras.slice(0, indice).join("").length;
+      return (
+        <span key={palavra} aria-hidden="true" className={indice === palavras.length - 1 ? "text-primary" : undefined}>
+          {indice > 0 && " "}
+          {Array.from(palavra, (letra, posicao) => (
+            <span key={posicao} className="hero-letter" style={{ animationDelay: (inicio + posicao) * 25 + "ms" }}>{letra}</span>
+          ))}
+        </span>
+      );
+    })}
+  </h1>
+);
+
 export function Hero() {
   const [atual, setAtual] = useState(0);
   const [anterior, setAnterior] = useState<number | null>(null);
@@ -130,9 +148,7 @@ export function Hero() {
         {/* Texto */}
         <div className="hero-copy relative z-10 flex min-w-0 flex-col justify-center">
           <p className="hero-kicker text-sm font-medium tracking-wide text-primary">Dentista em Sumaré · Nova Veneza — SP</p>
-          <h1 data-foco style={{ ["--i" as string]: 3 }} className="hero-title leading-[1.08] tracking-[-0.035em] text-foreground">
-            Aqui começa a sua <span className="text-primary">transformação</span>
-          </h1>
+          {tituloAnimado}
           <p data-foco style={{ ["--i" as string]: 4 }} className="hero-description max-w-md text-[17px] leading-relaxed text-muted-foreground">
             Mais de 14 anos de cuidado odontológico em Sumaré, com avaliação individual e atendimento acolhedor.
           </p>
@@ -181,6 +197,13 @@ export function Hero() {
         </div>
       </div>
       <style>{`
+@keyframes odonto-letter-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #inicio .hero-letter { animation: odonto-letter-in .48s ease-in-out backwards; }
+}
 @keyframes crescer { from { width: 0 } to { width: 100% } }
 .hero-layout { --hero-pad: clamp(18px, 3.3vw, 48px); display:flex; flex-direction:column; min-height:calc(100svh - 104px); }
 .hero-copy { order:1; padding:18px var(--hero-pad) 22px; }
