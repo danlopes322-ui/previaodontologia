@@ -277,3 +277,33 @@ article[id^="procedimento-"] { scroll-margin-top: 100px; }
 @keyframes odonto-gallery-prev { from { opacity:.25; transform:translateX(-18px) rotateY(7deg) scale(.98); } to { opacity:1; transform:none; } }
 @keyframes odonto-gallery-open { from { opacity:.4; } to { opacity:1; } }
 @media (prefers-reduced-motion:reduce) { .odonto-nav-highlight { transition:none; } .odonto-magnetic { translate:none; } }
+
+/* Ritmo editorial da página inicial: superfícies leves e intervalos consistentes.
+   Não interfere na altura da capa, na navegação fixa ou nas animações. */
+#conteudo-principal {
+  --odonto-section-space: clamp(28px, 3.5vw, 48px);
+  --odonto-panel-gap: clamp(12px, 1.45vw, 20px);
+  --odonto-panel-inset: clamp(32px, 4.2vw, 56px);
+}
+:root:not(.dark) #conteudo-principal {
+  --odonto-page-surface: oklch(0.984 0.006 240);
+  background-color: var(--odonto-page-surface);
+}
+:root:not(.dark) #conteudo-principal #inicio .hero-layout {
+  background-color: var(--odonto-page-surface);
+}
+#conteudo-principal > :is(#sobre, #profissional, #galeria, #duvidas) {
+  padding-block: var(--odonto-section-space);
+}
+#conteudo-principal > :is(#motivos, #jornada, #agendamento, #contato) {
+  padding-block: var(--odonto-panel-gap);
+}
+#conteudo-principal > :is(#motivos, #jornada, #agendamento) > div {
+  padding-block: var(--odonto-panel-inset);
+}
+#conteudo-principal > #contato {
+  padding-bottom: 12px;
+}
+#conteudo-principal > #contato > div {
+  padding-top: var(--odonto-panel-inset);
+}
