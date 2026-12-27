@@ -4,8 +4,10 @@ import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, X, ShieldCheck, Hea
 import { Etiqueta } from "./ui";
 
 const wa = (msg: string) => "https://wa.me/5519981776328?text=" + encodeURIComponent(msg);
-const perguntas = [
-  ["Como agendar uma avaliação?", "Entre em contato pelo WhatsApp da clínica para consultar horários e combinar seu atendimento."],
+export const perguntas = [
+  ["Como agendar uma avaliação?", "Entre em contato pelo WhatsApp (19) 98177-6328 para consultar horários e combinar seu atendimento."],
+  ["Onde fica a Odonto Amizade em Sumaré?", "Na Av. da Amizade, 3261, salas 2 e 3, Parque da Amizade (Nova Veneza), Sumaré - SP, CEP 13175-375."],
+  ["Quais são os horários de atendimento da clínica?", "De segunda a sexta-feira, das 8h às 11h e das 13h às 18h. Recomendamos agendar pelo WhatsApp."],
   ["Qual tratamento é indicado para mim?", "A indicação depende da avaliação da saúde bucal, das suas necessidades e dos objetivos do tratamento."],
   ["Qual a diferença entre facetas de resina e lentes de porcelana?", "São materiais e técnicas diferentes para alterações estéticas dos dentes. A escolha depende de fatores como estrutura dental, mordida e indicação clínica."],
   ["O implante é indicado para qualquer pessoa?", "É necessário avaliar a saúde geral e bucal, a disponibilidade óssea e outros fatores individuais antes de indicar o procedimento."],
