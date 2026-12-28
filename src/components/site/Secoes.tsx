@@ -19,6 +19,9 @@ export function Sobre() {
           <div className="mt-8 flex flex-wrap items-center gap-5"><a href="https://wa.me/5519981776328" className="inline-flex items-center gap-4 rounded-full bg-primary py-2 pl-5 pr-2 font-medium text-primary-foreground transition-colors hover:bg-acento-forte">Agende sua avaliação<span className="grid size-9 place-items-center rounded-full bg-white text-primary"><ArrowRight className="size-4" /></span></a><a className="inline-flex min-h-11 items-center gap-2 font-medium text-primary underline underline-offset-4" href="https://www.google.com/maps/search/?api=1&amp;query=Odonto+Amizade+Dra+Luciana+Tardelli+Av.+da+Amizade+3261+Sumar%C3%A9+SP" target="_blank" rel="noopener noreferrer">Ver avaliações no Google Maps <ArrowRight size={16} aria-hidden="true" /></a></div>
         </div>
       </div>
+      <div id="avaliacoes" className="mt-10 rounded-3xl border border-border bg-background p-6 md:p-9" style={{scrollMarginTop:120}}>
+        <div className="flex flex-wrap items-center justify-between gap-5"><div><Etiqueta>Avaliações públicas</Etiqueta><h2 className="mt-3 text-3xl leading-tight">Experiências de quem conhece a clínica</h2><p className="mt-3 max-w-xl text-muted-foreground">Confira as opiniões publicadas pelos pacientes diretamente no perfil da clínica no Google Maps.</p></div><a href="https://www.google.com/maps/search/?api=1&amp;query=Odonto+Amizade+Dra+Luciana+Tardelli+Av.+da+Amizade+3261+Sumar%C3%A9+SP" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-3 rounded-full bg-primary px-5 py-3 font-medium text-primary-foreground">Ver avaliações no Google <ArrowRight size={18} aria-hidden="true" /></a></div>
+      </div>
     </section>
   );
 }
