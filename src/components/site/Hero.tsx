@@ -222,6 +222,7 @@ export function Hero() {
           </div>
         </div>
       </div>
+      <div className="clinic-trust mx-auto max-w-[1240px] px-5 py-6"><div className="grid gap-3 rounded-2xl border bg-background p-5 sm:grid-cols-2 lg:grid-cols-4">{["Mais de 14 anos em Sumaré","CRO SP-CD-81905","Nova Veneza / Parque da Amizade","Seg a sex · 8h–11h e 13h–18h"].map(item => <p key={item} className="border-l-2 border-acento-claro pl-3 text-sm font-medium">{item}</p>)}</div><div className="mt-4 grid gap-3 sm:grid-cols-3">{[["Estou com dor","Olá! Estou com dor de dente e gostaria de agendar uma avaliação na Odonto Amizade."],["Quero melhorar meu sorriso","Olá! Quero melhorar meu sorriso e gostaria de agendar uma avaliação com a Dra. Luciana."],["Quero saber sobre implantes","Olá! Quero saber mais sobre implantes dentários e agendar uma avaliação na Odonto Amizade."]].map(([label,message]) => <a key={label} href={"https://wa.me/5519981776328?text="+encodeURIComponent(message)} className="premium-card flex min-h-12 items-center justify-center rounded-xl bg-background p-4 text-center font-medium text-primary">{label} →</a>)}</div></div>
       <style>{`
 @media (prefers-reduced-motion: reduce) { #inicio .hero-slide { transition: none !important; } }
 @supports not ((mask-image: url("")) or (-webkit-mask-image: url(""))) { .hero-wall { display:none; } }
