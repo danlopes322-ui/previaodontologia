@@ -52,14 +52,17 @@ function IconeProcedimento({ id }: { id: string }) {
 const guias: Record<string, string> = {implantes: "/implantes-dentarios", ortodontia: "/ortodontia", clareamento: "/clareamento-dental"};
 
 export function Procedimentos() {
+  const [filtro, setFiltro] = useState("Todos");
+  const grupos: Record<string,string[]> = {"Estética do sorriso":["facetas","lentes","gengivoplastia","clareamento"],"Reabilitação":["implantes","proteses","ortodontia"],"Saúde e alívio":["endodontia","siso","geral"],"Facial":["botox","harmonizacao"]};
   return (
     <section id="motivos" className="px-3 pb-16">
       <div className="rounded-[28px] bg-gelo px-5 py-20 md:px-8">
         <div className="mx-auto max-w-[1240px]">
           <Etiqueta>Nossos procedimentos</Etiqueta>
           <div className="mt-6 grid items-center gap-6 md:grid-cols-2"><div><h2 className="text-[clamp(2.2rem,4.5vw,3.8rem)] leading-tight">Cuidado completo para o seu sorriso</h2><p className="mt-5 text-lg leading-relaxed text-muted-foreground">Da prevenção à reabilitação oral, conheça as possibilidades de tratamento. Cada indicação é definida após avaliação odontológica, considerando saúde, função e estética.</p></div><figure data-foco><img src="/img/consultorio-2-16.jpg" alt="Interior da Clínica Odonto Amizade" width={460} height={345} className="photo-frame mx-auto block aspect-[4/3] w-full max-w-[460px] object-cover object-center" loading="lazy" /><figcaption className="mt-2 text-xs text-muted-foreground">Espaço da clínica.</figcaption></figure></div>
+          <div role="group" aria-label="Filtrar procedimentos" className="mt-8 flex flex-wrap gap-2">{["Todos", ...Object.keys(grupos)].map(g => <button key={g} type="button" aria-pressed={filtro === g} onClick={() => setFiltro(g)} className={`min-h-11 rounded-full border px-4 py-2 text-sm font-medium ${filtro === g ? "bg-primary text-primary-foreground" : "bg-background text-primary"}`}>{g}</button>)}</div>
           <div className="treatment-grid mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {tratamentos.filter(t => t.id !== "avaliacao").map(t => (
+            {tratamentos.filter(t => t.id !== "avaliacao" && (filtro === "Todos" || grupos[filtro]?.includes(t.id))).map(t => (
               <article key={t.id} id={"procedimento-"+t.id} data-foco onPointerMove={tiltCard} onPointerLeave={resetTilt} onPointerCancel={resetTilt} className="premium-card odonto-tilt flex min-w-0 flex-col rounded-3xl bg-background p-7">
                 <div className="flex items-center gap-3">
                   <IconeProcedimento id={t.id} />
@@ -71,7 +74,7 @@ export function Procedimentos() {
                   <p className="pb-3 leading-relaxed text-muted-foreground">{detalhes[t.id]}</p>
                   {guias[t.id] && <a className="mb-4 inline-block text-primary underline underline-offset-4" href={guias[t.id]}>Guia de {t.nome.toLowerCase()} em Sumaré</a>}
                 </details>
-                <a className="mt-6 font-medium text-primary" href="#agendamento" aria-label={"Consultar sobre "+t.nome} onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent("odonto:procedimento", {detail:t.id})); document.getElementById("solicitar-horario")?.focus({preventScroll:true}); document.getElementById("agendamento")?.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); }}>Agendar avaliação <ArrowRight size={17} aria-hidden="true" /></a>
+                <a className="mt-6 font-medium text-primary" href={"https://wa.me/5519981776328?text="+encodeURIComponent("Olá! Gostaria de saber mais sobre "+t.nome+" e agendar uma avaliação na Odonto Amizade.")} aria-label={"Consultar sobre "+t.nome}>Consultar pelo WhatsApp <ArrowRight size={17} aria-hidden="true" /></a>
               </article>
             ))}
           </div>
