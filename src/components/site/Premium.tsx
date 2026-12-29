@@ -86,6 +86,14 @@ export function GaleriaClinica() {
   const currentGroup = groups.find(group => group.photos.some(photo => photo.src === active));
   const activeIndex = currentGroup?.photos.findIndex(photo => photo.src === active) ?? -1;
   const activePhoto = currentGroup?.photos[activeIndex];
+  useEffect(() => {
+    if (!active) return;
+    const frame = requestAnimationFrame(() => {
+      const thumb = dialogRef.current?.querySelector<HTMLElement>(".album-strip [aria-current]");
+      if (thumb) thumb.scrollIntoView({ block: "nearest", inline: "center" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [active]);
   const openPhoto = (photo: GalleryPhoto, opener: HTMLButtonElement) => {
     openerRef.current = opener;
     setDirection(0);
@@ -95,7 +103,7 @@ export function GaleriaClinica() {
     if (!currentGroup || activeIndex < 0) return;
     const length = currentGroup.photos.length;
     if (length < 2) return;
-    setDirection(direction);
+    setDirection(Math.sign(direction));
     setActive(currentGroup.photos[(activeIndex + direction + length) % length]!.src);
   };
   const markFailed = (src: string) => {
@@ -116,23 +124,24 @@ export function GaleriaClinica() {
       </div>
       <div className="mt-7 grid gap-4 lg:grid-cols-2 lg:gap-6">
         {groups.map(group => {
-          const preview = [...group.photos.filter(photo => photo.framing === "landscape"), ...group.photos.filter(photo => photo.framing !== "landscape")].slice(0, 2);
+          const preview = [group.photos[0], group.photos.find(p => p.framing === "portrait"), group.photos[1]]
+            .filter((p, i, list): p is GalleryPhoto => !!p && list.indexOf(p) === i);
           return (
-            <article key={group.id} data-foco className="min-w-0 rounded-[24px] border border-border bg-gelo/50 p-4 sm:p-5">
-              <div className="grid grid-cols-2 gap-2 sm:gap-3">
+            <article key={group.id} data-foco className="min-w-0 rounded-[24px] border border-border bg-gelo/50 p-2 sm:p-3">
+              <div className="album-mosaic">
                 {preview.map(photo => (
-                  <button key={photo.src} type="button" aria-haspopup="dialog" aria-label={"Ampliar " + photo.label} onClick={event => openPhoto(photo, event.currentTarget)} className="group relative block aspect-[3/2] min-w-0 overflow-hidden rounded-xl border border-border bg-background shadow-sm sm:rounded-2xl">
+                  <button key={photo.src} type="button" aria-haspopup="dialog" aria-label={"Ampliar " + photo.label} onClick={event => openPhoto(photo, event.currentTarget)} className="group relative block min-h-0 min-w-0 overflow-hidden rounded-xl border border-border bg-background shadow-sm sm:rounded-2xl">
                     <img src={photo.src} alt={photo.label} loading="lazy" decoding="async" fetchPriority="low" width={photo.framing === "portrait" ? 733 : photo.framing === "landscape" ? 1100 : undefined} height={photo.framing === "portrait" ? 1100 : photo.framing === "landscape" ? 734 : undefined} onError={() => markFailed(photo.src)} className="block h-full w-full object-cover object-center motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105" />
                   </button>
                 ))}
               </div>
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+              <div className="album-info flex items-center justify-between gap-2">
                 <div className="min-w-0">
                   <h3 className="text-lg font-medium leading-tight text-primary sm:text-xl">{group.title}</h3>
                   <p className="mt-1 text-sm text-muted-foreground">{group.photos.length} {group.photos.length === 1 ? "foto" : "fotos"}</p>
                 </div>
-                <button type="button" aria-haspopup="dialog" onClick={event => openPhoto(group.photos[0]!, event.currentTarget)} className="inline-flex shrink-0 items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-acento-forte">
-                  Ver fotos <ArrowRight size={16} aria-hidden="true" />
+                <button type="button" aria-haspopup="dialog" aria-label={"Ver fotos de " + group.title} onClick={event => openPhoto(group.photos[0]!, event.currentTarget)} className="inline-flex shrink-0 items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-acento-forte">
+                  <span className="hidden sm:inline">Ver fotos</span> <ArrowRight size={16} aria-hidden="true" />
                 </button>
               </div>
             </article>
@@ -152,6 +161,15 @@ export function GaleriaClinica() {
             <button type="button" aria-label="Foto anterior" disabled={currentGroup.photos.length < 2} className="grid size-11 shrink-0 place-items-center rounded-full bg-white/15 transition-colors hover:bg-white/25 disabled:opacity-40" onClick={() => navigate(-1)}><ChevronLeft size={23} aria-hidden="true" /></button>
             <p className="min-w-0 text-center text-sm leading-relaxed text-white/85">{activePhoto.label}</p>
             <button type="button" aria-label="Próxima foto" disabled={currentGroup.photos.length < 2} className="grid size-11 shrink-0 place-items-center rounded-full bg-white/15 transition-colors hover:bg-white/25 disabled:opacity-40" onClick={() => navigate(1)}><ChevronRight size={23} aria-hidden="true" /></button>
+          </div>
+          <div className="album-strip" role="group" aria-label="Miniaturas do álbum">
+            {currentGroup.photos.map((photo, index) => (
+              <button type="button" key={photo.src} aria-label={`Foto ${index+1} — ${photo.label}`}
+                aria-current={index === activeIndex ? "true" : undefined}
+                onClick={() => navigate(index - activeIndex)}>
+                <img src={photo.src} alt="" loading="lazy" decoding="async" />
+              </button>
+            ))}
           </div>
         </dialog>
       )}
