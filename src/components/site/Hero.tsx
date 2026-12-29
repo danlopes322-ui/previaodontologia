@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 const slides = [
-  { id: "apresentacao", nome: "Dra. Luciana", img: "/img/luciana-capa-premium-01.webp", frase: "Cuidado, saúde e autoestima.", alt: "Dra. Luciana Tardelli no consultório Odonto Amizade em Sumaré" },
-  { id: "planejamento", nome: "Planejamento", img: "/img/luciana-capa-premium-02.webp", frase: "Cada sorriso merece atenção individual.", alt: "Dra. Luciana Tardelli sorrindo de jaleco branco" },
+  { id: "apresentacao", nome: "Dra. Luciana", img: "/img/luciana-sorriso-capa.webp", frase: "Cuidado, saúde e autoestima.", alt: "Dra. Luciana Tardelli sorrindo de jaleco branco na Odonto Amizade" },
   { id: "acolhimento", nome: "Acolhimento", img: "/img/luciana-capa-premium-03.webp", frase: "Sua saúde bucal é nossa prioridade.", alt: "Dra. Luciana Tardelli com espelho odontológico" },
 ];
 import { BotaoPilula } from "./ui";
@@ -11,8 +10,6 @@ const TEMPO = 6500;
 // Wall-only overlays in the original portraits' 2:3 coordinate system.
 // Match the photo's cover crop and focal point at every viewport size.
 const wallContours = [
-  // Clinic: protect the portrait, lamp, screen, chair and instruments.
-  "M0 265 L25 265 Q17 255 25 239 Q26 205 47 190 L53 185 Q48 166 60 153 L54 128 Q50 76 85 61 L87 53 Q94 22 122 26 L360 55 V0 H0 Z M113 55 L323 76 L356 82 V330 L326 340 Q337 238 291 235 L291 269 L278 275 L278 286 Q205 283 254 334 L262 343 L244 351 L244 374 L211 373 L180 345 L177 326 Q246 332 221 279 L217 274 Q211 252 197 248 L186 229 L201 224 L214 235 L218 243 L225 275 L235 275 L235 207 L263 208 L270 238 L278 231 L271 207 L327 208 L329 129 L216 126 L216 204 L211 213 L202 224 L179 225 Q156 182 124 186 L130 177 Q150 154 141 114 Q138 72 113 55 Z",
   // Smiling portrait.
   "M0 0 H360 V540 H279 L274 472 Q309 425 310 335 L298 265 Q294 211 231 196 L223 173 L237 143 Q238 70 188 54 Q157 51 145 85 L138 116 L131 149 L149 191 Q91 200 90 261 L78 327 L80 378 L67 432 L78 500 L69 540 H0 Z",
   // Portrait with mirror: keep the hand, handle and mirror clear.
@@ -134,7 +131,7 @@ export function Hero() {
           {slides.map((tr, i) => {
             const on = i === atual;
             const saindo = i === anterior;
-            const position = i === 0 ? "left 18%" : i === 2 ? "right 18%" : "center 18%";
+            const position = i === 0 ? "center 9%" : "right 18%";
             return (
               <div key={tr.id} className="hero-slide absolute inset-0" style={{
                   opacity: on || saindo ? 1 : 0,
@@ -149,8 +146,8 @@ export function Hero() {
                   src={tr.img}
                   alt={on ? tr.alt : ""}
                   aria-hidden={!on}
-                  width={900}
-                  height={1350}
+                  width={i === 0 ? 1365 : 900}
+                  height={i === 0 ? 2048 : 1350}
                   loading={i === 0 ? "eager" : "lazy"}
                   className="absolute inset-0 h-full w-full object-cover"
                   decoding="async"
@@ -159,7 +156,7 @@ export function Hero() {
                 />
                 <span aria-hidden="true" className="hero-wall absolute inset-0 pointer-events-none" style={{
                   backgroundColor: wallMasks[i] ? "#eff9ff" : "transparent",
-                  opacity: [0.52, 0.62, 0.68][i],
+                  opacity: [0.62, 0.68][i],
                   maskImage: wallMasks[i],
                   WebkitMaskImage: wallMasks[i],
                   maskSize: "cover", WebkitMaskSize: "cover",
@@ -226,6 +223,10 @@ export function Hero() {
       <style>{`
 @media (prefers-reduced-motion: reduce) { #inicio .hero-slide { transition: none !important; } }
 @supports not ((mask-image: url("")) or (-webkit-mask-image: url(""))) { .hero-wall { display:none; } }
+@media (prefers-reduced-motion: no-preference) {
+  #inicio .hero-slide:first-child:has(img[aria-hidden="false"]) { animation: sorriso-zoom 6.5s ease-out both; }
+}
+@keyframes sorriso-zoom { from { scale: 1; } to { scale: 1.018; } }
 @keyframes odonto-letter-in {
   from { opacity: 0; }
   to { opacity: 1; }
