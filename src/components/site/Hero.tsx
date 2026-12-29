@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 const slides = [
   { id: "apresentacao", nome: "Dra. Luciana", img: "/img/luciana-sorriso-capa.webp", frase: "Cuidado, saúde e autoestima.", alt: "Dra. Luciana Tardelli sorrindo de jaleco branco na Odonto Amizade" },
+  { id: "planejamento", nome: "Planejamento", img: "/img/luciana-nova-capa-03.webp", frase: "Cada sorriso merece atenção individual.", alt: "Dra. Luciana de jaleco branco ao lado da cadeira odontológica" },
   { id: "acolhimento", nome: "Acolhimento", img: "/img/luciana-capa-premium-03.webp", frase: "Sua saúde bucal é nossa prioridade.", alt: "Dra. Luciana Tardelli com espelho odontológico" },
 ];
 import { BotaoPilula } from "./ui";
@@ -12,6 +13,7 @@ const TEMPO = 6500;
 const wallContours = [
   // Smiling portrait.
   "M0 0 H360 V540 H279 L274 472 Q309 425 310 335 L298 265 Q294 211 231 196 L223 173 L237 143 Q238 70 188 54 Q157 51 145 85 L138 116 L131 149 L149 191 Q91 200 90 261 L78 327 L80 378 L67 432 L78 500 L69 540 H0 Z",
+  "",
   // Portrait with mirror: keep the hand, handle and mirror clear.
   "M0 0 H360 V490 L325 512 L263 485 L226 504 L239 414 Q263 394 248 367 L216 246 L240 232 L276 220 L312 179 L311 163 L337 131 Q351 132 349 117 Q337 106 330 122 L329 127 L305 156 Q273 139 252 179 L178 189 L189 143 Q183 69 151 72 Q109 73 106 140 L96 177 Q81 188 91 237 L106 304 L90 500 L92 524 H0 Z",
 ];
@@ -131,7 +133,7 @@ export function Hero() {
           {slides.map((tr, i) => {
             const on = i === atual;
             const saindo = i === anterior;
-            const position = i === 0 ? "center 9%" : "right 18%";
+            const position = i === 0 ? "center 9%" : i === 1 ? "center 5%" : "right 18%";
             return (
               <div key={tr.id} className="hero-slide absolute inset-0" style={{
                   opacity: on || saindo ? 1 : 0,
@@ -146,8 +148,8 @@ export function Hero() {
                   src={tr.img}
                   alt={on ? tr.alt : ""}
                   aria-hidden={!on}
-                  width={i === 0 ? 1365 : 900}
-                  height={i === 0 ? 2048 : 1350}
+                  width={i === 0 ? 1365 : i === 1 ? 720 : 900}
+                  height={i === 0 ? 2048 : i === 1 ? 1080 : 1350}
                   loading={i === 0 ? "eager" : "lazy"}
                   className="absolute inset-0 h-full w-full object-cover"
                   decoding="async"
@@ -156,7 +158,7 @@ export function Hero() {
                 />
                 <span aria-hidden="true" className="hero-wall absolute inset-0 pointer-events-none" style={{
                   backgroundColor: wallMasks[i] ? "#eff9ff" : "transparent",
-                  opacity: [0.62, 0.68][i],
+                  opacity: [0.62, 0, 0.68][i],
                   maskImage: wallMasks[i],
                   WebkitMaskImage: wallMasks[i],
                   maskSize: "cover", WebkitMaskSize: "cover",

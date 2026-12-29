@@ -460,7 +460,7 @@ article[id^="procedimento-"] { scroll-margin-top: 100px; }
   #inicio .hero-description { line-height:1.5; font-size:1rem; margin-top:12px; }
   #inicio .hero-cta { margin-top:16px; }
   #inicio .hero-photos { height:clamp(280px, min(46svh,107vw),440px); }
-  #inicio .hero-controls > div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; }
+  #inicio .hero-controls > div { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; }
   #inicio .hero-controls button { font-size:clamp(.74rem,3.25vw,.875rem); padding-inline:2px; }
   #inicio .hero-footer { padding-top:2px; padding-bottom:4px; }
   #inicio .hero-footer > div:last-child { margin-top:4px; }
