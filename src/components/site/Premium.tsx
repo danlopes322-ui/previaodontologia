@@ -62,6 +62,8 @@ export function GaleriaClinica() {
     {src:"/img/estrutura-clinica-03.webp",label:"Cadeira odontológica e bancada do consultório",group:"estrutura",framing:"landscape"},
     {src:"/img/estrutura-clinica-01.webp",label:"Detalhe da cadeira e do refletor odontológico",group:"estrutura",framing:"portrait"},
     {src:"/img/estrutura-clinica-02.webp",label:"Cadeira odontológica, refletor e área de apoio",group:"estrutura",framing:"portrait"},
+    {src:"/img/estrutura-clinica-05.webp",label:"Modelo dentário e instrumentos na bancada de apoio",group:"estrutura",framing:"landscape"},
+    {src:"/img/estrutura-clinica-06.webp",label:"Vista lateral do refletor e da cadeira odontológica",group:"estrutura",framing:"portrait"},
   ];
   const clinicalCare: GalleryPhoto[] = [
     {src:"/img/atendimento-clinica-01.webp",label:"Detalhe do ambiente durante atendimento",group:"atendimento",framing:"landscape"},
