@@ -59,16 +59,71 @@ const guias: Record<string, string> = {implantes: "/implantes-dentarios", ortodo
 
 export function Procedimentos() {
   const [filtro, setFiltro] = useState("Todos");
-  const grupos: Record<string,string[]> = {"Estética do sorriso":["facetas","lentes","gengivoplastia","clareamento"],"Reabilitação":["implantes","proteses","ortodontia"],"Saúde e alívio":["endodontia","siso","geral"],"Facial":["botox","harmonizacao"]};
+  const grupos: Record<string, string[]> = {
+    "Estética do sorriso": ["facetas", "lentes", "gengivoplastia", "clareamento"],
+    "Reabilitação": ["implantes", "proteses", "ortodontia"],
+    "Saúde e alívio": ["endodontia", "siso", "geral"],
+    "Facial": ["botox", "harmonizacao"],
+  };
+  const procedimentos = tratamentos.filter(t => t.id !== "avaliacao");
+  const visiveis = procedimentos.filter(t => filtro === "Todos" || grupos[filtro]?.includes(t.id));
+
+  // Restore filtered cards when a visitor follows a direct treatment anchor.
+  useEffect(() => {
+    let frame = 0;
+    const revelar = (hash: string) => {
+      if (!hash.startsWith("#procedimento-") || document.getElementById(hash.slice(1))) return;
+      setFiltro("Todos");
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        frame = requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView({ block: "start" }));
+      });
+    };
+    const onHash = () => revelar(window.location.hash);
+    const onClick = (event: MouseEvent) => {
+      const link = event.target instanceof Element ? event.target.closest("a[href^='#procedimento-']") : null;
+      if (link) revelar(link.getAttribute("href") || "");
+    };
+    window.addEventListener("hashchange", onHash);
+    document.addEventListener("click", onClick);
+    return () => {
+      window.removeEventListener("hashchange", onHash);
+      document.removeEventListener("click", onClick);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
   return (
-    <section id="motivos" className="px-3 pb-16">
-      <div className="rounded-[28px] bg-gelo px-5 py-20 md:px-8">
+    <section id="motivos" className="px-3 pb-16" aria-labelledby="procedimentos-titulo">
+      <div className="procedimentos-panel rounded-[28px] bg-gelo px-5 py-20 md:px-8">
         <div className="mx-auto max-w-[1240px]">
-          <Etiqueta>Nossos procedimentos</Etiqueta>
-          <div className="mt-6 grid items-center gap-6 md:grid-cols-2"><div><h2 className="text-[clamp(2.2rem,4.5vw,3.8rem)] leading-tight">Cuidado completo para o seu sorriso</h2><p className="mt-5 text-lg leading-relaxed text-muted-foreground">Da prevenção à reabilitação oral, conheça as possibilidades de tratamento. Cada indicação é definida após avaliação odontológica, considerando saúde, função e estética.</p></div><figure data-foco><img src="/img/consultorio-2-16.jpg" alt="Interior da Clínica Odonto Amizade" width={460} height={345} className="photo-frame mx-auto block aspect-[4/3] w-full max-w-[460px] object-cover object-center" loading="lazy" /><figcaption className="mt-2 text-xs text-muted-foreground">Espaço da clínica.</figcaption></figure></div>
-          <div role="group" aria-label="Filtrar procedimentos" className="mt-8 flex flex-wrap gap-2">{["Todos", ...Object.keys(grupos)].map(g => <button key={g} type="button" aria-pressed={filtro === g} onClick={() => setFiltro(g)} className={`min-h-11 rounded-full border px-4 py-2 text-sm font-medium ${filtro === g ? "bg-primary text-primary-foreground" : "bg-background text-primary"}`}>{g}</button>)}</div>
-          <div className="treatment-grid mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {tratamentos.filter(t => t.id !== "avaliacao" && (filtro === "Todos" || grupos[filtro]?.includes(t.id))).map(t => (
+          <div className="procedimentos-intro">
+            <div data-foco className="procedimentos-copy min-w-0">
+              <Etiqueta>Nossos procedimentos</Etiqueta>
+              <h2 id="procedimentos-titulo" className="mt-5 text-[clamp(2rem,4.5vw,3.8rem)] leading-tight">Cuidado completo para <span className="text-primary">o seu sorriso</span></h2>
+              <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">Da prevenção à reabilitação oral, conheça as possibilidades de tratamento. Cada indicação é definida após avaliação odontológica, considerando saúde, função e estética.</p>
+            </div>
+            <figure data-foco className="procedimentos-portrait">
+              <img src="/img/luciana-procedimentos-premium.webp" alt="Dra. Luciana Tardelli sorrindo, com touca odontológica e um espelho clínico em primeiro plano" width={1365} height={2048} className="procedimentos-photo" loading="lazy" decoding="async" />
+              <figcaption className="procedimentos-caption">
+                <span className="font-medium text-foreground">Dra. Luciana Tardelli</span>
+                <span className="text-sm text-muted-foreground">Cuidado em cada detalhe.</span>
+              </figcaption>
+            </figure>
+          </div>
+          <div className="procedimentos-filtros">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <p className="font-medium text-foreground">Encontre o tratamento por objetivo</p>
+              <p role="status" className="text-sm text-muted-foreground">{visiveis.length} de {procedimentos.length} procedimentos</p>
+            </div>
+            <div role="group" aria-label="Filtrar procedimentos" className="procedimentos-filter-list">
+              {["Todos", ...Object.keys(grupos)].map(g => (
+                <button key={g} type="button" aria-pressed={filtro === g} aria-controls="procedimentos-lista" onClick={() => setFiltro(g)} className="procedimentos-filter">{g}</button>
+              ))}
+            </div>
+          </div>
+          <div id="procedimentos-lista" className="treatment-grid grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {visiveis.map(t => (
               <article key={t.id} id={"procedimento-"+t.id} data-foco onPointerMove={tiltCard} onPointerLeave={resetTilt} onPointerCancel={resetTilt} className="premium-card odonto-tilt flex min-w-0 flex-col rounded-3xl bg-background p-7">
                 <div className="flex items-center gap-3">
                   <IconeProcedimento id={t.id} />
@@ -84,7 +139,6 @@ export function Procedimentos() {
               </article>
             ))}
           </div>
-
         </div>
       </div>
     </section>
