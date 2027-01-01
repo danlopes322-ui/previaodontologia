@@ -439,11 +439,14 @@ export function BarraFixa() {
     return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); };
   }, []);
   const activeSection = sec === "jornada" ? "motivos" : sec;
+  const [hovered, setHovered] = useState("");
+  const [focused, setFocused] = useState("");
+  const highlighted = hovered || focused || activeSection;
   useEffect(() => {
     const nav = navRef.current;
     if (!nav) return;
     const update = () => {
-      const link = nav.querySelector<HTMLElement>('[data-nav-current="true"]');
+      const link = nav.querySelector<HTMLElement>('[data-nav-highlight="true"]');
       if (link && link.offsetWidth > 0) {
         nav.style.setProperty("--odonto-nav-x", link.offsetLeft + "px");
         nav.style.setProperty("--odonto-nav-y", link.offsetTop + "px");
@@ -459,14 +462,26 @@ export function BarraFixa() {
     observer?.observe(nav);
     window.addEventListener("resize", update);
     return () => { observer?.disconnect(); window.removeEventListener("resize", update); };
-  }, [activeSection]);
+  }, [highlighted]);
   const links = [["Sobre", "sobre"], ["Dra. Luciana", "profissional"], ["Procedimentos", "motivos"], ["Galeria", "galeria"], ["Dúvidas", "duvidas"]];
   return (
-    <nav ref={navRef} aria-label="Navegação da clínica" className="odonto-glass-nav fixed left-1/2 top-4 z-50 flex -translate-x-1/2 max-w-[calc(100vw-24px)] w-max items-center gap-1 rounded-full bg-background p-1.5 pl-4 shadow-lg ring-1 ring-border">
+    <nav ref={navRef} aria-label="Navegação da clínica" className="odonto-glass-nav fixed left-1/2 top-4 z-50 flex -translate-x-1/2 max-w-[calc(100vw-24px)] w-max items-center gap-1 rounded-full p-1.5 pl-4">
       <span aria-hidden="true" className="odonto-nav-highlight" />
       <a href="#inicio" onClick={()=>setMenuAberto(false)} className="mr-1 flex h-14 w-[92px] shrink-0 sm:w-[116px] items-center justify-center overflow-hidden md:w-[132px]"><img src="/img/logo-odonto-amizade.png" alt="Odonto Amizade" className="h-auto w-full max-w-none shrink-0" /></a>
       {links.map(([l, id]) => (
-        <a key={id} href={`#${id}`} aria-current={activeSection===id?"location":undefined} data-nav-current={activeSection===id} className={`relative z-10 hidden shrink-0 whitespace-nowrap rounded-full px-3 py-2 text-sm transition-colors lg:block ${activeSection === id ? "text-foreground" : "text-muted-foreground hover:text-foreground"}`}>{l}</a>
+        <a
+          key={id}
+          href={`#${id}`}
+          aria-current={activeSection === id ? "location" : undefined}
+          data-nav-highlight={highlighted === id}
+          onPointerEnter={(event) => { if (event.pointerType !== "touch") setHovered(id); }}
+          onPointerLeave={() => setHovered("")}
+          onFocus={(event) => { if (event.currentTarget.matches(":focus-visible")) setFocused(id); }}
+          onBlur={() => setFocused("")}
+          className="relative z-10 hidden shrink-0 whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium text-foreground transition-colors lg:block"
+        >
+          {l}
+        </a>
       ))}
       <button type="button" className="rounded-full px-2 py-2 text-sm font-medium text-primary lg:hidden" aria-expanded={menuAberto} aria-controls="menu-secoes" onClick={()=>setMenuAberto(v=>!v)}>Menu</button>
       {menuAberto && <div id="menu-secoes" className="absolute inset-x-0 top-[calc(100%+8px)] grid gap-1 rounded-2xl border border-border bg-background p-3 shadow-lg lg:hidden">{links.map(([l,id])=><a key={id} href={"#"+id} onClick={()=>setMenuAberto(false)} className="rounded-xl px-3 py-2 text-sm text-primary hover:bg-gelo">{l}</a>)}<a href="#contato" onClick={()=>setMenuAberto(false)} className="rounded-xl px-3 py-2 text-sm text-primary hover:bg-gelo">Contato</a></div>}

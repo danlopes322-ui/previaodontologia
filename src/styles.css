@@ -1,4 +1,4 @@
-﻿/*
+/*
  * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
  * - Keep every @import in this top block, above @theme and the rest of the file. Install an
  *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
@@ -254,11 +254,33 @@ article[id^="procedimento-"] { scroll-margin-top: 100px; }
 .dark #inicio .hero-brand { mix-blend-mode: normal; }
 
 /* Subtle reference-inspired interactions, scoped to the approved clinic design. */
-.odonto-glass-nav { background-color: var(--background); box-shadow: 0 8px 26px oklch(0.28 0.06 250 / 13%), inset 0 1px 0 rgb(255 255 255 / 85%); }
-@supports ((backdrop-filter: blur(18px)) or (-webkit-backdrop-filter: blur(18px))) {
-  .odonto-glass-nav { background-color: color-mix(in srgb, var(--background) 92%, transparent); backdrop-filter: blur(18px) saturate(120%); -webkit-backdrop-filter: blur(18px) saturate(120%); }
+.odonto-glass-nav {
+  background-color: var(--background);
+  background-image: linear-gradient(155deg, oklch(1 0 0 / 14%), transparent 56%, color-mix(in oklab, var(--primary) 6%, transparent));
+  box-shadow: 0 8px 28px oklch(0.28 0.06 250 / 14%), 0 0 0 1px var(--border), inset 0 1px 1px oklch(1 0 0 / 55%);
 }
-.odonto-nav-highlight { display: none; pointer-events: none; position: absolute; left: 0; top: 0; width: var(--odonto-nav-w, 0px); height: var(--odonto-nav-h, 0px); transform: translate(var(--odonto-nav-x, 0px), var(--odonto-nav-y, 0px)); opacity: var(--odonto-nav-opacity, 0); border-radius: 999px; background: var(--gelo); box-shadow: inset 0 1px 0 rgb(255 255 255 / 70%); transition: transform .3s var(--macio), width .3s var(--macio), height .3s var(--macio), opacity .18s ease; }
+@supports ((backdrop-filter: blur(20px)) or (-webkit-backdrop-filter: blur(20px))) {
+  .odonto-glass-nav {
+    background-color: color-mix(in oklab, var(--background) 78%, transparent);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    backdrop-filter: blur(20px) saturate(150%);
+  }
+}
+.odonto-nav-highlight {
+  display: none;
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--odonto-nav-w, 0px);
+  height: var(--odonto-nav-h, 0px);
+  transform: translate(var(--odonto-nav-x, 0px), var(--odonto-nav-y, 0px));
+  opacity: var(--odonto-nav-opacity, 0);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--primary) 14%, var(--background));
+  box-shadow: inset 0 1px 1px oklch(1 0 0 / 55%), 0 2px 6px oklch(0.28 0.06 250 / 9%);
+  transition: transform .38s var(--macio), width .38s var(--macio), height .38s var(--macio), opacity .18s ease;
+}
 @media(min-width:1024px) { .odonto-nav-highlight { display: block; } }
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
   .odonto-tilt.em-foco:hover:not(:focus-within) { transform: perspective(1000px) rotateX(var(--odonto-rx, 0deg)) rotateY(var(--odonto-ry, 0deg)); transition: transform .16s ease-out, box-shadow .35s ease, border-color .35s ease, translate .35s var(--macio); }
@@ -310,13 +332,15 @@ article[id^="procedimento-"] { scroll-margin-top: 100px; }
 }
 
 /* Acabamento editorial: contraste discreto, consistência de cards e alvos de toque. */
-#conteudo-principal .odonto-glass-nav {
-  box-shadow: 0 4px 18px oklch(0.28 0.06 250 / 9%), inset 0 1px 0 oklch(1 0 0 / 72%);
-}
-@supports ((backdrop-filter: blur(18px)) or (-webkit-backdrop-filter: blur(18px))) {
-  :root:not(.dark) #conteudo-principal .odonto-glass-nav {
-    background-color: color-mix(in oklab, var(--background) 89%, transparent);
+@media (prefers-reduced-motion: no-preference) {
+  #menu-secoes {
+    transform-origin: top center;
+    animation: odonto-menu-open .25s var(--macio) both;
   }
+}
+@keyframes odonto-menu-open {
+  from { opacity: 0; transform: translateY(-6px) scale(.98); }
+  to { opacity: 1; transform: none; }
 }
 #conteudo-principal .odonto-glass-nav > :is(button, a:not([href="#inicio"])) {
   min-height: 44px;
