@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Hero } from "@/components/site/Hero";
-import { BarraFixa, Contato, Sobre, Procedimentos } from "@/components/site/Secoes";
+import { Avaliacoes, BarraFixa, Contato, Sobre, Procedimentos } from "@/components/site/Secoes";
 import { Profissional, Jornada, Duvidas, WhatsAppFixo, GaleriaClinica, Agendamento, perguntas } from "@/components/site/Premium";
 import { useFocoGlobal } from "@/components/site/motion";
 
@@ -149,6 +149,7 @@ function Index() {
       <Procedimentos />
       <Jornada />
       <GaleriaClinica />
+      <Avaliacoes />
       <Duvidas />
       <Agendamento />
       <Contato />

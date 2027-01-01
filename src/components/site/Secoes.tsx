@@ -19,8 +19,15 @@ export function Sobre() {
           <div className="mt-8 flex flex-wrap items-center gap-5"><a href="https://wa.me/5519981776328" className="inline-flex items-center gap-4 rounded-full bg-primary py-2 pl-5 pr-2 font-medium text-primary-foreground transition-colors hover:bg-acento-forte">Agende sua avaliação<span className="grid size-9 place-items-center rounded-full bg-white text-primary"><ArrowRight className="size-4" /></span></a><a className="inline-flex min-h-11 items-center gap-2 font-medium text-primary underline underline-offset-4" href="https://www.google.com/maps/search/?api=1&amp;query=Odonto+Amizade+Dra+Luciana+Tardelli+Av.+da+Amizade+3261+Sumar%C3%A9+SP" target="_blank" rel="noopener noreferrer">Ver avaliações no Google Maps <ArrowRight size={16} aria-hidden="true" /></a></div>
         </div>
       </div>
-      <div id="avaliacoes" className="mt-10 rounded-3xl border border-border bg-background p-6 md:p-9" style={{scrollMarginTop:120}}>
-        <div className="flex flex-wrap items-center justify-between gap-5"><div><Etiqueta>Avaliações públicas</Etiqueta><div className="mt-4 flex flex-wrap items-center gap-3" aria-label="Nota 5 de 5, 47 avaliações no Google"><span className="text-4xl font-medium text-primary">5,0</span><span className="text-xl tracking-wide text-[#946900]" aria-hidden="true">★★★★★</span><span className="text-sm font-medium text-muted-foreground">47 avaliações no Google</span></div><p className="mt-1 text-xs text-muted-foreground">Dados consultados em 28/12/2026.</p><h2 className="mt-3 text-3xl leading-tight">Experiências de quem conhece a clínica</h2><p className="mt-3 max-w-xl text-muted-foreground">Confira as opiniões publicadas pelos pacientes diretamente no perfil da clínica no Google Maps.</p></div><a href="https://www.google.com/maps/search/?api=1&amp;query=Odonto+Amizade+Dra+Luciana+Tardelli+Av.+da+Amizade+3261+Sumar%C3%A9+SP" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-3 rounded-full bg-primary px-5 py-3 font-medium text-primary-foreground">Ver avaliações no Google <ArrowRight size={18} aria-hidden="true" /></a></div>
+    </section>
+  );
+}
+
+export function Avaliacoes() {
+  return (
+    <section id="avaliacoes" aria-labelledby="titulo-avaliacoes" className="mx-auto max-w-[1240px] px-5 py-10 md:px-8 md:py-14" style={{scrollMarginTop:120}}>
+      <div className="rounded-3xl border border-border bg-background p-4 md:p-7">
+        <div className="flex flex-wrap items-center justify-between gap-5"><div><Etiqueta>Avaliações públicas</Etiqueta><div className="mt-4 flex flex-wrap items-center gap-3" aria-label="Nota 5 de 5, 47 avaliações no Google"><span className="text-4xl font-medium text-primary">5,0</span><span className="text-xl tracking-wide text-[#946900]" aria-hidden="true">★★★★★</span><span className="text-sm font-medium text-muted-foreground">47 avaliações no Google</span></div><p className="mt-1 text-xs text-muted-foreground">Dados consultados em 28/12/2026.</p><h2 id="titulo-avaliacoes" className="mt-3 text-3xl leading-tight">Experiências de quem conhece a clínica</h2><p className="mt-3 max-w-xl text-muted-foreground">Confira as opiniões publicadas pelos pacientes diretamente no perfil da clínica no Google Maps.</p></div><a href="https://www.google.com/maps/search/?api=1&amp;query=Odonto+Amizade+Dra+Luciana+Tardelli+Av.+da+Amizade+3261+Sumar%C3%A9+SP" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-3 rounded-full bg-primary px-5 py-3 font-medium text-primary-foreground">Ver avaliações no Google <ArrowRight size={18} aria-hidden="true" /></a></div>
         <div className="mt-7 grid grid-flow-col auto-cols-[88%] gap-4 overflow-x-auto snap-x snap-mandatory pb-4 sm:grid-flow-row sm:auto-cols-auto sm:grid-cols-2 lg:grid-cols-4" aria-label="Depoimentos selecionados do Google" tabIndex={0}>
           {[["Davi Faustino","Excelente, atendimento de qualidade, local limpo e arrumado, Profissional de excelente nível."],["Priscila Silva","Super recomendo. O atendimento é maravilhoso,um lugar aconchegante. Uma excelente profissional."],["Shirley Diaz","Otma experiência, profissional incrível de alta qualidade e responsabilidade..super indico ."],["Geovana Matos","Atendimento diferenciado, profissional experiente e a muito atenciosa. Ambiente organizado e pontualidade no atendimento.."]].map(([nome, relato]) => <article key={nome} className="premium-card flex min-w-0 snap-start flex-col rounded-2xl bg-gelo p-5"><span className="text-lg tracking-wide text-[#946900]" aria-label="5 de 5 estrelas">★★★★★</span><blockquote className="mt-3 flex-1 text-sm leading-relaxed text-foreground">“{relato}”</blockquote><div className="mt-5 flex items-center gap-3 border-t border-border pt-4"><span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">{nome.charAt(0)}</span><div className="min-w-0"><p className="break-words text-sm font-medium">{nome}</p><p className="text-xs text-muted-foreground">Avaliação no Google</p></div></div></article>)}
         </div><p className="mt-2 text-xs text-muted-foreground">Seleção de avaliações públicas reproduzidas com autorização. Experiências individuais não garantem resultados semelhantes.</p>
@@ -365,14 +372,14 @@ export function Conteudo() {
 }
 
 export function Contato() {
-  const col = "inline-block leading-relaxed transition-colors hover:underline underline-offset-4";
+  const col = "inline-flex min-h-11 items-center leading-relaxed transition-colors lg:min-h-8 hover:underline underline-offset-4";
   return (
     <section id="contato" className="px-3 pb-3">
       <div className="rounded-[28px] bg-gelo px-5 pt-20 md:px-12 md:pt-28">
         <h2 className="mx-auto mb-6 max-w-[1180px] text-3xl text-primary">Onde fica a Odonto Amizade</h2>
         <div data-foco className="mx-auto grid max-w-[1180px] gap-6 rounded-3xl bg-background p-6 md:grid-cols-2 md:p-8"><div><h3 className="text-2xl font-medium text-primary">Venha nos visitar</h3><p className="mt-3 leading-relaxed text-muted-foreground">Av. da Amizade, 3261 — salas 2 e 3<br/>Parque da Amizade (Nova Veneza), Sumaré — SP<br/>CEP 13175-375</p><a href="https://www.google.com/maps/search/?api=1&query=Odonto%20Amizade%20Av.%20da%20Amizade%203261%20Sumar%C3%A9%20SP" target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-primary-foreground transition-colors hover:bg-acento-forte">Como chegar <ArrowRight size={18}/></a></div><div><h3 className="text-2xl font-medium text-primary">Horários de atendimento</h3><p className="mt-3 leading-relaxed text-muted-foreground">Segunda a sexta-feira<br/>8h às 11h e das 13h às 18h<br/>Agendamento recomendado</p><div className="mt-5 flex flex-wrap gap-x-5 gap-y-2"><a href="https://wa.me/5519981776328" className="font-medium text-primary">Agendar pelo WhatsApp</a><a href="tel:+5519981776328" className="font-medium text-primary">Ligar: (19) 98177-6328</a></div></div></div>
-        <footer className="luxo-footer mx-auto mt-12 max-w-[1180px]" aria-label="Informações da clínica">
-          <div className="flex flex-col gap-5 border-b border-white/15 pb-7 sm:flex-row sm:items-center sm:justify-between">
+        <footer className="luxo-footer mx-auto mt-8 max-w-[1180px]" style={{paddingTop:20,paddingInline:"clamp(16px, 3vw, 32px)"}} aria-label="Informações da clínica">
+          <div className="flex flex-col gap-5 border-b border-white/15 pb-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <a href="#inicio" className="inline-block text-2xl font-medium tracking-tight sm:text-3xl">Odonto Amizade</a>
               <p className="mt-2 text-sm text-muted-foreground">Dra. Luciana Tardelli · Sumaré, SP</p>
@@ -384,36 +391,26 @@ export function Contato() {
             </a>
           </div>
 
-          <div className="grid gap-x-8 gap-y-8 py-8 sm:grid-cols-2 lg:grid-cols-[0.85fr_1.65fr_1.1fr]">
-            <nav aria-label="Navegação do rodapé" className="min-w-0">
-              <h3 className="text-base font-medium tracking-normal">Conheça a clínica</h3>
-              <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
-                {[["Sobre a clínica", "#sobre"], ["Dra. Luciana", "#profissional"], ["Procedimentos", "#motivos"], ["Galeria", "#galeria"], ["Perguntas frequentes", "#duvidas"], ["Agendamento", "#agendamento"], ["Contato", "#contato"]].map(([l, h]) => <li key={h}><a className={col} href={h}>{l}</a></li>)}
+          <div className="grid gap-4 py-4 text-sm leading-relaxed lg:grid-cols-[1fr_1.3fr] lg:gap-8">
+            <nav aria-label="Navegação do rodapé">
+              <ul className="grid grid-cols-2 gap-x-3 sm:grid-cols-4 lg:grid-cols-3">
+                {[["Sobre a clínica", "#sobre"], ["Dra. Luciana", "#profissional"], ["Procedimentos", "#motivos"], ["Galeria", "#galeria"], ["Avaliações", "#avaliacoes"], ["Dúvidas", "#duvidas"], ["Agendamento", "#agendamento"], ["Contato", "#contato"]].map(([l, h]) => <li key={h}><a className={col} href={h}>{l}</a></li>)}
               </ul>
             </nav>
-
-            <div className="min-w-0 sm:order-3 sm:col-span-2 lg:order-none lg:col-span-1">
-              <h3 className="text-base font-medium tracking-normal">Tratamentos</h3>
-              <ul className="mt-4 grid gap-x-5 gap-y-2 text-sm text-muted-foreground sm:grid-cols-2">
-                {tratamentos.map((t) => <li key={t.id} className="min-w-0"><a className={col} href={t.id === "avaliacao" ? "#agendamento" : "#procedimento-" + t.id}>{t.nome}</a></li>)}
-              </ul>
-            </div>
-
-            <div className="min-w-0">
-              <h3 className="text-base font-medium tracking-normal">Atendimento</h3>
-              <div className="mt-4 flex items-start gap-3 text-sm text-muted-foreground">
-                <Clock3 className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
-                <div><p className="font-medium text-white">Segunda a sexta-feira</p><p className="mt-1 leading-relaxed">8h às 11h e 13h às 18h</p><p className="mt-1 leading-relaxed">Agendamento recomendado</p></div>
-              </div>
-              <div className="mt-5 flex items-start gap-3 text-sm text-muted-foreground">
-                <MapPin className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
-                <div className="min-w-0 leading-relaxed"><p className="font-medium text-white">Av. da Amizade, 3261 — salas 2 e 3</p><p className="mt-1">Parque da Amizade (Nova Veneza), Sumaré — SP</p><p>CEP 13175-375</p><a href="https://www.google.com/maps/search/?api=1&query=Odonto%20Amizade%20Av.%20da%20Amizade%203261%20Sumar%C3%A9%20SP" target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1.5 font-medium text-white underline underline-offset-4">Como chegar <ArrowRight className="size-3.5" aria-hidden="true" /></a></div>
-              </div>
+            <div className="space-y-2">
+              <p className="flex gap-2"><Clock3 className="mt-1 size-4 shrink-0" aria-hidden="true" />Segunda a sexta · 8h às 11h e 13h às 18h</p>
+              <address className="flex gap-2 not-italic"><MapPin className="mt-1 size-4 shrink-0" aria-hidden="true" /><span>Av. da Amizade, 3261 — salas 2 e 3<br />Parque da Amizade (Nova Veneza), Sumaré — SP · CEP 13175-375 <a href="https://www.google.com/maps/search/?api=1&query=Odonto%20Amizade%20Av.%20da%20Amizade%203261%20Sumar%C3%A9%20SP" target="_blank" rel="noopener noreferrer" className="ml-2 inline-flex items-center gap-1.5 font-medium text-white underline underline-offset-4">Como chegar <ArrowRight className="size-3.5" aria-hidden="true" /></a></span></address>
             </div>
           </div>
+          <details className="border-t border-white/15">
+            <summary className="cursor-pointer py-3 text-sm font-medium">Tratamentos</summary>
+            <ul className="grid gap-x-5 pb-3 text-sm sm:grid-cols-2 lg:grid-cols-3">
+              {tratamentos.map((t) => <li key={t.id} className="min-w-0"><a className={col} href={t.id === "avaliacao" ? "#agendamento" : "#procedimento-" + t.id}>{t.nome}</a></li>)}
+            </ul>
+          </details>
 
-          <div className="flex flex-col gap-4 border-t border-white/15 pt-5 text-xs leading-relaxed text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-            <div className="space-y-1"><p>© 2026 Consultório Odonto Amizade LTDA · Dra. Luciana Gomes Gouvêa Tardelli · CRO SP-CD-81905</p><p>Desenvolvido por <a href="https://www.instagram.com/andradeweb.design/" target="_blank" rel="noopener noreferrer" className="font-medium text-white transition-colors hover:underline underline-offset-4">Andrade Web Design · @andradeweb.design</a></p></div>
+          <div className="flex flex-col gap-4 border-t border-white/15 pt-3 text-xs leading-relaxed text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+            <div className="space-y-1"><p>© {new Date().getFullYear()} Consultório Odonto Amizade LTDA · Dra. Luciana Gomes Gouvêa Tardelli · CRO SP-CD-81905</p><p>Desenvolvido por <a href="https://www.instagram.com/andradeweb.design/" target="_blank" rel="noopener noreferrer" className="font-medium text-white transition-colors hover:underline underline-offset-4">Andrade Web Design · @andradeweb.design</a></p></div>
             <a href="#inicio" className="inline-flex shrink-0 items-center gap-2 font-medium text-white">Voltar ao topo <ArrowUp className="size-4" aria-hidden="true" /></a>
           </div>
         </footer>
@@ -428,7 +425,7 @@ export function BarraFixa() {
   const navRef = useRef<HTMLElement>(null);
   useEffect(() => {
     const on = () => {
-      const ids = ["sobre", "profissional", "motivos", "jornada", "galeria", "duvidas", "agendamento", "contato"];
+      const ids = ["sobre", "profissional", "motivos", "jornada", "galeria", "avaliacoes", "duvidas", "agendamento", "contato"];
       let a = "";
       ids.forEach((id) => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < window.innerHeight * 0.4) a = id; });
       setSec(a);
@@ -463,7 +460,7 @@ export function BarraFixa() {
     window.addEventListener("resize", update);
     return () => { observer?.disconnect(); window.removeEventListener("resize", update); };
   }, [highlighted]);
-  const links = [["Sobre", "sobre"], ["Dra. Luciana", "profissional"], ["Procedimentos", "motivos"], ["Galeria", "galeria"], ["Dúvidas", "duvidas"]];
+  const links = [["Sobre", "sobre"], ["Dra. Luciana", "profissional"], ["Procedimentos", "motivos"], ["Galeria", "galeria"], ["Avaliações", "avaliacoes"], ["Dúvidas", "duvidas"]];
   return (
     <nav ref={navRef} aria-label="Navegação da clínica" className="odonto-glass-nav fixed left-1/2 top-4 z-50 flex -translate-x-1/2 max-w-[calc(100vw-24px)] w-max items-center gap-1 rounded-full p-1.5 pl-4">
       <span aria-hidden="true" className="odonto-nav-highlight" />
